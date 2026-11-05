@@ -1,108 +1,86 @@
 ---
-title: Unreal Engine
+title: Unreal-Engine
 tags:
-  - 游戏开发
-  - 引擎
-  - unreal-engine
+  - 游戏
+  - Unreal
+  - UE4
+  - UE5
+description: Unreal 学习与工程化总览；C++/打包/性能细节见子页。历史笔记以 UE4 为主，请对照当前引擎版本复核
 status: reviewed
-confidence: 0.7
+confidence: 0.65
 visibility: public
-last_curated: 2026-06-11
-source_count: 40
+last_curated: 2026-10-30
+source_count: 8
 ---
 
-## 定位说明
+## 结论
 
-Unreal Engine 学习与开发资料入口，以 UE4.27 为主要版本参考（文档链接以 4.27 为准）。UE5 新特性可在 Epic Developer Community 查阅。当前重点专题：UE5 攀爬系统。
+- 本库 Unreal 素材**多数整理自 UE4 实践**；迁到 UE5 时，宏、构建图、UI（UMG）与打包流程需按官方升级指南复核。未逐条在 UE5 验证的条目 `confidence` 不超过 0.65。
+- 入门顺序建议：**模块与反射宏 → 垃圾回收与 UObject 生命周期 → UMG → 打包与符号 → 性能**。
+- 子专题：[[UE-C++与蓝图]] · [[UE-内存性能与打包]]
 
-## 一、官方文档与入口
+## 引擎侧能力地图
 
-- [Epic 官方文档](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-4-27-documentation?application_version=4.27) 是最权威的参考，中英文均有，版本可在 URL 中切换
-- UE4.27 C++ API Reference 适合查阅引擎内部类接口
-- [Unreal Engine 官方文档与教程区](https://dev.epicgames.com/documentation/zh-cn/unreal-engine) 汇总官方文档、教程和版本资料
+| 领域 | 要点 |
+|------|------|
+| C++ | `UCLASS/UPROPERTY/UFUNCTION`、委托、与蓝图交互边界 |
+| 内存/GC | UObject 根引用、非 UObject 裸指针风险 |
+| UI | UMG 为主；Slate 偏工具与引擎 UI |
+| 脚本 | UnLua 等为项目选型，不是引擎必选项 |
+| 打包 | 多平台 Target、Pak、符号与崩溃收集 |
 
-## 二、Wiki 与社区
+## 实践原则
 
-- [unrealcommunity.wiki](https://unrealcommunity.wiki/)：社区 Wiki，涵盖常见模式和 Blueprint 技巧
-- [Old UE4 Wiki](https://nerivec.github.io/old-ue4-wiki/index.html)（nerivec 镜像）：原官方 Wiki 内容迁移后的存档
-- 52VR 论坛：中文 UE 社区问答；GameDev Stack Exchange：英文通用游戏开发问答，但站点对自动探测常返回 `403`
+1. 游戏玩法数据优先 `UPROPERTY`，避免「蓝图可见但 C++ 侧悬挂」的裸指针。
+2. 热路径少用频繁的 `NewObject`/`SpawnActor` 抖动；对象池按项目需要引入。
+3. 打包前固定：配置 Shipping、剥离、压缩、必要的 Runtime 插件列表。
+4. 公司项目页、内网崩溃台、证书与店铺后台 → `private/`。
 
-## 三、学习资料汇总
+## GeekTime R3（UE4 编辑器操作摘要）
 
-- B 站虚幻引擎官方空间有系统化中文教程，ueskill.com 有整合性学习路线
-- Udemy「Unreal Engine 5 C++: Climbing System」为项目驱动式学习路径，但课程站点对自动探测常返回 `403`
-- [ABOUTCG](https://www.aboutcg.org/) 提供 UE 分布式 MMORPG 服务器等进阶课程
+> 经验来自 **UE4** 手稿；UE5 快捷键/面板可能不同，迁移时对照官方。
 
-## 四、UE5 攀爬系统专题
+### 视口与选择
 
-- [Deema35/Climbing-Movement-Component](https://github.com/Deema35/Climbing-Movement-Component)（GitHub）：开源攀爬组件参考实现
-- Gorka Games Drive 资料包：完整教程配套素材
-- Udemy 课程提供系统化的 C++ 攀爬系统实现路径
+- 多选：`Ctrl`/`Shift`；框选：`Ctrl+Alt` 拖拽。
+- 透视：左键拖前后+旋转、右键旋转、左右键同时上下移；`F` 聚焦；`Alt+左/中/右` 绕轴心翻滚/平移/缩放（Maya 风格）。
+- 右键 + WASD 飞行；`Q`/`E` 升降等（以当前编辑器绑定为准）。
 
-## 资料收敛说明
+### Play / Launch / Package
 
-- 本页以官方文档、社区 Wiki 和专题入口为主，正文中的核心入口已直接绑定链接。
-- 文末只保留正文之外仍值得单独回看的扩展资料。
+- **Play（PIE/SIE）**：快迭代；C++ 热更编译可同步；可不 Cook；可 Keep Simulation Changes。
+- **Launch**：面向真机时会 Cook→安装→运行；关注 Project Launcher 步骤链。
+- **Package**：区分 Shipping / Development / DebugGame；平台参数在项目设置。
+- 高级流水线可用 UnrealFrontend（独立工具）。
 
+### 其他
 
-### 蓝图系统
+- 光照「未构建」预览阴影 ≠ 最终；Rebuild Lighting 或改可移动光源。
+- 材质节点：`V+LMB` 颜色、`1+LMB` 常量等快捷创建（版本差异以文档为准）。
+- Content 文件夹颜色可经 EditorPerProjectUserSettings 同步到版本库（团队约定时）。
 
-- [Unreal Engine - Accept Delegates as Arguments in Blueprint Functions](https://blog.jamie.holdings/2022/04/14/unreal-engine-4-23-accept-delegates-as-arguments-in-blueprint-functions/)
-- [UE4用蓝图在游戏内截图功能的多种方法_虚幻四摄像机截图_一只路过的仓鼠鱼的博客-CSDN博客](https://blog.csdn.net/m0_58475198/article/details/117166419)
-- [UE4 截图总结（蓝图、透明通道、超出视野解决） - 知乎](https://zhuanlan.zhihu.com/p/411660911)
-- [Take Automation Screenshot Of UI | Unreal Engine Documentation](http://ddns.myredstone.top:4100/BlueprintAPI-HTML/en-US/BlueprintAPI/Automation/TakeAutomationScreenshotOfUI/index.html)
-- [Screenshot with UI posted by anonymous | blueprintUE | PasteBin For Unreal Engine](https://blueprintue.com/blueprint/7ishkcpl/)
+## GeekTime R4（术语 / 模块依赖 / 碰撞）
 
-### C++ 开发
+### 视口模式（术语）
 
-- [【UE4】unlua往c++传动态委托参数的方式_unlua 调用c++函数 传递self有必要吗_看见小车在下雨的博客-CSDN博客](https://blog.csdn.net/qq_28470525/article/details/126032736)
-- [Intro to Delegates in C++ · ben🌱ui](https://benui.ca/unreal/delegates-intro/)
+- 带光照 / 不带光照 / 线框 / 细节光照 / 仅光照：用于区分材质问题与光照问题。
 
-### 开源项目与插件
+### 模块依赖
 
-- [fairygui/FairyGUI-unreal: A flexible UI framework for Unreal Engine](https://github.com/fairygui/FairyGUI-unreal)
-- [【UE5】《辉电迷境》——火光电解谜毕设作品 | SuzhiのBlog](https://1keven1.github.io/2023/05/19/%E3%80%90UE5%E3%80%91%E3%80%8A%E8%BE%89%E7%94%B5%E8%BF%B7%E5%A2%83%E3%80%8B%E2%80%94%E2%80%94%E7%81%AB%E5%85%89%E7%94%B5%E8%A7%A3%E8%B0%9C%E6%AF%95%E8%AE%BE%E4%BD%9C%E5%93%81/)
-- [Allar/ue5-style-guide: An attempt to make Unreal Engine 4 projects more consistent](https://github.com/Allar/ue5-style-guide#important-terminology)
-- [terrehbyte/awesome-ue4: A curated list of resources for working with Unreal Engine 4. (Awesome Unreal Engine 4)](https://github.com/terrehbyte/awesome-ue4)
+- `PublicDependencyModuleNames` vs `PrivateDependencyModuleNames`：影响头文件可见性与传递依赖；链接失败常见「无法解析的外部符号」= 缺 Dependency。
+- 游戏主模块行为偶有特殊，插件模块更严格；预编译模块时 Private 依赖不可在 Public 头里用。
 
-### 官方文档与教程
+### 碰撞通道
 
-- [获取截图 | 虚幻引擎文档](https://docs.unrealengine.com/4.27/zh-CN/WorkingWithMedia/CapturingMedia/TakingScreenshots/)
-- [屏幕截图比较工具 | 虚幻引擎文档](https://docs.unrealengine.com/4.26/zh-CN/TestingAndOptimization/Automation/ScreenShotComparison/?)
-- [(4) UE4 Tutorial - Take Screenshots and GIFs without UI - YouTube](https://www.youtube.com/watch?v=YSvWQB_ZH9M)
-- [在Gameplay中触发序列 | 虚幻引擎文档](https://docs.unrealengine.com/4.27/zh-CN/AnimatingObjects/Sequencer/HowTo/TriggeringSequences/)
-- [关卡编辑器 | 虚幻引擎文档](https://docs.unrealengine.com/4.26/zh-CN/BuildingWorlds/LevelEditor/)
-
-### 动画系统
-
-- [为“古代山谷”中的机器人制作动画和绑定 - Unreal Engine](https://www.unrealengine.com/zh-CN/tech-blog/animating-and-rigging-the-robot-in-valley-of-the-ancient)
-- [虚幻引擎中的过场动画和动画制作 | 虚幻引擎5.2文档](https://docs.unrealengine.com/5.2/zh-CN/cinematics-and-movie-making-in-unreal-engine/)
-
-### 其他参考
-
-- [陆续收集 UE4 常用的宏的用法_ue 可在场景中指的变量宏_鸿蒙老道的博客-CSDN博客](https://blog.csdn.net/maxiaosheng521/article/details/81746462)
-- [【虚幻引擎】UE4虚幻架构之属性修饰符 - 简书](https://www.jianshu.com/p/a86d567be8c3)
-- [UP­ROP­ER­TY - Gamedev Guide](https://ikrima.dev/ue4guide/engine-programming/uobjects/deprecating-uproperties-ufunctions/)
-- [UE4中实现截图功能并保存到指定路径_gengine->gameviewport->exec_蓬 蒿 人的博客-CSDN博客](https://blog.csdn.net/yb0022/article/details/76034181)
-- [Taking Runtime Screenshots in Unreal Engine | Mikelis' Game Blog](https://mikelis.net/taking-screenshots-in-unreal-engine/)
-- [《巫师3》、UE4与游戏_IceRiver.L的博客-CSDN博客](https://blog.csdn.net/u012945093/article/details/112092854)
-- [Using the Level Sequencer](https://www.audiokinetic.com/zh/library/edge/?source=UE4&id=using_features_sequencer.html)
-- [UE4 -- Montage 编辑器_kuangben2000的博客-CSDN博客](https://blog.csdn.net/kuangben2000/article/details/107430935)
-- [UE4：UPL 与 JNI 调用的最佳实践 - 知乎](https://zhuanlan.zhihu.com/p/294966901?utm_source=zhsharetargetidmore)
-- [(UE5)性能优化-PGO和LTO（不改动代码时我们能做什么优化） - 知乎](https://zhuanlan.zhihu.com/p/673637699)
+- 编辑器正常、真机掉穿：检查胶囊体/自定义 Object Type 是否与 Project Settings 碰撞矩阵一致；自定义通道名要在资源与代码两侧统一。
 
 ## 参考链接
 
-> 以下链接仅保留正文之外仍值得单独回看的补充资料。
-
 ### 官方文档
 
-- [Unreal Engine 4.27 Documentation](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-4-27-documentation?application_version=4.27)
+- [Unreal Engine Documentation](https://dev.epicgames.com/documentation/unreal-engine/)
+- [Programming and Scripting](https://dev.epicgames.com/documentation/unreal-engine/programming-and-scripting-in-unreal-engine)
 
 ### 补充阅读
 
-- [虚幻引擎学习资源大全：从入门到精通 - CSDN 博客](https://dev.epicgames.com/documentation/zh-cn/unreal-engine/get-started)
-- [Simple Climbing System UE5 Tutorial - Gorka Games (Drive)](https://drive.google.com/drive/folders/196L5cmsTWLUcr9k4JPsOk7D5dDZEz1mS)
-- [UE4 Guide - Gamedev Guide](https://ikrima.dev/ue4guide/)
-- [史上最全的 Unreal Engine 4 学习资料整理 - 51CTO 博客](https://blog.51cto.com/u_15273495/2916556)
-- [Unreal Engine 文档总入口（中文）](https://dev.epicgames.com/documentation/zh-cn/unreal-engine)
+- [[UE-C++与蓝图]] · [[UE-内存性能与打包]] · [[其他引擎]]

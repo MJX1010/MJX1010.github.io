@@ -1,0 +1,52 @@
+# deps / build / VCS
+node_modules
+npm-debug.log*
+.git
+.github
+.gitignore
+.gitattributes
+
+# generated / cache
+public
+.quartz-cache
+prof
+tsconfig.tsbuildinfo
+
+# large local-only trees (do NOT delete on host; just exclude from image)
+_temp
+g
+private
+content/private
+
+# local tooling / editor
+.obsidian
+.trae
+.claude
+.omc
+.memsearch
+.vscode
+.idea
+.DS_Store
+
+# docs / tests not needed for serve
+docs
+tests
+
+# weread bulky local artifacts (html still copied if needed via separate step)
+weread-analysis/*.db
+weread-analysis/*-temp.json
+weread-analysis/output/
+weread-analysis/all-books-details.json
+weread-analysis/never-read-analysis.json
+
+# misc
+*.log
+*.7z
+*.zip
+in-git.zip
+Dockerfile.static
+docker-compose.yml
+publish.bat
+SETUP.md
+CODE_OF_CONDUCT.md
+LICENSE.txt

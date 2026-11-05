@@ -1,70 +1,63 @@
 ---
-title: AI 工具与导航
+title: AI工具与导航
 tags:
-  - ai-coding
-  - llm
-  - ai-tools
+  - AI
+  - 工具
+description: AI 产品与效率工具导航；以官方主入口 + 适用场景为主
 status: reviewed
 confidence: 0.7
 visibility: public
-last_curated: 2026-06-11
-source_count: 17
+last_curated: 2026-10-30
+source_count: 6
 ---
 
-## 定位说明
+## 结论
 
-AI 编程辅助工具、开发者 API 平台、AI 工具导航站和创作类工具的入口汇总。快速迭代领域，链接有效期参差，以当前实际可访问版本为准。大模型产品入口见 [[大模型产品]]。
+- 工具分层：**对话/多模态产品 → 编程 Agent → 垂直小工具（转写、检索、笔记）**。每类只留 1–2 个主入口。
+- API Key、控制台、账单页一律 private。
+- CLI（如 Gemini CLI）适合自动化；注意 Node/npm 版本与终端执行策略。
 
-## 一、AI 编程工具
+## 地图
 
-- **[GitHub Copilot](https://github.com/features/copilot/)**：最成熟的 AI 补全工具，IDE 插件形态，参考教程见 [kdocs](https://www.kdocs.cn/l/cbZGT6WcPWic)
-- **[Gemini CLI](https://github.com/google-gemini/gemini-cli)**（google-gemini/gemini-cli）：命令行 AI 编程工具，开源，适合终端重度用户
-- **[Ollama](https://ollama.com/)**：本地运行开源大模型，适合隐私敏感场景和离线使用
-- **[TRAE](https://www.trae.ai/)**：AI 辅助开发工具，含 IDE 集成和 MCP 配置支持
+| 层 | 代表方向 | 笔记 |
+|----|----------|------|
+| 产品 | ChatGPT / Claude / Gemini 等 | [[大模型产品]] |
+| 编程 | Cursor、Claude Code、Gemini CLI | [[AI-Coding-与-Agent]] |
+| 协议 | MCP 工具生态 | [[AI-Coding-与-Agent]] |
+| 笔记/检索 | 各类 AI Note | 选可导出、可本地备份者 |
+| Skills | 可执行技能包 | [[AI-Skills实践综述]] |
 
-## 二、API / 开发者门户
+## Gemini CLI（实践摘要）
 
-- **[火山引擎](https://www.volcengine.com/)**：字节系 AI 云，提供模型 API 和推理基础设施
-- **[Dify](https://dify.ai/)**：开源 Agentic Workflow 构建平台，可私有化部署，适合构建 AI 应用
-- **[OpenAI Help Center](https://help.openai.com/en/)**：ChatGPT 和 API 的官方支持入口
-- **[AI Code With](https://aicodewith.com/zh/pricing)**：代码 AI 工具平台
-- **[Coze 扣子](https://www.coze.cn/)**：偏 Agent 化的应用平台，提供云端 IDE/CLI、模型与存储能力接入、一键部署，以及跨云电脑/云手机/IM 的运行形态
+- 需较新的 Node/npm；Windows PowerShell 可能要放宽 `ExecutionPolicy`（当前用户级）。
+- 通过 npm 全局安装 `@google/gemini-cli`；更新同理。
+- 鉴权与项目绑定不写进公开库。
 
-## 三、AI 工具导航 / 排行
+## MyNotes 精读（产品分层 / Gemini CLI 鉴权）
 
-- **[ai-bot.cn](https://ai-bot.cn/)**：综合 AI 工具导航站，快速找工具入口
-- **[top.aibase.com](https://top.aibase.com/)**：国内 AI 产品排行榜，了解市场格局变化
+### 按用途选入口（每类 1–2 个）
 
-## 四、AI 创作类
+- **对话产品**：ChatGPT、Claude、Gemini、Grok；国内常用 DeepSeek、Kimi、通义、豆包、元宝等。选型看长上下文、联网检索、文件解析能力和合规要求。
+- **Agent / 工作流平台**：Coze（扣子）、Dify 适合低代码编排 Bot 和 RAG；要自托管或接私有模型时优先 Dify 一类开源方案。
+- **AI 笔记 / 阅读**：NotebookLM（基于上传资料问答）、Notion AI。资料要能导出，避免锁定在单一平台。
+- **单一功能工具**：以图搜图、多模态检索这类小工具按需使用，不进主工作流。
+- 导航站（如 AI 工具集合）只当发现入口，正文结论仍要回到官方文档。
 
-- **[civitai](https://civitai.com/)**：Stable Diffusion 模型社区，图像生成模型和 LoRA 资源
+### Gemini CLI 鉴权（概念）
 
-## 五、文档理解 / 研究辅助
-
-- **[PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR)**：文档解析和 OCR 主力工具，能把 PDF、图片和 Office 文档转成 Markdown / JSON，支持 100+ 语言，也提供浏览器 SDK 和 MCP 方向能力
-- **[VibePaper](https://github.com/BachiLi/VibePaper)**：面向 SIGGRAPH/TOG 论文的推荐系统，基于 SPECTER2 embedding 按评分做相似论文推荐，适合做垂直论文阅读工作台
-
-## 六、营销 / 增长型 AI 工具
-
-- **[SoPilot](https://sopilot.net/zh#home)**：聚焦社媒内容创作、X 互动和 SEO 外链的营销智能体，特点是把选题、正文、配图、发布和互动串成一条工作流，而不只是生成单条文案
-
-## 七、产品入口（订阅 / 价格页）
-
-- [TRAE Pricing](https://www.trae.ai/pricing)：订阅和权益确认入口
-
-## 资料收敛说明
-
-- 本页属于“入口型”清单，正文条目已直接绑定对应官网、产品页或项目主页。
-- 文末只保留仍有独立阅读价值的导航文章或补充资料，不再重复罗列正文已经可点开的主入口。
-- 对只看到市场页、发布页或营销页、却拿不到稳定公开文档的平台，不强行纳入正文；等有可持续访问的正式说明后再补。
-
+- 两条路线：**`GEMINI_API_KEY` 环境变量**（个人 API Key），或 **Google 登录 + `GOOGLE_CLOUD_PROJECT`**（需在 GCP 开启对应 API）。在 CLI 内用 `/auth` 切换。
+- 配置目录 `~/.gemini`；项目级用 `.env`。Key 只放环境变量或 Secret 存储，**不进仓库也不进笔记**。
+- 需要走代理时用 `HTTPS_PROXY` / `HTTP_PROXY` 环境变量，再用 `curl -v` 验证连通。
+- 遇到 `429 Too Many Requests` 时，应查看配额或升级套餐。**轮换多把 Key、第三方「中转 / Balance」聚合绕过限额不收录。**
 
 ## 参考链接
 
-> 以下链接仅保留正文之外仍值得单独回看的补充资料。
+### 官方入口
+
+- [Google Gemini API](https://ai.google.dev/)
+- [gemini-cli](https://github.com/google-gemini/gemini-cli)
+- [Model Context Protocol](https://modelcontextprotocol.io/)
 
 ### 补充阅读
 
-- [GPT-4o：OpenAI最新发布的多模态AI大模型 - AIHub | AI导航](https://www.aihub.cn/tools/chatbot/gpt-4o/)
-- [Google NotebookLM | AI 研究工具与思考伙伴](https://notebooklm.google/)
-- [100+国内外AI大模型合集及详细介绍 - AIHub | AI导航](https://www.aihub.cn/tools/llm/)
+- [[AI-Coding-与-Agent]] · [[大模型产品]] · [[AI-Skills实践综述]]

@@ -6,7 +6,11 @@ tags:
   - llm
   - 书单
 description: 微信读书中 AI、大模型、Agent 主题精选书单
+status: draft
+confidence: 0.5
 visibility: public
+last_curated: 2026-10-29
+source_count: 0
 ---
 ## 🤖 AI 与大模型书单
 
@@ -34,6 +38,6 @@ visibility: public
 
 ### 相关笔记
 
-- [[大模型产品]] — 模型产品入口
+- [[大模型产品]] — 大模型产品专题
 - [[AI-Coding-与-Agent]] — AI 编程与 Agent 工具
 - [[AI工具与导航]] — AI 工具合集

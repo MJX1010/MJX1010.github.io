@@ -8,8 +8,8 @@ tags:
 status: reviewed
 confidence: 0.7
 visibility: public
-last_curated: 2026-06-11
-source_count: 9
+last_curated: 2026-10-30
+source_count: 11
 ---
 
 ## 结论
@@ -91,6 +91,30 @@ source_count: 9
 - 是否有 UI 打开时同步加载大图或大量 Prefab。
 - 是否有 Mask、透明图和粒子导致严重 Overdraw。
 - 是否有设计稿转 Prefab 的命名和组件规范。
+
+## GeekTime R2（UGUI 合批 / TMP / Spine）
+
+### 合批与重建
+
+- 相同材质才可能合批；改材质会拆批并触发 Canvas 重建。
+- Text 尽量叠在 Image 之上，利于字体合批；减少无意义重叠。
+- 变色：改顶点色通常比换材质更不易拆批。
+
+### TextMeshPro
+
+- 默认字体不含中文；需导入可商用中文字体并生成 Font Asset，常用字表用 UTF-8 文本喂给 Font Asset Creator。
+
+### Spine
+
+- Editor 非运行时与运行时包围盒不一致，常见原因：动画帧未对齐、Transform/皮肤/附件状态不同；对比前强制更新到同一帧。
+
+## GeekTime R4（ToggleGroup 与 2022 时序）
+
+### ToggleGroup（Unity 2022 升级常见坑）
+
+- `OnEnable` 阶段 Group 可能 `EnsureValidState` 提前把某 Toggle `isOn=true`，若业务回调尚未绑定会「空触发」。
+- 稳妥序：Awake 里先断开/延后 `group` 绑定 → 绑定业务 `onValueChanged` → 再设置 `group` 与默认选中。
+- 以本机版本复测为准；标 draft。
 
 ## 参考链接
 

@@ -8,8 +8,10 @@ description: 微信读书精选书架与读书笔记，按主题归类
 status: reviewed
 confidence: 0.9
 visibility: public
-last_curated: 2026-06-26
+last_curated: 2026-10-29
 source_count: 0
+aliases:
+  - 读书
 ---
 ## 📚 个人书房
 
@@ -27,8 +29,11 @@ source_count: 0
 
 ### 完整书架
 
-- 📖 [在线浏览完整书架](/weread/)（3841 本，含评分、进度、分类）
-- 📊 [清理报告](https://github.com/MJX1010/MJX1010.github.io/tree/main/weread-analysis) — 低分/未读/重复分析
+- 📖 [在线浏览完整书架](/weread/)（精选分类见上表）
+
+分类表即书房主入口。完整书架与清理报告见文末参考链接。
+
+> 分类表与完整书架链接已内联到正文。
 
 ### 阅读状态
 
@@ -40,3 +45,16 @@ source_count: 0
 | 高分 (80+) | 2572 |
 | 低分 (≤50) | 1268 |
 | 公众号 | 66 |
+
+## 相关栏目
+
+- [[AI]]
+- [[资源与素材]]
+- [[资讯与社区]]
+
+## 参考链接
+
+### 补充阅读
+
+- [在线浏览完整书架](/weread/)
+- [weread-analysis 清理报告](https://github.com/MJX1010/MJX1010.github.io/tree/main/weread-analysis)

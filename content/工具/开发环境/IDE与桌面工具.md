@@ -1,75 +1,84 @@
 ---
-title: IDE 与桌面工具
+title: IDE与桌面工具
 tags:
-  - 开发工具
-  - ide
-  - 桌面工具
+  - 工具
+  - IDE
+  - 开发环境
+description: IDE 与桌面开发工具选型；强调官方通道与可迁移配置
 status: reviewed
 confidence: 0.7
 visibility: public
-last_curated: 2026-06-11
-source_count: 157
+last_curated: 2026-10-30
+source_count: 6
 ---
 
-## 定位说明
+## 结论
 
-开发环境相关工具汇总：IDE、代码托管平台、容器与运维工具、终端、桌面效率软件和移动端模拟器。
+- 按语言生态选 IDE：**Rider / VS**（C#/Unity）、**VS / CLion**（C++）、**VS Code**（脚本与轻量编辑）。
+- 插件只留「每周都用」的；配置用 Settings Sync 或点文件进点仓库。
+- CI/CD 概念与容器见 [[DevOps常用工具链]]，本页不堆下载站镜像链接。
 
-## 一、IDE / 编辑器
+## 推荐分工
 
-- **[VS Code](https://code.visualstudio.com/)**：最常用的轻量编辑器，Remote Development 支持远端开发和容器内开发
-- **[Visual Studio](https://visualstudio.microsoft.com/zh-hans/)**：Windows 下 C# / C++ 开发主力，官方文档见 [Microsoft Learn](https://learn.microsoft.com/zh-cn/visualstudio/windows/?view=vs-2022)
-- **[JetBrains 全家桶](https://www.jetbrains.com.cn/)**（Rider / CLion / IDEA）：大型项目和重构场景体验更好
+| 工作 | 工具 |
+|------|------|
+| Unity 主开发 | Rider 或 Visual Studio + Unity 支持 |
+| 通用编辑 / Markdown | VS Code / Cursor 等 |
+| Diff | 系统 Diff 或 Beyond Compare（正版） |
+| 终端 | Windows Terminal + pwsh；远程用 ssh |
 
-## 二、代码托管 / 协作
+## 注意
 
-- **[GitHub](https://github.com/)** / **[Gitee](https://gitee.com/)** / **[GitCode](https://gitcode.com/)**（AtomGit）：主流 Git 托管平台，Gitee 在国内访问最稳定
-- **Jenkins**（jenkins-zh.cn）：持续集成 / CD 流水线，构建自动化核心工具
+- 激活工具、破解版不收录。
+- 公司统一安装包与许可证服务器地址 → `private/`。
 
-## 三、容器与运维
+## GeekTime R3（Visual Studio / Bat 入口）
 
-- **[Docker Hub](https://hub.docker.com/)**：镜像仓库，`docker pull` 的默认来源
+### Visual Studio（C++ 工程常见）
 
-## 四、终端 / 远程
+- 附加包含目录 / 附加库目录 / 附加依赖项：分别服务编译头文件、链接 `.lib`、运行时 `.dll`。
+- 可用 `#pragma comment(lib, "xxx.lib")` 辅助链接；运行时 DLL 需在输出目录、系统目录或 `PATH` 可达（可用生成后事件 `xcopy`）。
+- 改属性时先确认「配置 × 平台」作用域（Debug/Release、Win32/x64 等）。
+- 导航：`Ctrl+-` / `Ctrl+Shift+-` 前后跳编辑位置；大小写转换等见官方编辑器文档。
+- **本机绝对路径、公司内部库名不写入公开笔记。**
 
-- **[FinalShell](https://www.hostbuf.com/t/988.html)**：SSH 客户端，带文件管理和监控面板
-- **[Wave Terminal](https://github.com/wavetermdev/waveterm)**：现代终端工作区，近版加入进程查看器、Quake Mode 和 `tab:confirmclose` 等实用配置，适合多标签和上下文工作流
-- **[Hermes Desktop](https://github.com/fathah/hermes-desktop)**：桌面化 AI CLI 工作台，支持多模型 provider、SSH tunnel、会话管理和附件输入，适合把 CLI agent 包成稳定桌面环境
-- **[Tampermonkey](https://www.tampermonkey.net/)**：浏览器脚本管理器，自动化网页操作
+### 批处理与终端
 
-## 五、桌面工具
+- 日常自动化见 [DevOps常用工具链](/工具/DevOps与自动化/DevOps常用工具链) R3 节；IDE 内终端注意编码与管理员权限场景。
 
-- **[PixPin](https://pixpin.cn/)**：截图 + 贴图 + OCR，日常效率必备
-- **[f.lux](https://justgetflux.com/)**：色温自动调节，护眼必备
-- **[Snappy Driver Installer](https://sdi-tool.org/)**：驱动批量安装工具，系统重装后使用
+## GeekTime R4（VS Code / Vim / Beyond Compare / Windows Tips）
 
-## 六、移动端模拟器
+### VS Code
 
-- **[NoxPlayer（夜神模拟器）](https://www.bignox.com/)**：Android 模拟器，适合移动端接入、ADB 联调和 SDK 测试
+- 常用：Remote-SSH、ESLint、Prettier（可 `formatOnSave`）、C/C++ 扩展与 `c_cpp_properties.json` includePath。
+- Snippet 可做文件头模板；勿把个人隐私写进默认 snippet 再提交仓库。
 
-## 七、开发配套 / SDK
+### Vim 速查
 
-- **[DB Browser for SQLite](https://sqlitebrowser.org/dl/)** / **[DBeaver Community](https://dbeaver.io/download/)**：数据库查看与调试的常用桌面工具
-- **[Apache Maven](https://maven.apache.org/download.cgi)**：Java 构建工具，处理 Android / Java 依赖时常会用到
-- **[Go](https://go.dev/dl/)** / **[Zig](https://ziglang.org/download/)**：常见编译型语言环境安装入口
-- **[Temurin JDK](https://adoptium.net/zh-CN/temurin/releases?version=21)** / **[Oracle JDK](https://www.oracle.com/java/technologies/downloads/#jdk21-windows)**：Windows 下常用 JDK 下载入口
-- **[x-cmd install](https://cn.x-cmd.com/install/)**：统一包管理入口，把跨平台安装收敛成 `x install <软件名>`，适合频繁切换系统或维护工具清单的人
+- `:set nu`、`:set ff`（dos/unix）；`:g/^$/d` 删空行；`:sort u` 去重行。
 
-## 资料收敛说明
+### Beyond Compare
 
-- 本页属于“入口型”清单，正文中的工具名已直接绑定官网、文档或下载入口。
-- 文末只保留正文之外仍值得单独回看的项目或补充文章。
+- 正版对比工具；可作 SVN/Git 外部 diff；JSON 可用格式化脚本再比。路径用本机配置，不写进公开笔记。
 
+### Visual Studio 安装
+
+- 通过官方安装器按工作负载勾选（.NET / C++ / 游戏等）；版本与引擎文档矩阵对齐即可。
+
+### Windows 效率（禁破解）
+
+- 窗口跑出屏幕：`Alt+Tab` 选中 → `Alt+Space` → `M` → 方向键移回。
+- 文件占用：任务管理器/资源管理器查句柄；桌面无响应可「运行新任务」`explorer`。
+- 显存查看：`dxdiag` → 显示。**破解/激活类内容一律不收录。**
 
 ## 参考链接
 
-> 以下链接仅保留正文之外仍值得单独回看的补充资料。
+### 官方入口
 
-### 开源项目
-
-- [DeviceFarmer/stf: Control and manage Android devices from your browser.](https://github.com/DeviceFarmer/stf)
-- [Wave Terminal 文档](https://docs.waveterm.dev/config?ref=waveconfig)
+- [Visual Studio](https://visualstudio.microsoft.com/)
+- [JetBrains Rider](https://www.jetbrains.com/rider/)
+- [Visual Studio Code](https://code.visualstudio.com/)
 
 ### 补充阅读
 
-- [VS Code Remote Development - Even Better](https://code.visualstudio.com/blogs/2022/12/07/remote-even-better)
+- [[DevOps常用工具链]] · [[Obsidian与知识库]] · [[AI-Coding-与-Agent]]

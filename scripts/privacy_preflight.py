@@ -116,6 +116,19 @@ def is_placeholder(match_text: str) -> bool:
     return False
 
 
+def is_benign_false_positive(rule_name: str, match_text: str, line: str) -> bool:
+    """Skip known false positives that are not personal data."""
+    lowered_line = line.lower()
+    # CSDN blog author IDs / article paths often contain 11-digit-looking numbers.
+    if rule_name == "cn_mobile" and ("csdn.net/" in lowered_line or "blog.csdn.net/" in lowered_line):
+        return True
+    # Generic URL path segments that embed phone-shaped ids but are public docs.
+    if rule_name == "cn_mobile" and re.search(r"https?://\S*" + re.escape(match_text), line, re.IGNORECASE):
+        if any(host in lowered_line for host in ("csdn.net", "github.com", "stackoverflow.com")):
+            return True
+    return False
+
+
 def mask(text: str) -> str:
     if len(text) <= 12:
         return text[:3] + "***"
@@ -137,6 +150,8 @@ def scan_file(path: Path) -> list[dict[str, object]]:
             for match in rule.pattern.finditer(line):
                 raw = match.group(0)
                 if is_placeholder(raw):
+                    continue
+                if is_benign_false_positive(rule.name, raw, line):
                     continue
                 findings.append(
                     {

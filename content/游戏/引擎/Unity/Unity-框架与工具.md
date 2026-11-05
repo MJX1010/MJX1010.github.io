@@ -9,8 +9,8 @@ tags:
 status: reviewed
 confidence: 0.7
 visibility: public
-last_curated: 2026-06-11
-source_count: 191
+last_curated: 2026-10-30
+source_count: 195
 ---
 
 ## 核心结论
@@ -109,7 +109,47 @@ source_count: 191
 - 文末只保留官方文档、代表性开源项目和少量仍值得回看的补充阅读。
 
 
+## GeekTime 精读补充（ET/序列化）
+
+### ET / 程序集工具链（摘要）
+
+- ET 类框架依赖明确的程序集划分与配套插件（UniTask、MemoryPack、UI 方案等）；IDE 生成 .csproj 选项、MSBuild 版本要与目标 SDK 对齐。
+- UniTask 与 DOTween 联用时注意条件编译宏（如 UNITASK_DOTWEEN_SUPPORT）。
+- 框架升级前先锁 Unity 版本与第三方包矩阵，避免「编辑器能跑、CI 不能编」。
+
+### 序列化边角
+
+- Unity 内置序列化对部分集合有特殊优化路径；自定义结构优先可序列化字段清晰、避免巨型 YAML。
+- 热更/配置数据更常见走 Luban + MemoryPack/Protobuf 等，见 [[配表与序列化选型]]。
+
+## GeekTime R2（API / 网络 / 多线程注意）
+
+### API 使用边界
+
+- Web 请求优先 `UnityWebRequest` + 合适的 `DownloadHandler`（含 AssetBundle 专用 handler）。
+- 多线程：只在 worker 做纯数据；碰引擎对象必须回主线程。
+- 「项目经验/框架」类笔记保留在 GeekTime 手稿；公开区不搬案例工程路径。
+
+## GeekTime R3（Android Plugin / Splash）
+
+### Android Plugin 结构直觉
+
+- Unity 与 Android 通过 `Plugins/Android`、AndroidJavaProxy/UnitySendMessage 或自定义 Activity 交互；保持中间层接口稳定。
+- Splash：Activity 启动到首场景 `Awake` 前可能黑屏；若需立刻显示品牌图，可在继承 `UnityPlayerActivity` 的 Java 层先挂 Logo View，再在适当时机隐藏（注意比例与 UI 线程）。
+- 具体包名、渠道 Activity、商业 SDK 细节不进公开区；通用原则见移动端 R3「SDK 接入原则」。
+
+## GeekTime R4（调试 / Library 缓存）
+
+### 托管 DLL 调试
+
+- 需要 mdb 时可用 pdb2mdb（注意大 pdb 失败场景与工具版本）；dll/pdb/mdb 同级即可，不一定塞进 Plugins。
+
+### 资源「假损坏」
+
+- Prefab/贴图异常而 VCS 无 diff：优先关编辑器删 `Library` 重建；必要时做无意义小改动以产生可提交差异（团队约定下）。
+
 ## 参考链接
+
 
 > 以下链接仅保留正文仍需回看的核心资料入口。
 
@@ -128,12 +168,5 @@ source_count: 191
 - [Cysharp/UniTask](https://github.com/Cysharp/UniTask)
 - [hatayama/unity-cli-loop](https://github.com/hatayama/unity-cli-loop)
 - [youngwoocho02/unity-cli](https://github.com/youngwoocho02/unity-cli)
-- [CyberAgentGameEntertainment/AssetRegulationManager](https://github.com/CyberAgentGameEntertainment/AssetRegulationManager)
-- [MarkUnity/AssetAuditor](https://github.com/MarkUnity/AssetAuditor)
-- [SolarianZ/UnityAssetChecker](https://github.com/SolarianZ/UnityAssetChecker/blob/main/README_CN.md)
 
 ### 补充阅读
-
-- [ByteTech: ECS 架构设计介绍](https://bytetech.info/videos/set/7288660699621359674/7288640177994465292)
-- [ByteTech: Unity il2cpp 编译流程分享](https://bytetech.info/videos/7134694941254483976)
-- [Project Auditor package](https://docs.unity3d.com/Packages/com.unity.project-auditor@1.1/manual/index.html)

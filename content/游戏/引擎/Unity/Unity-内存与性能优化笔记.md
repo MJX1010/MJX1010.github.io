@@ -8,8 +8,8 @@ tags:
 status: reviewed
 confidence: 0.7
 visibility: public
-last_curated: 2026-06-11
-source_count: 36
+last_curated: 2026-10-30
+source_count: 39
 ---
 
 ## 结论
@@ -178,6 +178,68 @@ source_count: 36
 - [c# - Unity JSON性能对比(LitJson、NewtonsoftJson、SimpleJSON) - 冰封百度的学习笔记 - SegmentFault 思否](https://segmentfault.com/a/1190000019731298)
 - [UPR - Unity专业性能优化工具](https://upr.unity.cn/instructions/test-automation)
 - [Unity着色器编译全流程与优化指南_着色器编译技术-CSDN博客](https://blog.csdn.net/qq_33060405/article/details/136463570)
+
+## GeekTime 精读补充（内存/协程/依赖）
+
+### 托管 vs Native（实践摘要）
+
+- 分清 **Managed（C# 堆 / GC）** 与 **Native（引擎侧资源、图形、物理）**；Profiler 两条线都要看。
+- 减少 GC：少在热路径 
+ew、少装箱、字符串拼接改复用；列表复用 Clear 而非反复分配。
+- Native：纹理/网格/AudioClip 生命周期与卸载；重复引用同一资源时避免「各加载一份」。
+- DOTS/ECS 适合「数据局部性」场景，不是所有玩法都该上；先有测量再迁。
+
+### 协程成本
+
+- 启动协程有固定分配 + 局部变量捕获；嵌套协程便于读但更费跟踪对象。
+- 尽量合并步骤、减少 yield 次数；能用事件/异步任务表达的长等待别堆协程。
+- CPU 痕迹常出现在启动点与 DelayedCallManager 两处，查卡顿时两边都看。
+
+### 预制体依赖
+
+- 预制体上「临时拖一个图/字体占位」会变成加载依赖；动态资源用 ID/地址关联，占位清空。
+- 编码侧：避免在 Update 里拿组件、反复 GetComponent；API 选择对照官方移动优化手册。
+
+## GeekTime R2（Crash / 基础性能习惯）
+
+### Crash 排查顺序
+
+1. 先看是否 **Shader 平台变体/编译** 相关；能改 Shader 就先改。
+2. 动画、粒子等多线程模块异常：对照堆栈搜官方论坛 / Issue Tracker，并查后续 Patch 的 Fixed 列表。
+3. 不要一上来猜业务逻辑；原生崩溃优先符号与复现机型。
+
+### 基础侧习惯（摘自 Base 手稿）
+
+- 热路径少用反复 `string` 拼接，改 `StringBuilder` 或复用缓冲。
+- 暂不用的对象优先失活而非立刻 `Destroy`（视对象池策略而定）。
+- 迁移工程时注意 Assets 与 Library；AssetBundle 要有明确卸载策略。
+
+## GeekTime R3（优化清单压缩）
+
+> 摘自本地手稿「Unity 优化」长文压缩；旧机型数字与 Unity 版本需复核。confidence 建议按条目单独验证。
+
+### 帧率与电源
+
+- 先用 Profiler 看瓶颈再改；不要无目标地「关 VSync 冲 FPS」。
+- `Quality` 里 VSync 与 `Application.targetFrameRate` 联动：目标帧率要匹配品类与散热（待机可大幅降帧省电）。
+- 调低 `Fixed Timestep` 频率可减物理 tick；热路径少写空转 `Update`/`LateUpdate`/`FixedUpdate`，优先事件/委托。
+
+### 资源与 DrawCall
+
+- 不透明贴图优先平台兼容压缩（Android 侧长期以 ETC/ETC2/ASTC 思路选型；透明通道单独评估 RGBA16/32 或拆通道）。
+- UI 图集控制尺寸与合图策略；Mipmap 对 3D 有益、对纯 UI 常浪费内存。
+- 同材质/同 Shader 才利于合批；相近物体可考虑 mesh/材质合并，**远处物体强行合贴图可能更差**。
+- 静态物体打 Static；相机远裁剪与按 Layer 设不同可视距离；Important 像素光数量严控。
+- 粒子：控同屏数量、少开碰撞、小粒子可去掉无用 Alpha；长音频用压缩格式，短音效用未压缩按需。
+
+### 角色 / 场景经验阈值（历史移动端，需按项目重标）
+
+- 角色面数/骨骼/材质数设上限；静态物去掉无用 Animation 组件；尽量不用 MeshCollider，改用代理碰撞体。
+- 遮挡剔除与视锥剔除是减 DC 的主路径；DC 目标随平台代际变化，以本机 Profiler 为准。
+
+### 减少 GC（原则）
+
+- 热路径避免频繁装箱、字符串拼接、临时 List/数组分配；对象池与事件解耦优先于 `SendMessage`。
 
 ## 参考链接
 

@@ -15,3 +15,26 @@ _temp/
 
 # 历史资料目录（非本仓库内容）
 g/
+
+# --- curation 2026-10-29 hardening ---
+# private/ already covers root private/ and content/private/
+# keep large local clones local-only
+_temp/
+g/
+
+# local agent / cache tooling
+.trae/
+.claude/
+.omc/
+.memsearch/
+
+# weread local DB / temp dumps (keep tracked scripts/html/json curated files)
+weread-analysis/*.db
+weread-analysis/*-temp.json
+weread-analysis/output/
+
+# never commit credential-looking filenames if dropped into content by mistake
+**/*密钥*
+**/*secret*
+**/*credentials*
+**/身份证*

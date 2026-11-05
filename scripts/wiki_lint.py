@@ -236,7 +236,16 @@ def build_registry(notes: Iterable[Note]) -> dict[str, list[Note]]:
         keys = {note.path.stem, note.title}
         keys.add(note.rel_path)
         keys.add(note.rel_path.removesuffix(".md"))
+        aliases = note.frontmatter.get("aliases") or note.frontmatter.get("alias") or []
+        if isinstance(aliases, str):
+            aliases = [aliases]
+        if isinstance(aliases, list):
+            for alias in aliases:
+                if isinstance(alias, str) and alias.strip():
+                    keys.add(alias.strip())
         for key in keys:
+            if not key:
+                continue
             registry.setdefault(key, []).append(note)
     return registry
 
@@ -251,6 +260,9 @@ def normalize_wikilink(raw: str) -> str:
 def lint_wikilinks(notes: Iterable[Note], registry: dict[str, list[Note]]) -> list[Finding]:
     findings: list[Finding] = []
     for key, matches in registry.items():
+        # Quartz folder indexes all use filename stem `_index`; ignore that collision.
+        if key == "_index":
+            continue
         if "/" not in key and len(matches) > 1:
             paths = ", ".join(note.rel_path for note in matches)
             findings.append(Finding("warning", matches[0].path, f"可能存在重复页面标识 `{key}`：{paths}"))

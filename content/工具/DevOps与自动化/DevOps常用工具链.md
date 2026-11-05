@@ -1,0 +1,140 @@
+---
+title: DevOps常用工具链
+tags:
+  - 工具
+  - DevOps
+  - Git
+  - Docker
+  - Jenkins
+description: 个人常用 DevOps 工具链的公开实践摘要（不含内网地址与账号）
+status: reviewed
+confidence: 0.7
+visibility: public
+last_curated: 2026-10-30
+source_count: 10
+---
+
+## 结论
+
+- 版本控制以 **Git** 为主；大二进制进 LFS/制品库；`CRLF/LF` 用 `.gitattributes` 钉死。
+- CI（Jenkins 等）负责可重复构建；密钥用凭据插件，不进仓库。
+- 容器（Docker）用于统一构建/运行环境；Windows 容器与 Linux 容器差异要心里有数。
+
+## Git
+
+1. 有意义的原子提交；秘密扫描进 pre-commit 或 CI。
+2. 大文件误提交：及时从历史移除（需团队授权）或至少从后续提交剔除。
+3. submodule 适合第三方引擎插件，不适合当「第二大脑笔记库」。
+
+## Jenkins（概念层）
+
+- 触发方式：轮询 VCS / Webhook / 客户端 hook；优先 Webhook。
+- Python 步骤注意实时 flush 日志，避免「假死」观感。
+- **具体 Job URL、账号属于 private**。
+
+## Docker
+
+- 开发机：Docker Desktop；注意文件共享与卷性能（Windows）。
+- 镜像：固定 tag，不用失控的 `latest` 上生产。
+- 本知识库本地预览亦用 Compose，见仓库根 `docker-compose.yml`。
+
+## Shell / 脚本
+
+- 常用：`rsync`、`awk`、批处理；复杂逻辑优先 Python/ pwsh 并版本化。
+- Unity 命令行构建脚本与 CI 打通（`-batchmode`）。
+
+## GeekTime 精读补充（构建/adb/Git）
+
+## Unity 自动构建补充
+
+- iOS：图标可用 Xcode Asset Catalog / 导出工程生成的 `.appiconset`；多图标方案在 Editor 脚本拷贝到 `Images.xcassets`。
+- 解析 `.car` 可用专用工具做资源核对；正式流水线以可重复脚本为准。
+- 命令行构建参数与证书配置走 CI 密钥库，不进公开笔记。
+
+## adb 常见问题
+
+- `unauthorized` / `offline`：重插授权、检查调试模式与 WLAN adb 端口。
+- 连接超时/拒绝：确认设备监听 `5555`、同网段与防火墙。
+- 与引擎联调时先固定一条「有线可用」基线，再启无线。
+
+## 其他
+
+- FASTBuild：分布式编译加速，需可发现的 worker 可执行文件；缺省会报 unable to find executable。
+- Git：`revert` 保留历史，`reset` 改写未推送历史；大文件误提交尽早从后续提交剔除并加强 ignore。
+
+## GeekTime R2（Docker/Shell/awk/bsdiff/Maven）
+
+### Docker：save/export 区别
+
+- `export/import` 来自容器快照，体积小但丢历史与元数据，适合做「固化基础环境」镜像。
+- `save/load` 保留镜像层历史；多镜像打包能力不同，按场景选。
+- Compose 用于多服务编排；标签钉死，避免漂 `latest`。
+
+### Shell / awk 速查原则
+
+- 多行写入用 heredoc（`<<EOF`）；用 `$?` 判断上一条命令。
+- awk 适合日志/CSV 列抽取与连接数统计；复杂逻辑改 Python 更可测。
+
+### 差分包 bsdiff
+
+- 思路：旧文件建索引 → 与新文件比出 diff/extra → 压缩为 patch。索引阶段常是瓶颈（约 O(n log n)）。
+- 游戏热更可用同类差分思路，但要做校验与失败回滚。
+
+### Maven
+
+- 私服（Nexus 等）统一二方包；Docker 可拉起私服，账号不进公开笔记。
+
+## GeekTime R3（SVN / Linux / Bat 要点）
+
+### SVN（仍在用集中式仓库时）
+
+- 与 Git：集中式 vs 分布式；SVN 全局修订号；分支多为目录拷贝；日志/历史常需联网。
+- 实用命令层：`checkout` / `update` / `commit` / `status` / `log` / `revert`；冲突先理解再 resolve。
+- Hook：`pre-commit` 可强制非空日志；`pre-revprop-change` 控制是否允许改 `svn:log`；Windows 钩子需 bat，勿直接跑 Linux tmpl。
+- `cleanup`、`relocate`、`externals`、`ignore`/`global-ignore` 是常见运维操作；**内网仓库 URL、账号不进公开区**。
+
+### Linux 基础（超 shell 速查）
+
+- 发行版选型直觉：Ubuntu 偏开发桌面；CentOS/RHEL 偏稳定服务器（具体版本以当前 LTS 为准）。
+- 虚拟机：NAT/桥接/Host-Only 差异要先弄清；局域网访问常靠端口映射；BIOS 需开 VT-x/SVM。
+- 与 Android 联调：宿主机 adb + 设备授权；JDK 安装方式多种，版本与构建工具链对齐。
+
+### Windows Bat（精选，非整本语法书）
+
+- 脚本首行常用 `@echo off`；用 `%errorlevel%` 判成败。
+- 目录：`cd /d` 换盘符；`dir /s`、`md`/`rd /s/q`、`del /q/a/f` 慎用强制删除。
+- 排障：`netstat -ano` 查端口占用；环境变量变更后新开终端再验。
+- 复杂逻辑优先 PowerShell/Python；Bat 适合薄封装与遗留流水线。
+
+## GeekTime R4（STF / 自动化 / 工具入口 / 博客归档）
+
+### OpenSTF / DeviceFarmer（概念）
+
+- 开源手机农场：Web 远程真机；社区维护见 DeviceFarmer 镜像线。
+- 常见坑：Node 大版本敏感可用 nvm；劣质数据线导致 disconnect；部分机型需开启 USB 安装权限。
+- 部署直觉：主节点跑 STF + 子节点只暴露 ADB，或主从都跑 STF 以便自动发现设备。**内网地址/公司封装不公开。**
+
+### 自动化测试（概念）
+
+- 客户端自动化应可重复、可分层（冒烟/回归）；与 CI 触发挂钩；具体公司流水线留 private。
+
+### Windows 包管理与个人站
+
+- 包管理可考虑 Chocolatey / Scoop（正版工具安装）。
+- 历史博客：Hexo/Hugo + GitHub Pages 即可；`hexo g/s/d` 流程；**勿在公开笔记写真实邮箱/SSH 私钥步骤细节**（用官方文档）。
+
+### Bat 去重
+
+- `scripts/Windows-Bat命令.md` 与 R3 Bat 精选重复，本轮不再扩写。
+
+## 参考链接
+
+### 官方文档
+
+- [Git Documentation](https://git-scm.com/doc)
+- [Docker Docs](https://docs.docker.com/)
+- [Jenkins User Handbook](https://www.jenkins.io/doc/)
+
+### 补充阅读
+
+- [[IDE与桌面工具]] · [[Unity-编辑器扩展与效率工具笔记]]

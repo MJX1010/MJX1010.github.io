@@ -1,68 +1,70 @@
 ---
-title: AI Coding 与 Agent
+title: AI-Coding-与-Agent
 tags:
-  - ai-coding
-  - llm
-  - agent
+  - AI
+  - Agent
+  - MCP
+  - 编程
+description: AI 编程助手、Agent 与 MCP；含 Unity MCP 选型注意
 status: reviewed
 confidence: 0.7
 visibility: public
-last_curated: 2026-06-11
-source_count: 22
+last_curated: 2026-10-30
+source_count: 7
 ---
 
-## 说明
-- 用途：沉淀 AI 编程、Agent、模型产品与相关生态工具入口
-- 原则：优先保留“工具本体、官方入口、稳定项目、代表性观察文章”
+## 结论
 
-## 一、Agent / AI Coding 工具入口
+- Agent 能提速，但**提交前必须人工审查 diff**；尤其是资源改动与包管理文件。
+- **MCP** 把工具（文件系统、浏览器、Unity Editor）以标准协议暴露给模型；只连接可信服务器。
+- Unity 侧 MCP 实现有多份社区项目，选型看：维护活跃度、权限模型、是否需开编辑器。
 
-- **[MiniMax Agent](https://agent.minimaxi.com/)**：通用 Agent 产品入口，可作为国产通用 Agent 体验参考
-- **[TRAE Solo](https://www.trae.ai/solo)**：AI 编程产品入口，偏向实际开发工作流体验
-- **[AutoCLI](https://github.com/nashsu/AutoCLI)**：面向网页与桌面应用的信息抓取和自动化 CLI，适合扩展 Agent 工具链边界
-- **[YesCode](https://co.yes.vg/subscription)**：面向 Claude Code、Codex、Gemini CLI 的统一路由层，把多家模型供应商收敛到同一个 base URL，并补上自动故障切换、预算封顶和实时费用面板
+## 使用原则
 
-## 二、相关开源项目
+1. 小步提交；禁止把密钥贴进提示词。
+2. 用规则文件（rules/skills）约束仓库内风格，而不是每次口头重复。
+3. 对生成代码跑现有测试/Analyzer。
 
-- **[musistudio/claude-code-router](https://github.com/musistudio/claude-code-router)**：Claude Code 路由与工作流增强项目
-- **[Hmbown/DeepSeek-TUI](https://github.com/Hmbown/DeepSeek-TUI)**：终端里的 DeepSeek Coding Agent，适合参考 CLI Agent 交互形态
-- **[CodeGraphContext/CodeGraphContext](https://github.com/CodeGraphContext/CodeGraphContext)**：本地代码索引图谱与 MCP 服务，适合大仓上下文检索
-- **[zilliztech/memsearch](https://github.com/zilliztech/memsearch)** / **[thedotmack/claude-mem](https://github.com/thedotmack/claude-mem)**：面向 Agent 记忆管理的 Markdown-first 方案
-- **[ComposioHQ/awesome-codex-skills](https://github.com/ComposioHQ/awesome-codex-skills)** / **[obra/superpowers](https://github.com/obra/superpowers)**：Skill 和 workflow 体系参考，适合设计 AI Coding 工作流
-- **[op7418/Claude-to-IM](https://github.com/op7418/Claude-to-IM/blob/main/README.zh-CN.md)**：把 Claude Code 风格的流式会话和工具审批桥接到 Telegram、Discord、飞书等 IM 平台，适合接入团队值班、远程协作或聊天窗口里的 Agent 工作流
+## Unity MCP（公开信息级）
 
-## 三、外部观察与行业信息
+- 典型能力：操作场景、资源、脚本；依赖本地桥接进程。
+- 评估仓库时看 License、Issue 响应、是否请求过广文件系统权限。
+- 设计类 MCP（蓝湖等）属于设计工作流，与引擎 MCP 分开配置。
 
-- **阮一峰对 TRAE SOLO 的观察**：偏行业观察和产品体验总结；原文站点对自动探测常返回 `403`
-- **[learn-coding-agent](https://github.com/sanbuphy/learn-coding-agent/blob/main/README_CN.md)**：Coding Agent 学习路径与实践资料整理
-- **[AprilNEA/claude-code-source](https://github.com/AprilNEA/claude-code-source)**：通过 source map 恢复 Claude Code 源码的学习向仓库，适合研究 CLI Agent 结构
+## 文档转换
 
-## 四、不建议纳入长期知识库的同类页面
+- MarkItDown 等工具适合「文档 → Markdown 供 LLM」；高保真排版另选工具。
 
-- `chatgpt.com/c/...` 会话页
-- `gemini.google.com/app/...` 会话页
-- 带一次性上下文的 prompt / 对话结果页
-- 聚合站里的二手介绍页，如果已经保留官方入口，则通常可以不保留
+## MyNotes 精读（编程工具版图 / Unity MCP 补充）
 
-## 五、后续整理建议
+### 编程助手版图（按形态）
 
-- 如果你的目标是“工具调研”，可再拆成：
-  - `官方产品入口`
-  - `开源增强项目`
-  - `行业观察`
-- 如果目标是“实际使用”，只保留：
-  - 正在用的产品入口
-  - 与当前工作流强相关的开源项目
+| 形态 | 代表 | 备注 |
+|------|------|------|
+| AI 原生编辑器 | Cursor、Windsurf、Trae、Zed | 看规则文件、上下文索引和隐私设置 |
+| 终端 Agent | Claude Code、Gemini CLI | 适合脚本化；权限要收窄到仓库内 |
+| IDE 插件 | Gemini Code Assist（含 JetBrains/Rider 插件）、CodeBuddy、Qodo、Augment | 团队统一一套，避免多插件互相覆盖 |
+| 本地 / 自部署模型 | Ollama、Cherry Studio（多模型客户端）、Qwen3-Coder 等开源模型 | 数据不出本机；效果需按任务实测 |
 
-## 资料收敛说明
+- 第三方「Claude/Gemini 中转站」、Router 拼接他人 Key 的方案，有合规和泄密风险，不推荐，也不在此收录。
 
-- 本页属于“入口型”清单，正文中的产品入口、项目仓库和观察文章已直接绑定链接。
+### Unity MCP 补充
+
+- 第三种实现路线：[IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Unity-MCP) 用 TCP 连接，可以连到**已构建运行中的游戏**。能力更强，暴露面也更大，只在开发构建中启用。
+- 自研 Unity 包可参考 [Unity-Package-Template](https://github.com/IvanMurzak/Unity-Package-Template) 的结构（package.json、Samples~、测试 asmdef），便于通过 UPM git URL 分发。
 
 ## 参考链接
 
-> 本页主入口已直接内联到正文；后续若新增专题文章、CLI 文档或对比评测，再单独保留到此处。
+### 官方 / 规范
+
+- [Model Context Protocol](https://modelcontextprotocol.io/)
+- [MarkItDown](https://github.com/microsoft/markitdown)
+
+### 开源（示例，择一深入）
+
+- [mcp-unity](https://github.com/CoderGamester/mcp-unity)
+- [Unity-MCP (CoplayDev)](https://github.com/CoplayDev/unity-mcp)
 
 ### 补充阅读
 
-- [Claude Code 概述](https://code.claude.com/docs/zh-CN/overview)
-- [Claude Code Hooks reference](https://code.claude.com/docs/en/hooks)
+- [[AI工具与导航]] · [[Unity-编辑器扩展与效率工具笔记]] · [[AI-Skills实践综述]]

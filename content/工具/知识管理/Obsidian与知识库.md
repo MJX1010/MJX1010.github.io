@@ -8,8 +8,8 @@ tags:
 status: reviewed
 confidence: 0.7
 visibility: public
-last_curated: 2026-06-11
-source_count: 5
+last_curated: 2026-10-30
+source_count: 6
 ---
 
 ## 定位说明
@@ -53,6 +53,12 @@ source_count: 5
 
 - 本页保留的是“可形成稳定迁移流程”的工具，不保留零散教程页和搜索结果页。
 - 对导出器、库和插件，正文优先沉淀其处理边界、依赖前提和适用位置，避免只留下仓库链接却不知道如何组合使用。
+
+## MyNotes 精读（插件 / 编辑器 / 图床）
+
+- **Templater**（模板脚本）和 **Dataview**（按 frontmatter 查询列表或表格）是 Obsidian 结构化的两大基础插件。官方文档：[Templater](https://silentvoid13.github.io/Templater/introduction.html)、[Dataview](https://blacksmithgu.github.io/obsidian-dataview/)。
+- 其他 Markdown 编辑器：Typora（所见即所得）、Yank Note（可扩展）、blinko（卡片式速记，可自托管）。都是付费或开源正版渠道。**授权码不写进任何笔记。**
+- 图床：PicGo（多平台上传客户端）配合对象存储或 GitHub 仓库；免费图床（如 SM.MS）只适合非关键图片。长期知识库优先使用仓库内附件。
 
 ## 参考链接
 

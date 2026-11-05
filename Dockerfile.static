@@ -1,0 +1,12 @@
+FROM node:22-slim AS build
+WORKDIR /app
+COPY package.json package-lock.json* ./
+RUN npm ci
+COPY . .
+RUN npx quartz build \
+ && mkdir -p public/weread \
+ && if [ -f weread-analysis/index.html ]; then cp weread-analysis/index.html public/weread/index.html; fi
+
+FROM nginx:alpine
+COPY --from=build /app/public /usr/share/nginx/html
+EXPOSE 80
