@@ -11,7 +11,7 @@ status: reviewed
 confidence: 0.7
 visibility: public
 last_curated: 2026-12-09
-source_count: 13
+source_count: 14
 ---
 
 ## 结论
@@ -222,6 +222,29 @@ assert result.stderr.decode("utf-8", errors="strict") == "完成"
 
 生产排障时写下工具版本、生成端约定、实际原始样例和读取端解码。编码未知时，把失败位置和少量原始字节记入受控日志，再查实际生产端。静默替换未知字节会掩盖不兼容，改变系统区域设置也不能修复每一个既有文件。
 
+## 用固定输入验证文本筛选和仓库状态
+
+按字段分析文本前，先把输入格式、分隔符、字符编码和缺失值定下来。awk 的 NR 是从开始读取以来的记录数，FNR 在换文件时重新开始。数组的 for-in 遍历不保证指定顺序，稳定输出应显式排序或按已知索引。输入可能有带引号或跨行字段时，用完整的格式解析器。
+
+以下程序读三列以竖线分隔的记录。第二列需要非负整数，最后输出构建记录数量、分钟数和非法记录数。用 `build|4|first`、`build|6|second`、`build|?|invalid` 和 `test|8|later` 四行测试，应得到 2、10 和 1。
+
+```awk
+BEGIN { FS = "|" }
+NF != 3 || $2 !~ /^[0-9]+$/ { invalid++; next }
+$1 == "build" { count++; minutes += $2 }
+END {
+    printf "count=%d\nminutes=%d\ninvalid=%d\n", count, minutes, invalid
+}
+```
+
+批量处理文件名时，让工具保留原参数边界。避免用空白切割文件列表，再将结果拼成命令。PATH、脚本工作目录和定时任务启动的环境可能互不相同。先拿带空格的本机样本测试，把退出码和真实路径记录下来。
+
+### Git 和 SVN 分别核对提交视图
+
+Git 把工作区和索引分开。准备提交时分别查看 `git diff` 和 `git diff --cached`。在自动化中可用 `git status --porcelain=v1 -z` 保留复杂文件名并使用稳定输出。忽略规则主要影响未跟踪路径。路径已经被跟踪时，应先确定需要保留的工作区文件，再选择明确的版本控制操作。
+
+SVN 核对工作副本 URL、修订与提交白名单。检查 externals 时记录定义所在目录、拉取来源及所用修订。外部内容缺失可能来自权限、网络或版本，先从可复查的实际目录与输出判断。批量处理未跟踪项前，应先生成完整清单并确认每项归属。
+
 ## 参考链接
 
 ### 官方文档
@@ -236,3 +259,4 @@ assert result.stderr.decode("utf-8", errors="strict") == "完成"
 - [Git 官方命令参考：浅克隆和历史深度](https://git-scm.com/docs/git-clone)
 - [Jenkins Pipeline 的节点与进程步骤](https://www.jenkins.io/doc/pipeline/steps/workflow-durable-task-step/)
 - [Python subprocess 字节流与文本模式](https://docs.python.org/3/library/subprocess.html)
+- [Git 状态与机器可读输出](https://git-scm.com/docs/git-status)
