@@ -7,8 +7,8 @@ description: C++ 实践摘要：生命周期、模板与常见踩坑（提炼自
 status: reviewed
 confidence: 0.8
 visibility: public
-last_curated: 2026-12-08
-source_count: 10
+last_curated: 2026-12-09
+source_count: 11
 ---
 
 > [!note]  
@@ -132,6 +132,38 @@ cmake --build build-msvc --config Debug
 
 遇到旧 Visual C++ 工程无法构建时，先区分几个阶段。MSBuild 提示 `MSB8020` 时先核对工具集注册与安装，提示 `MSB8036` 时核对 SDK。编译器报告 `C1853` 时检查预编译头的来源及语言模式，尤其是一个项目同时包含 `.c` 和 `.cpp` 的情况。要么分别生成各语言的预编译头，要么仅为该翻译单元禁用预编译头。
 
+## 分开验证模板实例化与两阶段构建
+
+成员函数模板可以定义在类内或类外。静态成员的 static 写在类内声明上，类外定义保留模板参数列表。成员函数模板不能声明为 virtual。需要运行时多态时，使用普通虚函数作为入口，再由其实现调用模板。模板声明可见而定义在实例化位置不可用时，先判断定义是否应放入头文件，或是否明确提供了所需的实例化。
+
+```cpp
+#include <cassert>
+#include <type_traits>
+
+struct Twice {
+    template<class T>
+    static T apply(T value) {
+        return value + value;
+    }
+};
+
+template<class T>
+T maximum(T a, T b) {
+    return a < b ? b : a;
+}
+
+int main() {
+    static_assert(std::is_same_v<decltype(Twice::apply(3)), int>);
+    assert(Twice::apply(3) == 6);
+    assert(maximum(2, 5) == 5);
+    assert(maximum(4.5, 4.5) == 4.5);
+}
+```
+
+用 C++17 编译运行，核对模板推导、两个不同实参类型和相等值三个分支。分文件出现未定义引用时，先单独生成对象文件，再检查它是否参与链接以及工具是否链接了 C++ 标准库。GCC 可以按 .cpp 后缀把源文件当 C++ 编译，但 gcc 驱动不会默认添加 C++ 标准库链接参数。通常用 g++ 构建 C++ 可执行程序，并显式选择语言标准。
+
+volatile 适用于实现所约定的特殊访问，例如平台文档定义的某些设备寄存器场景。线程间计数与通知应使用标准原子操作、互斥或其他同步机制。用相同工作负载反复运行并不能证明有数据竞争的程序是正确的。
+
 ## 参考链接
 
 ### 官方文档
@@ -145,3 +177,4 @@ cmake --build build-msvc --config Debug
 - [Microsoft Learn：LNK2019 的原因和检查方式](https://learn.microsoft.com/en-us/cpp/error-messages/tool-errors/linker-tools-error-lnk2019)
 - [C++ 标准草案：map 元素访问](https://eel.is/c++draft/map.access)
 - [CMake 官方教程](https://cmake.org/cmake/help/latest/guide/tutorial/index.html)
+- [GNU GCC 的 C++ 编译驱动说明](https://gcc.gnu.org/onlinedocs/gcc/Invoking-G_002b_002b.html)
