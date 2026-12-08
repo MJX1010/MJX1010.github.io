@@ -75,6 +75,26 @@ iOS 导出时先明确 Podfile 与依赖声明的维护者。由现有解析器�
 
 记录不同文件的生命周期。用户文档、应用支持数据、可再下载缓存和临时文件应通过系统 API 查找对应位置。验证更新仍能读取需保留的旧数据，清理缓存后可以恢复，并检查应用目录签名产物属于哪次构建。旧的 PackageApplication 路径不能作为现行 Xcode 的构建依据。
 
+## 从 Unity 导出步骤追溯 iOS 图标和本地化
+
+先在一个只含两种语言和两套图标资源的测试项目复现。把源 Asset Catalog、目标设置和构建后脚本作为输入，分别在全新导出与重复导出检查是否重建同样的目录。脚本应明确只修改指定 iOS 目标，确保后续的 Xcode 构建仍读取同一份资源清单。
+
+下面的练习检查小型 Contents.json 里声明的图标文件是否都落入了输出目录。
+
+```python
+def referenced_icons(catalog):
+    return {item["filename"] for item in catalog["images"] if item.get("filename")}
+
+def missing_icons(catalog, files):
+    return referenced_icons(catalog) - set(files)
+
+catalog = {"images": [{"filename": "primary.png"}, {"filename": "alternate.png"}, {}]}
+assert missing_icons(catalog, ["primary.png"]) == {"alternate.png"}
+assert not missing_icons(catalog, ["primary.png", "alternate.png"])
+```
+
+实际验收还要核对 Build Settings、归档中的资源与应用名称，以及装到测试设备后的显示。检查清单引用通过只覆盖一层，无法证明签名、设备显示或外部分发成功。
+
 ## 参考链接
 
 ### 官方文档
