@@ -120,6 +120,34 @@ async Task RefreshAsync(CancellationToken lifetime)
 
 代码生成器会在开发或构建环境中执行。登记依赖的实际来源，并用版本锁定和构建结果证明目标工程使用了预期生成器。
 
+## 用局部副本和明确解绑控制回调
+
+Lambda 捕获的是变量。循环里安排延后执行的回调时，如果每段回调都读取同一个计数器，它们可能在循环结束后看到相同的值。需要保存每轮位置时，为本轮创建局部副本。
+
+```csharp
+var actions = new List<Func<int>>();
+for (int i = 0; i < 3; i++)
+{
+    int current = i;
+    actions.Add(() => current);
+}
+```
+
+在循环结束后调用这三个函数，应依次得到 0、1、2。复用控件的事件监听还需要对应的解绑。登记监听时保留用于订阅的委托或绑定句柄。解绑后模拟一次旧事件，确认它不会更新新条目。
+
+## 区分可见性和原子更新
+
+`total++` 由读取、计算和写回组成。多个线程并行执行时，两个线程可能读到同一个旧值，然后都写回同一个增量。对字段使用 `volatile` 无法把这三个动作变成一项原子操作。
+
+```csharp
+int total = 0;
+Parallel.For(0, 2000, _ => Interlocked.Increment(ref total));
+```
+
+等并行循环返回后，此例的结果应为 2000。如果业务要求同时更新计数和另外几个字段，并保持它们成组一致，需要用同一把锁或选用明确的同步结构保护整个不变式。单个原子计数器只能保证该字段操作的原子性。一次测试中普通 `++` 恰好得到了期望结果，也不能证明它适用于多线程。
+
+[Microsoft Learn：Interlocked.Increment 的原子行为](https://learn.microsoft.com/en-us/dotnet/api/system.threading.interlocked.increment)
+
 ## 参考链接
 
 ### 官方文档
