@@ -10,7 +10,7 @@ status: reviewed
 confidence: 0.8
 visibility: public
 last_curated: 2026-12-09
-source_count: 6
+source_count: 7
 ---
 
 > [!note] 版本说明  
@@ -106,6 +106,12 @@ C++ 数组从 0 开始，Lua 序列通常从 1 开始。通过具体脚本桥接
 
 [Epic 的 Unreal C++ 编程说明](https://dev.epicgames.com/documentation/unreal-engine/introduction-to-cplusplus-programming-in-unreal-engine)
 
+## 分开验证模块依赖和 Sequencer 状态
+
+一个插件的公共头文件若暴露另一模块的类型，通常需要在 Build.cs 声明公共依赖。只在实现文件使用的依赖优先设为私有。用最小的两个模块复现时，先构建含该公共头的独立消费者，再检查目标是否还需要链接对应模块。包含和链接分别失效时，常分别表现为头文件无法找到和未解析外部符号。
+
+关卡演出也有两个独立入口。Level Sequence 资产保存轨道和关键帧。场景中的 Level Sequence Actor 绑定资产与对象，由播放控制器执行。做一个只移动立方体的演示，分别测试播完、播到一半停止和停止后重播。在启用 Restore State 与选择保留状态时分别记录结束位置。要验证两个序列同时操控一个对象时的行为，可先各自单独运行，再按项目预期的顺序播放与停止。旧工程观察到的倒带顺序依赖当时的绑定、完成模式与引擎版本。
+
 ## 参考链接
 
 ### 官方文档
@@ -116,3 +122,4 @@ C++ 数组从 0 开始，Lua 序列通常从 1 开始。通过具体脚本桥接
 
 - [[Unreal-Engine]] · [[UE-内存性能与打包]]
 - [Tencent/UnLua 项目与使用入口](https://github.com/Tencent/UnLua)
+- [Unreal Engine 4.27 Sequencer](https://dev.epicgames.com/documentation/en-us/unreal-engine/sequencer-overview?application_version=4.27)

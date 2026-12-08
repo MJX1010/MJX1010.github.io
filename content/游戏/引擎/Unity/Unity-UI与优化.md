@@ -9,8 +9,8 @@ description: Unity UI 选型、UGUI 常见坑与优化原则总览；细节见 U
 status: reviewed
 confidence: 0.75
 visibility: public
-last_curated: 2026-10-29
-source_count: 4
+last_curated: 2026-12-09
+source_count: 5
 ---
 
 ## 结论
@@ -42,6 +42,14 @@ source_count: 4
 - GeekTime `Unity UI.md` 中的适配、层级、遮罩、Canvas、事件与 TMP 条目已吸收为上述原则与 [[Unity-UGUI与UI工具笔记]] 结构。
 - 不再在公开区保留「纯链接清单」形态。
 
+## 用单变量实验定位 Canvas 重建
+
+在空场景放一个 Canvas，添加 30 个静态图标和一个每秒更新多次的数字。准备两个布局，第一组共用一个 Canvas，第二组把数字放入子 Canvas。两组使用相同布局、纹理、材质和更新频率。先预热，再用 Profiler 记录 UI 构建与布局耗时，用 Frame Debugger 确认绘制批次及打断批次的原因。仅对比某一帧的 Draw Call 容易误判。应同时比较交互时段的主线程耗时和批次数。
+
+分 Canvas 有望隔离频繁变化的几何，却可能增加绘制批次。图形的纹理、材质、遮罩和透明绘制顺序都会影响能否合批。两张同材质图之间若夹着一个重叠、需不同材质绘制的对象，单纯把它们放进同一图集也可能没有收益。
+
+九宫格遇到边框过厚时，用同一 Canvas、同一尺寸的两个 Image，只改一个 Sprite 的 Pixels Per Unit 或 Image 的 Pixels Per Unit Multiplier。检查四边厚度及中间区域。覆盖同一页面的全局参考像素密度之前，先回归其余面板和多分辨率布局。
+
 ## 参考链接
 
 ### 官方文档
@@ -52,3 +60,4 @@ source_count: 4
 ### 补充阅读
 
 - 相关专题：[[Unity-UGUI与UI工具笔记]] · [[Unity-内存与性能优化笔记]] · [[Unity-知识索引]]
+- [Unity UI 优化指南](https://unity.com/how-to/unity-ui-optimization-tips)

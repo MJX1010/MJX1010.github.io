@@ -9,8 +9,8 @@ description: Unity 出包到 Android/iOS 的常见坑与排查顺序；商店与
 status: reviewed
 confidence: 0.7
 visibility: public
-last_curated: 2026-10-30
-source_count: 6
+last_curated: 2026-12-09
+source_count: 7
 ---
 
 ## 结论
@@ -55,6 +55,14 @@ source_count: 6
 - 2019→2022 常见：`mainTemplate.gradle` 的 `aaptOptions.noCompress` 需纳入 `unityStreamingAssets`；旧 `Assets/Plugins/Android/res` 资源需迁到 AAR / `*.androidlib`。
 - 细节环境矩阵见移动端页 R3；本机路径不公开。
 
+## 按构建产物找回原生堆栈
+
+Android 原生崩溃先核对版本、ABI、库名和 Build ID。对同一个 APK 或 AAB，如果崩溃发生在 `libil2cpp.so`，按该构建的符号归档查找匹配库。引擎符号和项目生成的符号来源不同，开启引擎代码剥离时尤其应核对最终库与符号。只选一个相同 Unity 版本的历史归档可能解出无关函数。
+
+以一条脱敏记录练习。保存异常类型、ABI、库名和相对地址，再从该次构建拿到符号，由本地符号化工具核对崩溃帧。仅含公开符号的包可能足够还原函数名，文件和行号还取决于调试信息。对 JNI 崩溃，再检查调用线程、Attach/Detach 和调用对象是否仍有效。中间出现一行 Error 并不足以确认该行是崩溃根因。
+
+可复核的故障记录应能从包的版本定位符号、从符号回到函数，最后在同类设备验证触发条件。报告中的账户、设备标识和非公开堆栈应留在项目受控范围内。
+
 ## 参考链接
 
 ### 官方文档
@@ -65,3 +73,4 @@ source_count: 6
 ### 补充阅读
 
 - [[移动端接入与平台问题]] · [[Unity-热更新与资源配置工程化笔记]] · [[Unity-知识索引]]
+- [Unity 2022.3 Android 符号](https://docs.unity3d.com/2022.3/Documentation/Manual/android-symbols.html)
