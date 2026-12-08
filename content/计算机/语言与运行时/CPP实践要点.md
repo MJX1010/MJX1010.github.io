@@ -7,8 +7,8 @@ description: C++ 实践摘要：生命周期、模板与常见踩坑（提炼自
 status: reviewed
 confidence: 0.8
 visibility: public
-last_curated: 2026-12-09
-source_count: 9
+last_curated: 2026-12-08
+source_count: 10
 ---
 
 > [!note]  
@@ -119,6 +119,19 @@ assert(counts.size() == 1);
 
 静态成员函数模板可以在类内定义，也可以在类外写限定名定义。类外的定义无需再写 `static`。资源释放则要追踪所有权：对于装有借用指针的容器，清空容器时不能由它销毁所指对象。若容器拥有实例，优先用有明确所有权的类型表示。
 
+## Windows 上核对生成器、工具集和平台 SDK
+
+在 Visual Studio Developer PowerShell 中先检查 `cl`、`cmake --version`，再确认项目指定的工具集、架构和 Windows SDK。只看到一个 `cl.exe` 文件不能证明 MSBuild 注册并能使用该工具集。
+
+```powershell
+cmake -S . -B build-msvc -G "Visual Studio 17 2022" -A x64
+cmake --build build-msvc --config Debug
+```
+
+从已有 `CMakeLists.txt` 的目录执行。第一条生成工程文件，第二条才编译和链接。转换到 MinGW 时，用对应终端和新的构建目录，避免读取 MSVC 留下的工具链配置。
+
+遇到旧 Visual C++ 工程无法构建时，先区分几个阶段。MSBuild 提示 `MSB8020` 时先核对工具集注册与安装，提示 `MSB8036` 时核对 SDK。编译器报告 `C1853` 时检查预编译头的来源及语言模式，尤其是一个项目同时包含 `.c` 和 `.cpp` 的情况。要么分别生成各语言的预编译头，要么仅为该翻译单元禁用预编译头。
+
 ## 参考链接
 
 ### 官方文档
@@ -131,3 +144,4 @@ assert(counts.size() == 1);
 - [[C-CSharp-CPP参考]] · [[UE-C++与蓝图]]
 - [Microsoft Learn：LNK2019 的原因和检查方式](https://learn.microsoft.com/en-us/cpp/error-messages/tool-errors/linker-tools-error-lnk2019)
 - [C++ 标准草案：map 元素访问](https://eel.is/c++draft/map.access)
+- [CMake 官方教程](https://cmake.org/cmake/help/latest/guide/tutorial/index.html)

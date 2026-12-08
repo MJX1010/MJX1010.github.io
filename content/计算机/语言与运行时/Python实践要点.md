@@ -7,8 +7,8 @@ description: Python 做工具脚本/导出时的实践摘要
 status: reviewed
 confidence: 0.8
 visibility: public
-last_curated: 2026-12-09
-source_count: 3
+last_curated: 2026-12-08
+source_count: 4
 ---
 
 ## 结论
@@ -45,6 +45,20 @@ assert json.loads(content) == payload
 
 可在一个干净虚拟环境中分别验证正确依赖、缺失依赖和错误启动目录。工具的退出状态应能区分输入损坏、依赖缺少与处理失败。诊断信息保留版本和错误类别，发布给他人时用可复现的相对路径示例。
 
+## 在旧环境之外重建项目依赖
+
+Python 路径变化后，旧的 `pip.exe` 启动器可能还指向原解释器。先验证解释器，再由它调用 `pip`。Windows 下可在项目目录执行下面的命令。
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -c "import sys; print(sys.executable); print(sys.prefix != sys.base_prefix)"
+.\.venv\Scripts\python.exe -m pip --version
+```
+
+核对第二条命令的首行指向新环境，末行是 `True`。第三条命令输出中的路径也应位于新环境。随后按项目已确认的依赖声明安装。搬迁工程目录后，从依赖文件重建环境。Linux 用户在同样的位置使用 `.venv/bin/python`。
+
+系统工具经常依赖发行版自带的 Python。安装业务依赖时使用项目环境，避免改动系统解释器和全局软件包。
+
 ## 参考链接
 
 ### 官方文档
@@ -55,3 +69,4 @@ assert json.loads(content) == payload
 
 - [[编程语言]] · [[DevOps常用工具链]]
 - [Python 文档：文本与二进制 I/O](https://docs.python.org/3/library/io.html#text-i-o)
+- [Python venv 官方文档](https://docs.python.org/3/library/venv.html)
