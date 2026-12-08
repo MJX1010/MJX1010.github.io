@@ -8,8 +8,8 @@ tags:
 status: reviewed
 confidence: 0.7
 visibility: public
-last_curated: 2026-12-08
-source_count: 12
+last_curated: 2026-12-09
+source_count: 13
 ---
 
 ## 结论
@@ -114,7 +114,7 @@ source_count: 12
 
 - `OnEnable` 阶段 Group 可能 `EnsureValidState` 提前把某 Toggle `isOn=true`，若业务回调尚未绑定会「空触发」。
 - 稳妥序：Awake 里先断开/延后 `group` 绑定 → 绑定业务 `onValueChanged` → 再设置 `group` 与默认选中。
-- 以本机版本复测为准；标 draft。
+- 按实际 Editor 和 UGUI 包版本复测。组件之间的启用顺序应由绑定流程显式控制。
 
 ## 从参考分辨率到实际布局与点击
 
@@ -138,6 +138,14 @@ source_count: 12
 
 验收正常完成、刚启动即关闭、动画中途换内容和回池后重开四种场景。检查最后的可见性、点击拦截和监听数量。使用第三方动画库时，按目标版本核对完成回调和取消回调的行为。
 
+## 验收默认选中与字体缺字
+
+在同一预制体放三个有相同 ToggleGroup 的 Toggle。分别记录列表刚启用、恢复已选项、用户再点击当前项、切到另一项时的业务回调。对初始化可以用不通知的赋值方法，例如 `SetIsOnWithoutNotify`，然后主动执行一次页面的初始刷新。用户切换时仍通过事件更新。验证旧项取消和新项选中都会反映到界面，同时业务选中动作只执行一次。
+
+字体诊断可以从一行混合文本开始，例如 `菜单 A，金币 ⑴`。在相同字号和场景中分别检查主字体是否含有对应字形、字体资产是否已包含字形、后备链能否命中。静态图集可由字符表预烘焙，制作时把常用标点也列入。动态字体资产还需要可用的源字体与图集空间。后备资产会增加额外查找，使用不同字体资产也可能增加绘制开销。用冷启动与打开页面后的两组内存、图集和清晰度检查来验证改法。
+
+TextMesh Pro 包版本会影响可见菜单和包资源布局。公共示例只需引入对应版本的 Essential Resources，不要求复制 Examples & Extras，也不要求把课程字体或截图打包。
+
 ## 参考链接
 
 > 以下链接作为本笔记的资料来源保留。
@@ -156,3 +164,4 @@ source_count: 12
 - [基于 Unity TextMeshPro 的图文混排和超链接功能](https://www.lfzxb.top/unity-textmeshpro-something/)
 - [WillRenderCanvases 源码解读](https://edu.uwa4d.com/lesson-detail/79/99/0?isPreview=0)
 - [Unity UI 1.0 Canvas Scaler](https://docs.unity3d.com/Packages/com.unity.ugui%401.0/manual/script-CanvasScaler.html)
+- [Unity UI ToggleGroup API](https://docs.unity3d.com/Packages/com.unity.ugui@1.0/api/UnityEngine.UI.ToggleGroup.html)

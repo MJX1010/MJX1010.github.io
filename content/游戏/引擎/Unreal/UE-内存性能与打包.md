@@ -10,7 +10,7 @@ status: reviewed
 confidence: 0.8
 visibility: public
 last_curated: 2026-12-09
-source_count: 8
+source_count: 9
 ---
 
 > [!note] 版本说明  
@@ -99,6 +99,14 @@ Unreal 工程内能搜索到资源，只证明编辑器可以访问该资产。�
 
 [Epic 的断言用法与各构建配置](https://dev.epicgames.com/documentation/en-us/unreal-engine/asserts-in-unreal-engine)
 
+## 用重复开关和引用路径判断内存滞留
+
+在固定场景完成资源预热和一次基线内存记录。重复打开、关闭同一个窗口十次，等待异步加载与关闭动画结束，再回到相同场景。用相同方式采第二次，并在相同的诊断条件下继续重复。如果对象数稳定或内存到达平台，先检查缓存、资源池容量和常驻资源。仅对比程序启动与第一次进入界面，无法区分一次性初始化和长期滞留。
+
+如果同类窗口对象随每轮上升，先找持有它的引用。排查定时器、委托、Lua 绑定和缓存时，从关闭入口核对取消或解绑是否成对。在本机受控实验中可比较垃圾回收前后的结果，强制回收不适合作为正常关闭逻辑。
+
+UE4 的 `UObject` 应通过框架管理。需要持有对象时让回收系统看见相应强引用，例如由可达对象持有的 `UPROPERTY` 字段。把一个局部原生指针置空并不能释放其他所有者的引用。原生 C++ 值和对象按各自的所有权处理，`TSharedPtr` 不用于接管 `UObject`。升级到 UE5 前按目标版本核对 `TObjectPtr`、弱引用和软引用各自的语义。
+
 ## 参考链接
 
 ### 官方文档
@@ -110,3 +118,4 @@ Unreal 工程内能搜索到资源，只证明编辑器可以访问该资产。�
 
 - [[Unreal-Engine]] · [[Unity-内存与性能优化笔记]]（对照方法论，API 不同）
 - [Epic 当前引擎文档：Cook、Stage 与打包流程](https://dev.epicgames.com/documentation/en-us/unreal-engine/packaging-your-project)
+- [Unreal 对象指针与引用](https://dev.epicgames.com/documentation/en-us/unreal-engine/object-pointers-in-unreal-engine)
