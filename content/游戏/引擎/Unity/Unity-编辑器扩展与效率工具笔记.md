@@ -9,8 +9,8 @@ description: Unity 编辑器扩展、多开联调与效率工具选型；强调�
 status: reviewed
 confidence: 0.7
 visibility: public
-last_curated: 2026-12-08
-source_count: 7
+last_curated: 2026-12-09
+source_count: 8
 ---
 
 ## 结论
@@ -32,7 +32,7 @@ source_count: 7
 | 方案 | 适用 | 注意 |
 |------|------|------|
 | [ParrelSync](https://github.com/VeriorPies/ParrelSync) | 本地开第二 Editor 测联机 | 镜像工程；注意 Library 体积与插件兼容 |
-| `mklink` 克隆 Assets/ProjectSettings/Library | 脚本可控、不依赖包 | Windows 需管理员或开发者模式；删链接勿删源 |
+| 独立验证副本 | 按提交验收编辑器与联调 | 项目、包清单和缓存各有独立落点 |
 | Unity 官方 Multiplayer Play Mode（新版本） | 官方路径优先跟进 | 以当前 LTS 文档为准 |
 
 实践要点：第二实例改端口/PlayerId；不要两个实例同时写同一非库资源而不沟通。
@@ -95,6 +95,12 @@ ParrelSync 可在本机从同一 Unity 项目打开多个编辑器实例。不�
 
 如果编辑工具修改了 Prefab，分别验证撤销、重做和重新打开工程后的状态。保存结果和 Undo 记录属于不同证据。用同一个样本核对绑定、保存、撤销、再生成四个环节，定位异常发生在输入、修改还是生成阶段。
 
+## 让多实例联调的缓存和状态彼此隔离
+
+复制同一个已知提交到两个各自可写的验证目录。两个 Editor 应明确各自的项目路径、端口和测试身份。每个副本用自己的资源导入缓存。仅拷贝 Assets 不足以复现包依赖，需要核对 ProjectSettings、Packages 及包锁。已有联机辅助包时，先确认它对缓存和同步的契约。
+
+在编辑器工具中加入路径和状态回读。能列出场景并不意味着目标 Editor 已完成编译。每次调用前后记录确切工程和当前编辑状态。验证第一次打开、等待导入、连接超时和版本不匹配。关掉测试副本也不能顺带影响原项目或另一个 Editor 的未保存内容。
+
 ## 参考链接
 
 ### 官方文档
@@ -111,3 +117,4 @@ ParrelSync 可在本机从同一 Unity 项目打开多个编辑器实例。不�
 - [[Unity-框架与工具]] · [[Unity-知识索引]] · [[AI-Coding-与-Agent]]
 - [Unity 2022.3 SerializedObject](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/SerializedObject.html)
 - [ParrelSync 项目与本机多人验证](https://github.com/VeriorPies/ParrelSync)
+- [Unity Hub 管理项目](https://docs.unity.com/en-us/hub/project-manage)

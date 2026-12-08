@@ -10,7 +10,7 @@ status: reviewed
 confidence: 0.7
 visibility: public
 last_curated: 2026-12-09
-source_count: 7
+source_count: 8
 ---
 
 ## 结论
@@ -63,6 +63,12 @@ Android 原生崩溃先核对版本、ABI、库名和 Build ID。对同一个 AP
 
 可复核的故障记录应能从包的版本定位符号、从符号回到函数，最后在同类设备验证触发条件。报告中的账户、设备标识和非公开堆栈应留在项目受控范围内。
 
+## 从最小本地片源定位移动视频失败
+
+先用可公开使用的短视频做本地片源，把加载、Prepare 完成、首帧显示和播完回调分别记录。再分别让同一片源通过本地文件、项目打包资源以及受控的正常 HTTPS 源运行。每次只改一项，查目标设备的音视频编解码、封装格式、分辨率和音轨，避免将某一旧设备与资源打包方式的故障写成全平台规则。
+
+如果只有通过资源包加载时失败，对比直接引用与包内路径、依赖、构建平台和实际载入的字节。播放 URL 失败时，检查证书、时间与真实访问结果。本地片源正常只能排除部分播放器问题，URL 异常不应通过放宽证书验证处理。验收页面关闭、跳到下一段以及失败重试，确认旧播放器回调和目标纹理已释放。
+
 ## 参考链接
 
 ### 官方文档
@@ -74,3 +80,4 @@ Android 原生崩溃先核对版本、ABI、库名和 Build ID。对同一个 AP
 
 - [[移动端接入与平台问题]] · [[Unity-热更新与资源配置工程化笔记]] · [[Unity-知识索引]]
 - [Unity 2022.3 Android 符号](https://docs.unity3d.com/2022.3/Documentation/Manual/android-symbols.html)
+- [Unity Video Player 手册](https://docs.unity3d.com/2022.3/Documentation/Manual/class-VideoPlayer.html)

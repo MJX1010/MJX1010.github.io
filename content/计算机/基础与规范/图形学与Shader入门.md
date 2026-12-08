@@ -9,7 +9,7 @@ status: reviewed
 confidence: 0.8
 visibility: public
 last_curated: 2026-12-09
-source_count: 5
+source_count: 6
 ---
 
 > 正文使用通用图形学概念与 Unity 2022.3 示例。具体渲染管线的接口按项目版本核对。
@@ -64,6 +64,14 @@ source_count: 5
 
 [Unity 2022.3 的 Renderer.material API](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Renderer-material.html)
 
+## 用方向和椭圆约束计算屏幕边缘指示器
+
+把目标投影到屏幕，再统一到界面坐标。判断可见性需要同时检查投影是否有效和坐标是否在可用矩形内。相机后方的目标单独制定方向策略。对分屏、DPI 缩放和安全区，先使用实际承载界面的坐标与范围。
+
+当目标落在屏幕外，令 d=(dx,dy) 表示从可用区域中心指向目标投影的方向，椭圆横纵半径分别为 a、b。将 d 乘上 1/√((dx/a)²+(dy/b)²) 即落到椭圆边缘。该形式无须计算斜率，竖直方向也可直接处理。零方向或半径无效时应使用约定的隐藏或降级策略。
+
+按正上、正右、斜上、屏幕中心、分屏偏移以及屏幕尺寸变化逐项检查。对每个边缘点回代椭圆方程，验证绝对位置之外还应验证指示器的朝向。
+
 ## 参考链接
 
 ### 官方文档
@@ -73,3 +81,4 @@ source_count: 5
 ### 补充阅读
 
 - [[Unity-UI与优化]] · [[算法与计算机基础]]
+- [Unreal 世界到 Widget 投影 API](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/UMG/Blueprint/UWidgetLayoutLibrary/ProjectWorldLoca-)

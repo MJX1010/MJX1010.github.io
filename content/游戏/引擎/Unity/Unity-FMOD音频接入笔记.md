@@ -8,8 +8,8 @@ tags:
 status: reviewed
 confidence: 0.7
 visibility: public
-last_curated: 2026-06-11
-source_count: 6
+last_curated: 2026-12-09
+source_count: 7
 ---
 
 ## 结论
@@ -82,6 +82,12 @@ source_count: 6
 
 - [问答 | Audiokinetic](https://www.audiokinetic.com/qa/7918/unity-%E4%B8%AD%E4%BD%BF%E7%94%A8videoplayer%E6%92%AD%E6%94%BE%E8%A7%86%E9%A2%91%EF%BC%8C%E8%A7%86%E9%A2%91%E8%87%AA%E5%B8%A6%E7%9A%84%E9%9F%B3%E6%95%88%E6%97%A0%E6%B3%95%E6%92%AD%E6%94%BE)
 
+## 用小场景验证 Bank 和事件实例的生命周期
+
+制作一个只播放短提示声的测试事件和一个循环环境声。构建指定平台的 Bank 后，从空场景依次验证 Bank 加载、事件解析、播放、停止和卸载。排查 event not found 时，核对当前平台 Bank 是否已加载、用于按路径查找的字符串信息是否可用、事件是否在当前 Bank 版本内。Editor 能预览声音，只能说明当前编辑环境能解析它。
+
+短提示声与循环声使用不同的所有权。无需再控制的一次性实例可以在成功启动后交由系统回收。循环声或允许暂停、调参的实例应保存句柄，在关闭时停止并释放。卸载 Bank 前先核对该 Bank 对应的实例。重复切换语言或场景两次，记录每轮实例数、Bank 数与播放结果，确认旧版本声音没有串到下一轮。
+
 ## 参考链接
 
 > 以下链接作为本笔记的资料来源保留。
@@ -96,3 +102,4 @@ source_count: 6
 ### AI 相关链接
 
 - [检查 FMOD event 是否播放](https://qa.fmod.com/t/can-unity-check-if-certain-fmod-event-is-playing/15342/7)
+- [FMOD Unity 集成手册](https://www.fmod.com/docs/2.03/unity/index.html)
