@@ -8,8 +8,8 @@ tags:
 status: reviewed
 confidence: 0.7
 visibility: public
-last_curated: 2026-12-08
-source_count: 40
+last_curated: 2026-12-09
+source_count: 41
 ---
 
 ## 结论
@@ -258,6 +258,14 @@ ew、少装箱、字符串拼接改复用；列表复用 Clear 而非反复分�
 
 例如列表每帧为 50 个条目格式化时间，先把显示更新限制到数据实际变化时，再改格式化方式。若分配减少而长帧无改善，应继续检查布局重建、资源上传或其他热点。
 
+## 对照协程的启动、恢复和取消时机
+
+在空场景建一个脚本，调用 StartCoroutine 后立即写一条调用方日志，协程在第一次 yield 前后各写一条。可观察到启动阶段执行到第一次让出后，调用方会继续。确实需要等待子协程完成的调用者，应在适用的协程中明确等待。协程适合分帧工作，但其主体通常仍在 Unity 主线程，不能把阻塞 I/O 写法直接放进去。
+
+用窗口打开、窗口关闭、回池重用三种路径核对停止行为。GameObject 失活和只禁用 MonoBehaviour 的表现不同，若这两条路径都应取消工作，所有者应显式停止并验证回调不会跨轮次执行。Profiler 中把第一次 yield 之前的调用和后来主循环中恢复的开销分别看，再比较一次性任务与高频每帧任务的分配。
+
+图形优化做同条件对照。先选一个帧与固定的相机路线，用 Frame Debugger 检查材质、Shader Pass、遮罩与排序。再分别切换一个候选选项，比较主线程、渲染线程、GPU 耗时和内存。合批数下降不保证整体加快。预制体上的直接资源引用也会影响加载依赖，优先核对实际包依赖和卸载结果。
+
 ## 参考链接
 
 > 以下链接仅保留正文仍需回看的核心资料入口。
@@ -268,3 +276,4 @@ ew、少装箱、字符串拼接改复用；列表复用 Clear 而非反复分�
 - [Unity移动端游戏性能优化简谱 - UWA学堂](https://edu.uwa4d.com/course-intro/0/430?purchased=false&entrance=3)
 - [mysheng8/SnapDragonProfilerCLI](https://github.com/mysheng8/SnapDragonProfilerCLI)
 - [Unity 手册：Profiler](https://docs.unity3d.com/Manual/Profiler.html)
+- [Unity 协程文档](https://docs.unity3d.com/2022.3/Documentation/Manual/Coroutines.html)

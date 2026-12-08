@@ -9,8 +9,8 @@ description: Animator/Timeline 与 DOTween 实践摘要（提炼自个人学习�
 status: reviewed
 confidence: 0.65
 visibility: public
-last_curated: 2026-10-30
-source_count: 5
+last_curated: 2026-12-09
+source_count: 6
 ---
 
 ## 结论
@@ -48,6 +48,14 @@ source_count: 5
 - DOTween 免费版来自官网或 GitHub（Demigiant/dotween），Pro 版通过 Asset Store 购买。
 - 调缓动曲线可对照 [easings.net](https://easings.net/) 的可视化。团队统一常用 Ease，避免每个界面各调一套。
 
+## 让动作控制与过场绑定各有所有者
+
+用两个简单对象走完整流程。给角色一个含待机与移动的 Animator Controller，测试同帧切换参数、主动从头播放以及暂停状态下的更新时间。用 Timeline 在另一对象上组成两段镜头，分别验证片段重叠、暂停恢复和播完后应保留的值。把同一 Timeline 资产挂到两个不同场景对象上，检查每个 PlayableDirector 的轨道绑定。
+
+定位切换异常时，分别记录层、当前状态、下一状态和过渡是否活动。Avatar Mask、同步层和权重会改变混合结果，先单独关闭其中一个条件再比对。只有明确需要重新绑定全部属性时才调用 Rebind，普通跳到起点可从正确的状态、层和归一化时间明确发起。
+
+补间曲线影响进度随时间的变化。若从固定起点到终点必须匀速，显式选线性缓动并核对等时间点的位移。对象在补间中被回收时，只停止这轮持有的补间，再刷新新一轮初始值。验收开启、取消、复用和切场景四种路径，确认上一次完成回调不会改写本轮状态。
+
 ## 参考链接
 
 ### 官方文档
@@ -58,3 +66,4 @@ source_count: 5
 ### 补充阅读
 
 - [[Unity-UI与优化]] · [[Unity-框架与工具]] · [[Unity-知识索引]]
+- [Unity PlayableDirector API](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Playables.PlayableDirector.html)
