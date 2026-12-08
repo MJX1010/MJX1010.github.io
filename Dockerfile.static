@@ -4,8 +4,7 @@ COPY package.json package-lock.json* ./
 RUN npm ci
 COPY . .
 RUN npx quartz build \
- && mkdir -p public/weread \
- && if [ -f weread-analysis/index.html ]; then cp weread-analysis/index.html public/weread/index.html; fi
+ && node scripts/publish_collections.mjs
 
 FROM nginx:alpine
 COPY --from=build /app/public /usr/share/nginx/html

@@ -109,7 +109,7 @@ aliases:
 | [[商业与管理书单]] | 产品、运营、商业、理财 |
 | [[认知与成长书单]] | 思维、学习方法、心理学 |
 
-📖 [在线浏览完整书架](/weread/) · 📊 [清理报告](https://github.com/MJX1010/MJX1010.github.io/tree/main/weread-analysis)
+📚 <a href="/collections/" data-router-ignore>收藏中心</a> · 📖 <a href="/weread/" data-router-ignore>微信读书</a> · 📊 [清理报告](https://github.com/MJX1010/MJX1010.github.io/tree/main/weread-analysis)
 
 ---
 
