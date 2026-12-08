@@ -9,7 +9,7 @@ tags:
 status: reviewed
 confidence: 0.7
 visibility: public
-last_curated: 2026-06-11
+last_curated: 2026-12-08
 source_count: 29
 ---
 
@@ -178,6 +178,16 @@ source_count: 29
 - [Unity资源管理 | 走停人生路](https://tonytang1990.github.io/2016/10/13/Unity%E8%B5%84%E6%BA%90/)
 - [CDN 资源管理 YooAsset](https://uos.unity.cn/doc/cdn/yoo-asset)
 - [(Unity 3D) 盘点 Github 上的那些 AssetBundle 框架_yooasset xasset-CSDN博客](https://blog.csdn.net/weixin_41292299/article/details/137928358)
+
+## 用最小 Prefab 确认 Sprite 依赖真的进入包
+
+Prefab 在 Editor 中显示正常，只说明编辑器能访问工程资源。打包产物还要包含 Prefab 的实际依赖，或能由运行时先加载该依赖。用一个 `Image` 制作样本，分别验证默认 Sprite、空占位与运行时加载三种状态。记录 Prefab 和 Sprite 被分到哪里，成品中是否能取到它们，以及缺失时界面如何显示。
+
+如果 Sprite 在另一个 Bundle 中，核对构建输出的依赖关系和运行时加载顺序。已经加载 Prefab 并不证明像素资源也已就绪。资源替换和重复打开界面时还要核对释放顺序，防止仍被使用的贴图提前卸载。
+
+纹理尺寸是否调整要看导入设置、目标压缩格式及平台支持。例如格式的压缩块尺寸可能影响导入结果，即使源图的宽高不符合某个旧项目的规则也不代表运行时不可用。核对实际导入和打包后的像素尺寸、格式以及目标设备显示效果。
+
+[Unity 2022.3 的 AssetBundle 依赖说明](https://docs.unity3d.com/2022.3/Documentation/Manual/AssetBundles-Dependencies.html)
 
 ## 参考链接
 
