@@ -8,7 +8,7 @@ status: reviewed
 confidence: 0.8
 visibility: public
 last_curated: 2026-12-09
-source_count: 5
+source_count: 6
 ---
 
 ## 结论
@@ -75,6 +75,22 @@ assert record_id.fullmatch("AB-０１２３") is None
 
 处理多行文本时，先确认是要找某行、整个块还是多个块。用样例补齐最后一个换行、找不到边界及空输入。对会来自网络或批处理的大文本，先用长度、行数或结构限制缩小工作量。尽量简单地表达边界，避免嵌套模糊量词。有执行超时功能的引擎可再规定时间预算，遇到超时按明确错误或降级处理。异步调度会改变等待所在的线程，无法消除解析成本。
 
+## 分开处理启动目录、资源目录与程序产物
+
+同一脚本可能被用户从其他目录启动。读取随脚本分发的小型测试配置时，先按脚本位置定位资源，再按配置约定解码。将以下示例保存为 main.py，旁边准备内容为 `{"label":"示例"}` 的 UTF-8 settings.json。从另一个工作目录运行，结果应一致。
+
+```python
+from pathlib import Path
+import json
+
+settings_path = Path(__file__).resolve().with_name("settings.json")
+with settings_path.open(encoding="utf-8") as stream:
+    settings = json.load(stream)
+assert settings["label"] == "示例"
+```
+
+配置包化后，可以用 importlib.resources 访问包资源。可由用户编辑的配置应放在用户选定路径或约定的外部配置目录。打包工具可能把内置资源解压到临时目录，不宜将其当作长期写入目录。验收时分别从工程路径、其他当前目录和构建产物启动，记录从哪读取和写入，避免只在开发环境成功。
+
 ## 参考链接
 
 ### 官方文档
@@ -87,3 +103,4 @@ assert record_id.fullmatch("AB-０１２３") is None
 - [Python 文档：文本与二进制 I/O](https://docs.python.org/3/library/io.html#text-i-o)
 - [Python venv 官方文档](https://docs.python.org/3/library/venv.html)
 - [Python 正则整串匹配](https://docs.python.org/3/library/re.html#re.fullmatch)
+- [Python pathlib](https://docs.python.org/3/library/pathlib.html)
