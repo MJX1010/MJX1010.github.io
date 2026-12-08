@@ -9,7 +9,7 @@ status: reviewed
 confidence: 0.7
 visibility: public
 last_curated: 2026-12-09
-source_count: 7
+source_count: 8
 ---
 
 ## 结论
@@ -82,6 +82,20 @@ source_count: 7
 3. 如果团队使用 FASTBuild，从项目固定的配置文件读取工具链信息，先跑一个目标，记录实际选用的编译器、SDK 和产物路径。
 4. 新工具链的适配先用独立配置验证，再决定是否更新权威配置。旧版本教程的 SDK 路径和版本值只对原环境有效。
 
+## 从不同工作目录运行同一个 Batch 入口
+
+批处理的 `%~dp0` 是脚本文件所在的盘符和目录，`%CD%` 是启动时的工作目录。将下面内容保存为 check.cmd，在它旁边放一个空 fixture.dat，从另一个目录执行。文件存在时得到 fixture ready 和退出码 0，文件缺失时返回 3。
+
+```bat
+@echo off
+setlocal
+if not exist "%~dp0fixture.dat" exit /b 3
+echo fixture ready
+exit /b 0
+```
+
+排查 PATH 时，先用 Windows 的 `where.exe` 或 PowerShell 的 `Get-Command` 核对当前实际执行的文件。工具版本、命令入口和工作目录应一同记录。遇到文件占用时先确认持有句柄的程序，核对是否还有未保存内容，再通过该程序的正常关闭流程释放。
+
 ## 参考链接
 
 ### 官方入口
@@ -94,3 +108,4 @@ source_count: 7
 
 - [[DevOps常用工具链]] · [[Obsidian与知识库]] · [[AI-Coding-与-Agent]]
 - [Visual Studio Community 工作负载与组件 ID](https://learn.microsoft.com/en-us/visualstudio/install/workload-component-id-vs-community)
+- [Microsoft Windows 批处理参数](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/call)
