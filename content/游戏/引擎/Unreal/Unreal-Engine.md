@@ -9,8 +9,8 @@ description: Unreal 学习与工程化总览；C++/打包/性能细节见子页�
 status: reviewed
 confidence: 0.65
 visibility: public
-last_curated: 2026-10-30
-source_count: 8
+last_curated: 2026-12-09
+source_count: 9
 ---
 
 ## 结论
@@ -74,6 +74,12 @@ source_count: 8
 
 - 编辑器正常、真机掉穿：检查胶囊体/自定义 Object Type 是否与 Project Settings 碰撞矩阵一致；自定义通道名要在资源与代码两侧统一。
 
+## 把 Editor 验证和目标包验收串起来
+
+打开已有项目时先核对项目绑定的引擎版本、插件模块和实际构建宿主。对于远程构建，把发起机器、实际编译节点和最终设备分别记录。路径和 SDK 工具以执行当时实际可见的环境为准。遇到缺少模块或目标时，检查构建描述、目标类型及适用平台，再核对外部依赖，避免先在旧缓存上叠加配置。
+
+用一个小地图完成编辑器准备、Cook、暂存、打包和装到目标设备的回读。分别记录内容是否被收录、程序能否启动和业务入口能否运行。游戏配置、测试配置和正式签名的验证也要独立记录。Editor 的 Play In Editor 或 Standalone 适合验证交互，不能替代已烘焙产物的启动和资源加载验收。
+
 ## 参考链接
 
 ### 官方文档
@@ -84,3 +90,4 @@ source_count: 8
 ### 补充阅读
 
 - [[UE-C++与蓝图]] · [[UE-内存性能与打包]] · [[其他引擎]]
+- [Epic Unreal 项目打包](https://dev.epicgames.com/documentation/en-us/unreal-engine/packaging-your-project)
