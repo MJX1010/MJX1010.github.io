@@ -72,6 +72,20 @@ TCP 传递有序字节流。一次 `Read` 可能只返回半条应用消息，�
 
 [Android Developers：本地化和默认资源](https://developer.android.com/guide/topics/resources/localization)
 
+## 协议字段和界面输入各自声明数字格式
+
+机器数据按协议约定解释。界面编辑和显示按用户选定的语言与地区处理。例如编辑框在德语环境接受 `1,5`，解析时使用对应文化。发给约定使用小数点的接口前，再使用明确的固定文化与格式编码。
+
+```csharp
+var userCulture = CultureInfo.GetCultureInfo("de-DE");
+var amount = decimal.Parse("1,5", NumberStyles.AllowDecimalPoint, userCulture);
+var wireText = amount.ToString(CultureInfo.InvariantCulture);  // "1.5"
+```
+
+分别测试小数点、千位分隔符、负号和非法输入。数字样式决定是否接受分组符等额外形式，不能只替换逗号和点。不要为一个字段改变整个进程或其他模块的默认文化。把输入解析、业务数值和出站格式写成独立的测试项。
+
+[Microsoft Learn：InvariantCulture](https://learn.microsoft.com/en-us/dotnet/api/system.globalization.cultureinfo.invariantculture)
+
 ## 参考链接
 
 ### 开源 / 文档

@@ -148,6 +148,21 @@ Parallel.For(0, 2000, _ => Interlocked.Increment(ref total));
 
 [Microsoft Learn：Interlocked.Increment 的原子行为](https://learn.microsoft.com/en-us/dotnet/api/system.threading.interlocked.increment)
 
+## 用枚举接口共享只读遍历能力
+
+如果方法只需要读一组引用类型的数据，并逐项枚举，可以使用 `IEnumerable<T>`。它支持协变，例如把字符串序列交给只需要对象序列的读取方。
+
+```csharp
+IEnumerable<string> names = new List<string> { "sample" };
+IEnumerable<object> items = names;
+```
+
+可修改的容器还多了一条写入契约。把 `List<string>` 当作 `List<object>` 暴露，将让调用方尝试加入非字符串值，因此这种转换不成立。需要改变容器内容时应保留原本的元素类型，或者新建一个以目标元素类型保存数据的容器。
+
+测试应分别覆盖只读取现有对象、按泛型约束创建对象以及多种派生类型传入的输入。泛型约束限制可用的类型和操作。运行时实际调用哪个虚方法，仍由具体对象和函数分派规则决定。
+
+[Microsoft Learn：泛型中的协变和逆变](https://learn.microsoft.com/en-us/dotnet/standard/generics/covariance-and-contravariance)
+
 ## 参考链接
 
 ### 官方文档
