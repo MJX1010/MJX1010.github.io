@@ -10,7 +10,7 @@ status: reviewed
 confidence: 0.8
 visibility: public
 last_curated: 2026-12-09
-source_count: 8
+source_count: 9
 ---
 
 > [!note] 版本说明  
@@ -118,6 +118,14 @@ C++ 数组从 0 开始，Lua 序列通常从 1 开始。通过具体脚本桥接
 
 Editor 工具放在适用的模块，用独立的 Editor 与 Game 目标检查依赖。只在编辑器显示的操作由工具模块负责，游戏需要读取的数据格式应有明确运行时入口。对引擎接口报错或包装错误，先用最小地图、目标构建和对应符号复现。仅在项目层无法解决且已明确依赖时考虑引擎补丁，并为原版与补丁版保留两条可回读的验证结果。
 
+## 让反射接口变更和跨语言回调可回归
+
+先给一个小模块定义普通 C++ 方法、蓝图可访问属性及一个可复用事件。分别验证头文件能被 UHT 处理、对应模块能编译、蓝图能重新编译，以及包内事件能执行。编辑器可设置和蓝图可读写是不同的约束。签名变化时应专门检查已引用原节点的蓝图，确认迁移或重新编译后的行为。生成文件由构建工具负责，不在输出上修补反射声明。
+
+C++ 与蓝图的对象持有要看实际类型和生命周期。强引用、弱引用与软引用分别说明是否延长生命周期、什么时候需要加载以及什么时候会失效。把测试对象挂到地图中再离开地图，验证长生命周期的管理者不会继续使用已经销毁的实例。延迟动作在离开世界或关闭控件时，要能取消、识别已失效对象或忽略旧回调。
+
+使用 UnLua 时，在项目实际引擎及插件版本上验证空对象、数组传递和 delegate 的注册与解绑。在一个控件反复打开、关闭和复用的场景中，记录调用次数和释放后还能访问的对象。解析出的 Lua 值、引擎对象与缓存中的绑定都要有对应的收尾路径。
+
 ## 参考链接
 
 ### 官方文档
@@ -130,3 +138,4 @@ Editor 工具放在适用的模块，用独立的 Editor 与 Game 目标检查�
 - [Tencent/UnLua 项目与使用入口](https://github.com/Tencent/UnLua)
 - [Unreal Engine 4.27 Sequencer](https://dev.epicgames.com/documentation/en-us/unreal-engine/sequencer-overview?application_version=4.27)
 - [Unreal 导航系统](https://dev.epicgames.com/documentation/en-us/unreal-engine/navigation-system-in-unreal-engine)
+- [腾讯 UnLua 官方仓库](https://github.com/Tencent/UnLua)

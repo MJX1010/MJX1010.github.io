@@ -10,7 +10,7 @@ status: reviewed
 confidence: 0.8
 visibility: public
 last_curated: 2026-12-09
-source_count: 9
+source_count: 10
 ---
 
 > [!note] 版本说明  
@@ -107,6 +107,39 @@ Unreal 工程内能搜索到资源，只证明编辑器可以访问该资产。�
 
 UE4 的 `UObject` 应通过框架管理。需要持有对象时让回收系统看见相应强引用，例如由可达对象持有的 `UPROPERTY` 字段。把一个局部原生指针置空并不能释放其他所有者的引用。原生 C++ 值和对象按各自的所有权处理，`TSharedPtr` 不用于接管 `UObject`。升级到 UE5 前按目标版本核对 `TObjectPtr`、弱引用和软引用各自的语义。
 
+## 核对 DataAsset、软引用和实际 Cook 收录
+
+选择一个小关卡作为必需入口，挂一个 DataAsset，再用软引用指向一份可选资源。先确认资产管理器能通过约定的标识发现目标，再确认纳入目标包，最后在包内发起异步加载。软引用建立之后，还要看项目在该版本中的扫描范围、Cook 规则和分块配置。编辑器直接加载成功不足以说明交付的包包含它。
+
+下面是计划校验的最小示例。按已确认的硬依赖和显式根集合检查应该出现的资源。它用于发现配置漏项，Cook 的真实结果仍需从实际产物回读。
+
+```python
+def required_assets(roots, hard_refs):
+    needed = set()
+    pending = list(roots)
+    while pending:
+        name = pending.pop()
+        if name in needed:
+            continue
+        needed.add(name)
+        pending.extend(hard_refs.get(name, ()))
+    return needed
+
+hard_refs = {"start_map": ("hero_class",), "hero_class": ("hero_mesh",)}
+minimal = required_assets(["start_map"], hard_refs)
+assert minimal == {"start_map", "hero_class", "hero_mesh"}
+
+with_optional = required_assets(["start_map", "preview_card"], hard_refs)
+assert with_optional - minimal == {"preview_card"}
+assert with_optional - {"start_map", "hero_class", "hero_mesh"} == {"preview_card"}
+```
+
+关闭使用资源的界面时，先取消本轮回调和定时器，再释放对应的加载句柄。验收时比较进入前、加载中关闭、成功后关闭以及重开。同一资源由两个页面持有时，关闭其中一个页面后，另一个仍应正常使用。
+
+### 用 UMG 回收复用验证资源回落
+
+列表条目重新绑定数据时，要清理旧条目的订阅和临时引用。用少量真实可复用条目测试选中、滚动回收并再次进入。当蓝图、Slate、Lua 都持有引用时，把引用链逐层核对。不能仅凭关闭后进程总内存未立即下降判断泄漏，先比较对象数量以及生命周期是否成对。
+
 ## 参考链接
 
 ### 官方文档
@@ -119,3 +152,4 @@ UE4 的 `UObject` 应通过框架管理。需要持有对象时让回收系统�
 - [[Unreal-Engine]] · [[Unity-内存与性能优化笔记]]（对照方法论，API 不同）
 - [Epic 当前引擎文档：Cook、Stage 与打包流程](https://dev.epicgames.com/documentation/en-us/unreal-engine/packaging-your-project)
 - [Unreal 对象指针与引用](https://dev.epicgames.com/documentation/en-us/unreal-engine/object-pointers-in-unreal-engine)
+- [Epic Unreal Asset Management](https://dev.epicgames.com/documentation/en-us/unreal-engine/asset-management-in-unreal-engine)
