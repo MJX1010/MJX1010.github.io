@@ -9,7 +9,7 @@ status: reviewed
 confidence: 0.7
 visibility: public
 last_curated: 2026-12-09
-source_count: 7
+source_count: 8
 ---
 
 ## 定位说明
@@ -98,6 +98,14 @@ source_count: 7
 
 部署前检查生成目录，确认发布文件来自明确的公开源。批次完成后从实际线上地址逐页读取并比对标题、正文和附件。工作目录、旧缓存和带本机路径的导出产物继续留在本机。
 
+## 让公开正文可追溯到审核过的资料
+
+迁移分批进行时，用本地台账记下原稿路径、内容哈希、是否允许发布和对应公开文章。合并重复原稿时保留各自的台账记录。能公开的结论在文章中讲清适用范围、例子和验证步骤，附可访问的原始公开资料。临时索引、聊天记录、文档截图和受限附件仍通过本地入口管理。
+
+有些笔记需要先进行机器翻译。发送前逐段确认文本具备外部处理授权，排除个人信息、凭据和工作私有资料。缓存的匹配条件包括源文摘要、源语言、目标语言和术语表版本。超时保留原稿，迁移通过后再核对术语和技术语义。Cloud Translation 的区域能力取决于 API 和端点，使用前核对当前数据使用说明。可用离线样例检验隐私分支与超时分支。
+
+批次完成时检查三份材料。先读本地台账，确认每份原稿有处置结果。再扫描实际提交差异和构建产物。最后回访上线后的正文以及分类导航，记录可访问路由。把路由回证和源码保留检查留给后续复核。
+
 ## 参考链接
 
 > 以下链接保留为仍有必要回看的原始资料入口。
@@ -110,3 +118,4 @@ source_count: 7
 - [chenfeicqq/wiz-to-obsidian](https://github.com/chenfeicqq/wiz-to-obsidian)
 - [chenfeicqq/obsidian-attachment-manager](https://github.com/chenfeicqq/obsidian-attachment-manager)
 - [Obsidian 导入笔记指南](https://help.obsidian.md/import)
+- [Google Cloud Translation 数据使用 FAQ](https://docs.cloud.google.com/translate/data-usage)
