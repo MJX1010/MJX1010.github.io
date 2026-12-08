@@ -7,8 +7,8 @@ description: JVM/JIT 与工具链选择摘要（Android/桌面脚本向）
 status: reviewed
 confidence: 0.8
 visibility: public
-last_curated: 2026-12-09
-source_count: 3
+last_curated: 2026-12-08
+source_count: 4
 ---
 
 ## 结论
@@ -43,8 +43,29 @@ assert text.codePointCount(0, text.length()) == 1;
 
 [Java SE 21 的 String API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html)
 
+## 校验 Java 运行环境、编译器和类型关系
+
+安装后分别执行 `java -version` 和 `javac -version`，检查二者与项目要求的 JDK 一致。Windows 使用 `where.exe java` 和 `where.exe javac` 确认先命中哪个程序。运行环境能执行 class 文件时，仍需用 JDK 的 `javac` 编译源码。构建旧项目时再单独检查 Gradle 自身能在哪个 Java 版本上启动。
+
+```java
+public final class Types {
+    public static void main(String[] args) throws ReflectiveOperationException {
+        if (!Number.class.isAssignableFrom(Integer.class)) {
+            throw new AssertionError("Integer can be assigned to Number");
+        }
+        Object value = StringBuilder.class.getDeclaredConstructor().newInstance();
+        if (!(value instanceof CharSequence)) {
+            throw new AssertionError("StringBuilder implements CharSequence");
+        }
+    }
+}
+```
+
+保存为 `Types.java`，执行 `javac Types.java` 和 `java Types`。正常情况以退出码 0 结束。类型对象之间用 `isAssignableFrom` 检查赋值方向，已取得的实例用 `instanceof`。用 `getDeclaredConstructor().newInstance()` 表明构造意图，并按需要区分构造器缺失、访问限制和构造器执行异常。
+
 ## 参考链接
 
 ### 补充阅读
 
 - [[编程语言]] · [[移动端接入与平台问题]] · [[DevOps常用工具链]]
+- [Java SE 21 Class API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Class.html)

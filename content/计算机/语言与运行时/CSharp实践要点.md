@@ -9,7 +9,7 @@ status: reviewed
 confidence: 0.7
 visibility: public
 last_curated: 2026-12-08
-source_count: 10
+source_count: 11
 ---
 
 ## 结论
@@ -163,6 +163,24 @@ IEnumerable<object> items = names;
 
 [Microsoft Learn：泛型中的协变和逆变](https://learn.microsoft.com/en-us/dotnet/standard/generics/covariance-and-contravariance)
 
+## 分清项目框架和 SDK 版本
+
+`TargetFramework` 定义项目按哪个目标框架编译。`global.json` 决定 CLI 可以选择哪些已安装的 SDK。一个较新的 SDK 可以构建较旧框架的项目，但目标框架引用程序集和运行环境要分别核对。
+
+```json
+{
+  "sdk": {
+    "version": "8.0.100",
+    "rollForward": "latestFeature",
+    "allowPrerelease": false
+  }
+}
+```
+
+选择 `latestFeature` 时，SDK 仍限定在 8.0 范围内，并可使用符合要求的更高功能区段和补丁。把配置放在方案根后，从该目录执行 `dotnet --list-sdks` 和 `dotnet --version`，再执行 `dotnet build`。在其他目录使用绝对项目路径启动时，CLI 和 MSBuild 解析器的起点可能不同。诊断时记录工作目录和方案位置。
+
+遇到 `MSB3644` 时，核对对应 .NET Framework 的引用程序集和开发人员目标包。运行时和原项目需要的目标包分别安装。不要为通过构建直接把旧项目的目标框架改成当前 SDK 版本。
+
 ## 参考链接
 
 ### 官方文档
@@ -175,3 +193,4 @@ IEnumerable<object> items = names;
 - [[C-CSharp-CPP参考]] · [[CPP实践要点]] · [[Unity-框架与工具]]
 - [Microsoft Learn：C# 异步编程](https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/)
 - [Microsoft Learn：Roslyn 编译器平台](https://learn.microsoft.com/en-us/dotnet/csharp/roslyn-sdk/)
+- [Microsoft Learn：global.json SDK 解析规则](https://learn.microsoft.com/dotnet/core/tools/global-json)
