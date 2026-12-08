@@ -17,3 +17,5 @@ source_count: 2
 | [[日志RPC与UI中间件]] | NLog / RPC / FairyGUI·i2 公开层 |
 
 游戏内 SDK 中间件细节见 [[Unity-框架与工具]]；公司私有 SDK 文档不进公开区。
+
+- [[Redis缓存的过期与一致性]] · 有效期、回源和并发回填

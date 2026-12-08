@@ -8,8 +8,8 @@ tags:
 status: reviewed
 confidence: 0.7
 visibility: public
-last_curated: 2026-10-30
-source_count: 39
+last_curated: 2026-12-08
+source_count: 40
 ---
 
 ## 结论
@@ -241,6 +241,23 @@ ew、少装箱、字符串拼接改复用；列表复用 Clear 而非反复分�
 
 - 热路径避免频繁装箱、字符串拼接、临时 List/数组分配；对象池与事件解耦优先于 `SendMessage`。
 
+## 从一次可重复的卡顿定位分配来源
+
+先固定设备、画质、场景和动作。用实际目标设备采集样本，记录预热后的帧时间中位数与第 95 百分位。第 95 百分位说明约 95% 的样本帧用时不超过该值，便于发现平均值掩盖的长帧。
+
+1. 先看 CPU Timeline，找持续占用主线程的样本及长帧出现的时段。再根据线程等待和 GPU 信息判断排查方向。
+2. 若长帧伴随托管分配或 GC，展开 `GC.Alloc` 相关调用。先确认分配频率与大小，再判断是枚举、格式化、装箱、闭包或资源生命周期。
+3. 每轮只改变一个热点。用同一动作复测第 95 百分位、分配量和峰值内存。需要识别来源时再开启更重的采样选项，性能对比用一致的采集设置。
+4. 区分托管堆、引擎原生内存和平台进程指标。托管分配少并不代表纹理、网格、音频和图形侧资源用量低。
+
+### 修正几条容易误用的经验
+
+`"Hello" + "world"` 这样的常量表达式可在编译期合并。实际要排查的是每帧根据变化数据生成字符串，以及多段运行时拼接造成的中间分配。少量拼接可直接使用清晰的表达式。只有高频、多段、可复用缓冲的情形才值得评估 `StringBuilder`。
+
+值类型描述复制和表示语义。结构体可以作为引用对象的字段、数组元素或被捕获的状态存储，装箱时会成为对象。GC 压力也受集合实现、闭包捕获与委托复用影响。把所有类型改成结构体或禁止 LINQ 都无法替代采样。
+
+例如列表每帧为 50 个条目格式化时间，先把显示更新限制到数据实际变化时，再改格式化方式。若分配减少而长帧无改善，应继续检查布局重建、资源上传或其他热点。
+
 ## 参考链接
 
 > 以下链接仅保留正文仍需回看的核心资料入口。
@@ -250,3 +267,4 @@ ew、少装箱、字符串拼接改复用；列表复用 Clear 而非反复分�
 - [Unity性能优化大合集，All In One - UWA](https://blog.uwa4d.com/archives/allinone.html)
 - [Unity移动端游戏性能优化简谱 - UWA学堂](https://edu.uwa4d.com/course-intro/0/430?purchased=false&entrance=3)
 - [mysheng8/SnapDragonProfilerCLI](https://github.com/mysheng8/SnapDragonProfilerCLI)
+- [Unity 手册：Profiler](https://docs.unity3d.com/Manual/Profiler.html)

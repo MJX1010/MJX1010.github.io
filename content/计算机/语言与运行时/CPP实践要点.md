@@ -7,8 +7,8 @@ description: C++ 实践摘要：生命周期、模板与常见踩坑（提炼自
 status: draft
 confidence: 0.5
 visibility: public
-last_curated: 2026-10-30
-source_count: 7
+last_curated: 2026-12-08
+source_count: 8
 ---
 
 > [!note]  
@@ -68,13 +68,36 @@ source_count: 7
 - 直接 `m[key]` 在 key 不存在时会**插入默认 value**；先用 `count`/`find`/`contains`（C++20）判断。
 - 关联容器与序列容器选型按查找/有序需求，避免无脑 `map`。
 
+## 根据报错所处阶段排查 C++ 构建
+
+一个翻译单元由源文件及其展开后的头文件组成。编译器据此生成目标文件。链接器再把目标文件和库中的定义组合起来，最终解决跨翻译单元的符号引用。定位问题时先看第一条实质报错。
+
+| 阶段 | 常见现象 | 核对方法 |
+| --- | --- | --- |
+| 预处理和编译 | 找不到头文件、不完整类型、宏展开错误 | 确认真正编译的源文件、包含目录顺序和宏值 |
+| 链接 | LNK2019 或 unresolved external | 确认定义所在目标文件已参与链接，再对比签名、命名空间、可见性和目标架构 |
+| 程序加载 | 构建成功，启动时找不到动态库 | 检查运行环境的搜索路径、依赖库及其架构 |
+| 运行 | 跨模块调用崩溃或返回异常 | 核对 ABI、调用约定和对象由哪一侧创建及释放 |
+
+### 最小复现
+
+令 `main.cpp` 只使用 `int add(int, int);` 声明并调用该函数，`math.cpp` 单独给出 `int add(int a, int b) { return a + b; }`。在 MSVC 开发者命令行中可分两步验证。
+
+```bat
+cl /nologo /c main.cpp math.cpp
+link /nologo main.obj math.obj /out:app.exe
+```
+
+编译成功后，去掉链接命令中的 `math.obj` 会得到未解析符号。此时补头文件无法补齐函数定义。恢复目标文件后若仍失败，再用 `dumpbin /symbols math.obj` 对照链接器寻找的符号。跨平台版本应分别确认平台架构、运行库和编译器约定。
+
 ## 参考链接
 
 ### 官方文档
 
-- [cppreference](https://en.cppreference.com/w/)
+- [cppreference](https://en.cppreference.com/)
 - [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
 
 ### 补充阅读
 
 - [[C-CSharp-CPP参考]] · [[UE-C++与蓝图]]
+- [Microsoft Learn：LNK2019 的原因和检查方式](https://learn.microsoft.com/en-us/cpp/error-messages/tool-errors/linker-tools-error-lnk2019)

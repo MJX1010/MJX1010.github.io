@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import date
 import json
 import re
 from dataclasses import dataclass
@@ -49,6 +50,14 @@ class Rule:
     pattern: re.Pattern[str]
     severity: str
 
+
+CREDENTIAL_ASSIGNMENT = re.compile(
+    r"""(?im)^[ \t]*(?:[-*][ \t]+)?(?:export[ \t]+)?["'\x60]?"""
+    r"""(?:账号|账户|用户名|登录名|密码|口令|验证码|身份证号|手机号|"""
+    r"""account|username|password|passwd|pwd|api[_-]key|client[_-]secret|access[_-]token|cookie|authorization)"""
+    r"""["'\x60]?[ \t]*[:：=][ \t]*([^\r\n]+)"""
+)
+LOCAL_PATH = re.compile(r"(?i)\b[A-Z]:[/\\]+(?:Users|Projects|Notes)[/\\]")
 
 RULES = [
     Rule("email", re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.IGNORECASE), "high"),
@@ -117,53 +126,70 @@ def is_placeholder(match_text: str) -> bool:
 
 
 def is_benign_false_positive(rule_name: str, match_text: str, line: str) -> bool:
-    """Skip known false positives that are not personal data."""
-    lowered_line = line.lower()
-    # CSDN blog author IDs / article paths often contain 11-digit-looking numbers.
-    if rule_name == "cn_mobile" and ("csdn.net/" in lowered_line or "blog.csdn.net/" in lowered_line):
+    if rule_name == "cn_mobile":
+        return any(
+            match_text in url.group()
+            for url in re.finditer(
+                r"""https?://(?:blog\.csdn\.net|csdn\.net|github\.com|stackoverflow\.com)/[^\s<>"']+""",
+                line, re.IGNORECASE
+            )
+        )
+    if rule_name != "cn_id_card":
+        return False
+    try:
+        birth = match_text[6:14]
+        date(int(birth[:4]), int(birth[4:6]), int(birth[6:]))
+    except ValueError:
         return True
-    # Generic URL path segments that embed phone-shaped ids but are public docs.
-    if rule_name == "cn_mobile" and re.search(r"https?://\S*" + re.escape(match_text), line, re.IGNORECASE):
-        if any(host in lowered_line for host in ("csdn.net", "github.com", "stackoverflow.com")):
-            return True
-    return False
+    weights = (7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2)
+    checksum = sum(int(number) * weight for number, weight in zip(match_text[:-1], weights, strict=True))
+    return match_text[-1].upper() != "10X98765432"[checksum % 11]
 
 
-def mask(text: str) -> str:
-    if len(text) <= 12:
-        return text[:3] + "***"
-    return f"{text[:6]}***{text[-4:]}"
+def example_assignment(raw: str) -> bool:
+    value = raw.strip().strip("\x60\"' .,")
+    if value in {"", "-", "—", "无", "已脱敏", "已省略", "null", "None", "{}", "[]"}:
+        return True
+    return re.fullmatch(
+        r"[*•xX]{3,}|example(?:[-_][a-z]+)*|<[^<>\r\n]+>|\{\{[^{}]+\}\}|\$\{\{ secrets\.[A-Z0-9_]+ \}\}|\$\{[A-Z0-9_]+\}",
+        value,
+    ) is not None
+
+
+def scan_text(path: str, text: str, *, publication: bool = False) -> list[dict[str, object]]:
+    findings: list[dict[str, object]] = []
+    if publication:
+        for rule, pattern in (("credential_assignment", CREDENTIAL_ASSIGNMENT), ("local_path", LOCAL_PATH)):
+            for match in pattern.finditer(text):
+                if rule == "credential_assignment" and example_assignment(match[1]):
+                    continue
+                findings.append({
+                    "path": path, "line": text.count("\n", 0, match.start()) + 1,
+                    "rule": rule, "severity": "high",
+                })
+
+    for line_number, line in enumerate(text.splitlines(), start=1):
+        for rule in RULES:
+            for match in rule.pattern.finditer(line):
+                value = match.group(0)
+                placeholder = (not publication and is_placeholder(value)) or (
+                    rule.name == "email" and value.lower().endswith(("@example.com", "@example.org"))
+                )
+                if placeholder or is_benign_false_positive(rule.name, value, line):
+                    continue
+                findings.append({
+                    "path": path, "line": line_number, "rule": rule.name, "severity": rule.severity,
+                })
+    return findings
 
 
 def scan_file(path: Path) -> list[dict[str, object]]:
     rel = path.resolve().relative_to(ROOT).as_posix()
     try:
-        text = path.read_text(encoding="utf-8")
-    except UnicodeDecodeError:
-        text = path.read_text(encoding="utf-8", errors="ignore")
-    except OSError:
-        return []
-
-    findings: list[dict[str, object]] = []
-    for line_number, line in enumerate(text.splitlines(), start=1):
-        for rule in RULES:
-            for match in rule.pattern.finditer(line):
-                raw = match.group(0)
-                if is_placeholder(raw):
-                    continue
-                if is_benign_false_positive(rule.name, raw, line):
-                    continue
-                findings.append(
-                    {
-                        "path": rel,
-                        "line": line_number,
-                        "rule": rule.name,
-                        "severity": rule.severity,
-                        "match": mask(raw),
-                        "snippet": line.strip()[:240],
-                    }
-                )
-    return findings
+        text = path.read_text(encoding="utf-8-sig")
+    except (UnicodeError, OSError):
+        return [{"path": rel, "line": 0, "rule": "unreadable_text", "severity": "high"}]
+    return scan_text(rel, text, publication=rel.startswith("content/"))
 
 
 def main() -> int:

@@ -8,8 +8,8 @@ description: C# 在游戏与工具开发中的实践要点：异步、线程、�
 status: reviewed
 confidence: 0.7
 visibility: public
-last_curated: 2026-10-30
-source_count: 8
+last_curated: 2026-12-08
+source_count: 10
 ---
 
 ## 结论
@@ -78,6 +78,48 @@ source_count: 8
 - 热路径对比可用 **BenchmarkDotNet**（官方文档）。
 - JSON 解析失败要有完整日志；业务回调样例中的渠道/项目名不进公开笔记。
 
+## 把异步请求限制在界面生命周期内
+
+SDK 的事件回调和 Unity PlayerLoop 处于不同的调度环境。先确定回调线程，再决定状态在哪里更新。后台线程可以解析字节、创建普通数据快照。视图、引擎对象和由主线程持有的容器，只交给主线程更新。C# 的 `async` 不负责切换线程，`await` 的续体位置取决于调用时捕获的上下文和被等待的操作。
+
+### 取消与请求顺序
+
+界面 A 发出请求后被关闭，界面 B 随后打开。同一控制器仍可能收到 A 的迟到回包。取消令牌用于通知请求停止，序号用于判断回包是否仍属于当前界面。两者分别覆盖不同的故障。
+
+```csharp
+private int generation;
+
+async Task RefreshAsync(CancellationToken lifetime)
+{
+    int current = ++generation;
+    var snapshot = await LoadSnapshotAsync(lifetime);
+    if (lifetime.IsCancellationRequested || current != generation)
+        return;
+
+    ApplySnapshot(snapshot);
+}
+```
+
+此伪代码要求从主线程调用 `RefreshAsync`，异步续体也回到主线程。若接入的是任意线程上的 SDK 回调，应在入口把快照投递给主线程，再在主线程比较序号和更新 UI。界面关闭时取消本次生命周期，避免通过闭包持有可被复用的旧视图。
+
+### 验证并发错误
+
+- 人为延迟第一条请求，让第二条先返回。最终界面应展示第二条请求的数据。
+- 在请求完成前关闭界面。确认迟到回包没有触发引擎 API 或重开旧界面。
+- 分别触发取消和请求失败。取消用于结束当前操作，真实故障应保留诊断信息。消费端应等待任务或有明确的异常处理入口。
+- 对高频消息只安排一次主线程处理，从队列读取需要的快照。分开记录每帧处理量和单次回调耗时，检查拥堵发生在哪一层。
+
+## 确认 Source Generator 是否真正参与了编译
+
+代码生成器读取编译输入，在编译期间生成附加的 C# 源码。排查时把调用链拆成「生成器被编译器加载」「所需输入进入生成器」「生成源码参与目标程序集编译」三步。
+
+- 准备独立的最小输入，例如一个带标记的 `partial` 类型。确认生成文件的命名空间、类型名和可见性与待补充类型吻合。
+- 同时检查 IDE 和命令行的编译结果。IDE 可跳转只说明设计时看到符号，目标程序集仍应由独立构建验证。
+- 如果升级编译器或 Unity 版本后生成消失，比较分析器引用、生成器支持的编译器 API 和目标构建环境。将「生成源没有产生」与「产生了错误源码」分别定位。
+- 修改输入后再构建，检查旧生成定义是否消失。输入无变化时生成内容应可重复，避免本机路径或时间戳引起无关差异。
+
+代码生成器会在开发或构建环境中执行。登记依赖的实际来源，并用版本锁定和构建结果证明目标工程使用了预期生成器。
+
 ## 参考链接
 
 ### 官方文档
@@ -88,3 +130,5 @@ source_count: 8
 ### 补充阅读
 
 - [[C-CSharp-CPP参考]] · [[CPP实践要点]] · [[Unity-框架与工具]]
+- [Microsoft Learn：C# 异步编程](https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/)
+- [Microsoft Learn：Roslyn 编译器平台](https://learn.microsoft.com/en-us/dotnet/csharp/roslyn-sdk/)
