@@ -4,10 +4,10 @@ tags:
   - 计算机
   - Java
 description: JVM/JIT 与工具链选择摘要（Android/桌面脚本向）
-status: draft
-confidence: 0.5
+status: reviewed
+confidence: 0.8
 visibility: public
-last_curated: 2026-10-30
+last_curated: 2026-12-09
 source_count: 3
 ---
 
@@ -26,8 +26,22 @@ source_count: 3
 
 ### API 边角
 
-- 反射：注意缓存与 `isAssignableFrom` vs `instanceof`；`equals` 覆写要成对。
+- 反射：注意缓存与 `isAssignableFrom` vs `instanceof`；覆写 `equals` 时同时实现与之相容的 `hashCode`，相等对象应产生相同的哈希值。
 - 泛型边界：多重 `extends` 时类约束须写在第一位。
+
+## 区分 String 长度与 Unicode 码点个数
+
+Java String 的 `length()` 统计 UTF-16 代码单元。补充平面的一个 Unicode 码点可由两个代码单元表示。需要统计码点时应使用码点 API，写文件或发协议数据时再明确字符编码和字节长度。
+
+```java
+String text = "\uD840\uDC00";
+assert text.length() == 2;
+assert text.codePointCount(0, text.length()) == 1;
+```
+
+用 Java 的 `-ea` 开启断言。测试普通 ASCII、单个常用汉字和补充平面字符。只有需要截断界面可见文字时，还要由支持字形边界的文本库处理组合字符。
+
+[Java SE 21 的 String API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html)
 
 ## 参考链接
 

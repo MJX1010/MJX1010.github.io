@@ -5,14 +5,14 @@ tags:
   - 图形学
   - Shader
 description: 向量/矩阵与 Unity Shader 实践入口（个人笔记提炼）
-status: draft
-confidence: 0.5
+status: reviewed
+confidence: 0.8
 visibility: public
-last_curated: 2026-12-08
+last_curated: 2026-12-09
 source_count: 5
 ---
 
-> 未系统对照最新 URP/HDRP 文档，标 draft。
+> 正文使用通用图形学概念与 Unity 2022.3 示例。具体渲染管线的接口按项目版本核对。
 
 ## 结论
 
@@ -55,6 +55,14 @@ source_count: 5
 取 `a = 2`、`b = 1`、`t = π/4`，得到约 `(1.4142, 0.7071)`。从中心观察的方向角约为 `26.565°`，参数角是 `45°`。绘制路径时逐步增加参数角即可；按视线方向做点选或角度判断时，用几何方向或建立对应求交计算。
 
 绕中心旋转时先减去中心，把局部点乘二维旋转矩阵，再把中心加回去。如果绘图坐标的 Y 轴向下，屏幕观察到的旋转方向可能与数学坐标的正角方向相反。验证选用中心、上下左右端点和一个非轴向点，避免只测对称点漏掉符号错误。
+
+## 区分共享材质、实例材质和单对象覆盖
+
+在测试场景给两个 Renderer 使用同一材质。修改共享材质可影响两者。访问 `Renderer.material` 时，Unity 能为 Renderer 取得实例材质，以便单独修改。代码创建或持有实例时，应明确销毁时机，避免反复开关对象积累资源。只需覆盖少量参数的场景，可以评估 `MaterialPropertyBlock`，并在目标渲染管线测量批处理和内存表现。
+
+最小验证含三帧。第一帧确认两者共享起始材质，第二帧只改变左侧对象的颜色，第三帧释放左侧实例并回读资源状态。若材质涉及透明显示，再单独查看混合状态、源颜色和 Alpha 的解释方式。
+
+[Unity 2022.3 的 Renderer.material API](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Renderer-material.html)
 
 ## 参考链接
 

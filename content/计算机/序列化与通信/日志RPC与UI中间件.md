@@ -6,10 +6,10 @@ tags:
   - 日志
   - RPC
 description: NLog、RPC（Thrift 等）、FairyGUI/i2 等公开层选型注意（不含公司 SDK 细节）
-status: draft
-confidence: 0.5
+status: reviewed
+confidence: 0.8
 visibility: public
-last_curated: 2026-12-08
+last_curated: 2026-12-09
 source_count: 7
 ---
 
@@ -33,7 +33,7 @@ source_count: 7
 ## SDK 中间件（Unity↔Android）
 
 - JNI：`IntPtr` 用 `IntPtr.Zero` 判空，不要用 `null`。
-- 无参调用传 `new jvalue[0]`，避免异常退出。
+- 无参调用按使用的 JNI 包装层传递参数，并用实际方法签名验证。
 - 公司渠道 SDK 文档与密钥只放 `private/`。
 
 ## TCP 消息成帧与重连后的请求归属
@@ -85,6 +85,12 @@ var wireText = amount.ToString(CultureInfo.InvariantCulture);  // "1.5"
 分别测试小数点、千位分隔符、负号和非法输入。数字样式决定是否接受分组符等额外形式，不能只替换逗号和点。不要为一个字段改变整个进程或其他模块的默认文化。把输入解析、业务数值和出站格式写成独立的测试项。
 
 [Microsoft Learn：InvariantCulture](https://learn.microsoft.com/en-us/dotnet/api/system.globalization.cultureinfo.invariantculture)
+
+## 用调用合同验收原生桥接参数
+
+为每个原生调用记录目标平台、方法签名、参数个数、可空字段和失败回传。对 JNI 来说，接口可能使用不同的包装层。先核对包装层对无参调用的定义，再用自制函数验证最小输入，不把旧项目的数组传参形式推广到所有绑定。
+
+分别使用无参数、有一个合法参数和类型不匹配三种样本。检查结果与错误都映射到中间件的公开状态，调用方能定位失败发生于参数转换、原生执行还是异步回调。
 
 ## 参考链接
 
