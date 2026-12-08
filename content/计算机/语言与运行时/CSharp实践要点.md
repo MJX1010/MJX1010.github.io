@@ -9,7 +9,7 @@ status: reviewed
 confidence: 0.7
 visibility: public
 last_curated: 2026-12-09
-source_count: 13
+source_count: 14
 ---
 
 ## 结论
@@ -222,6 +222,40 @@ C# 的 volatile 读写语义不能把读、加一、写回合成单次原子操�
 
 使用增量生成器时，尽量让输入和值具有可比较的结构。改一个输入文件应只影响依赖它的输出。用两次相同构建确认源码内容稳定，再只改一个字段核对差异。生成器应固定输入和输出语义。编译宿主加载失败时，分别检查生成器的目标框架、所需的 Roslyn API 与实际宿主，避免误以为应用项目能编译就说明生成插件也能运行。
 
+## 核对查键、舍入和时间往返的契约
+
+技术标识或协议关键字用明确的 StringComparison 和 StringComparer。用于展示的排序独立按所需文化处理。字典比较规则在构造时确定，同一个业务键不要在两个路径中使用不同比较规则。TryGetValue 的返回值表示键是否存在。对于允许空值的字典，存在且值为 null 与键不存在是两种状态。给查找得到的局部变量赋值也不会自动写回字典。
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+
+var labels = new Dictionary<string, string?>(StringComparer.OrdinalIgnoreCase)
+{
+    ["READY"] = null
+};
+if (!labels.TryGetValue("ready", out var ready) || ready is not null)
+    throw new InvalidOperationException("Expected a present key with null value");
+if (labels.TryGetValue("unknown", out _) || labels.Count != 1)
+    throw new InvalidOperationException("Lookups must not add a missing key");
+
+if (decimal.Round(2.5m, 0, MidpointRounding.ToEven) != 2 ||
+    decimal.Round(2.5m, 0, MidpointRounding.AwayFromZero) != 3)
+    throw new InvalidOperationException("Unexpected rounding");
+
+var source = DateTimeOffset.FromUnixTimeSeconds(1700000000);
+var encoded = source.ToString("O", CultureInfo.InvariantCulture);
+if (DateTimeOffset.ParseExact(encoded, "O", CultureInfo.InvariantCulture) != source)
+    throw new InvalidOperationException("Time round trip failed");
+
+Console.WriteLine("collections, rounding and time verified");
+```
+
+用 .NET 8 控制台运行。回归时加入重复键、大小写规则、两种舍入、自带偏移与 UTC 展示。用 DateTimeOffset 表达瞬时与偏移，签约时再确定时间单位和精度。若业务规定小数精确位数，要用符合格式的类型和明确舍入规则。
+
+旧版 CSharpCodeProvider 动态编译示例依赖当时的运行时与工具链。跨框架迁移时，先确认目标框架支持的编译器入口与引用程序集，构建固定小程序收集诊断。只做数据表达的需求优先考虑配置、预生成或定向转换。脚本输入和生成程序集的来源需要清楚可回查。
+
 ## 参考链接
 
 ### 官方文档
@@ -237,3 +271,4 @@ C# 的 volatile 读写语义不能把读、加一、写回合成单次原子操�
 - [Microsoft Learn：global.json SDK 解析规则](https://learn.microsoft.com/dotnet/core/tools/global-json)
 - [.NET 协作取消文档](https://learn.microsoft.com/dotnet/standard/threading/cancellation-in-managed-threads)
 - [Roslyn 增量源生成器文档](https://github.com/dotnet/roslyn/blob/main/docs/features/incremental-generators.md)
+- [Microsoft 的字符串比较实践](https://learn.microsoft.com/dotnet/standard/base-types/best-practices-strings)

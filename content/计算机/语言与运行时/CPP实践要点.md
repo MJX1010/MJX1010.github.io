@@ -164,6 +164,41 @@ int main() {
 
 volatile 适用于实现所约定的特殊访问，例如平台文档定义的某些设备寄存器场景。线程间计数与通知应使用标准原子操作、互斥或其他同步机制。用相同工作负载反复运行并不能证明有数据竞争的程序是正确的。
 
+## 用作用域和动态类型验证对象释放
+
+指针能否访问某个对象取决于对象生命周期。对实现继承的接口做所有权设计时，先确定对象是否会通过基类指针销毁。示例用 unique_ptr 表达独占所有权，让基类的虚析构调用派生析构。临时取得的裸指针仅用于访问，调用方必须保证所有者活到最后一次访问。
+
+```cpp
+#include <cassert>
+#include <memory>
+
+class Resource {
+public:
+    virtual ~Resource() = default;
+    virtual int read() const = 0;
+};
+
+class Counter : public Resource {
+public:
+    explicit Counter(bool& released) : released_(released) {}
+    ~Counter() override { released_ = true; }
+    int read() const override { return 4; }
+private:
+    bool& released_;
+};
+
+int main() {
+    bool released = false;
+    {
+        std::unique_ptr<Resource> handle = std::make_unique<Counter>(released);
+        assert(handle->read() == 4);
+    }
+    assert(released);
+}
+```
+
+成员初始化按类中声明次序执行，不能依靠初始化列表改写先后。虚函数的语义由语言定义，具体对象布局、虚表和指针大小取决于实现与平台。检查遗留代码时，分别验证生命周期、别名和容器迭代器失效。需要跨二进制边界时，另行约定 ABI 和数据格式。
+
 ## 参考链接
 
 ### 官方文档

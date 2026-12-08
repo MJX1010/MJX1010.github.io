@@ -43,6 +43,33 @@ int main(void)
 
 用空输入、单项和实际最大长度分别验证。上例用于小整数样本，若允许更大的和，累加类型与溢出策略也需要显式定义。跨 C 接口传递结构体时，用实际目标编译器核对字段宽度和对齐。
 
+## 让指针参数携带明确长度
+
+在调用者仍持有实际数组时，可以从 sizeof 运算推得元素数。函数声明中的数组形参会按指针调整，因此函数内部的 sizeof 不会返回原数组的尺寸。对一段内存传入指针、元素数与可空约定。函数只读取有效范围，测试空段时选择允许 count 为零、指针为 NULL 的契约。
+
+```c
+#include <assert.h>
+#include <stddef.h>
+
+static int sum(const int *values, size_t count)
+{
+    int result = 0;
+    for (size_t i = 0; i < count; ++i)
+        result += values[i];
+    return result;
+}
+
+int main(void)
+{
+    int values[] = {2, 3, 5};
+    assert(sum(values, sizeof values / sizeof values[0]) == 10);
+    assert(sum(NULL, 0) == 0);
+    return 0;
+}
+```
+
+按目标编译器支持的 C 标准构建。变长数组依赖语言版本和实现支持，也可能占用较多栈空间。先给输入设定范围，再按生命周期选择固定缓冲或受控的动态分配。面对数组的指针与数组内每个元素是指针两种声明时，先看括号约束，再写最小编译用例。
+
 ## 参考链接
 
 ### 补充阅读
