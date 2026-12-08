@@ -8,7 +8,7 @@ status: reviewed
 confidence: 0.8
 visibility: public
 last_curated: 2026-12-09
-source_count: 5
+source_count: 6
 ---
 
 ## 结论
@@ -71,6 +71,14 @@ Java 编译器通常先生成 class 字节码。解释执行和 JIT 编译属于
 
 验收时先确认相同输入产生相同结果，再比较性能。小到只执行一次的片段容易被启动开销掩盖，过小的循环又可能被优化掉，不能单凭一次样本推断语言整体运行速度。
 
+## 分开处理 Activity、后台线程和 JNI 引用
+
+界面对象的生命周期通常短于进程。需要跟窗口、主题或交互状态绑定的操作使用适当的 Activity 或界面上下文。后台存储等长期操作采用符合 API 契约的应用上下文。回调执行前核对当前界面是否仍有效。对于旋转、前后台切换或进程重建，恢复业务状态后再更新正在展示的页面。
+
+JNI 中把 JavaVM 与线程上下文分开。JNIEnv 属于当前线程，跨线程长持有时应使用按平台约定创建、释放的合法引用。只分配本次调用所需的局部引用。需要从自行创建的原生线程调用 Java 时，按实际附着关系处理资源，确保由本方附着的线程有对应释放路径。
+
+以一个返回固定字符串的接口验收正常调用、界面退出后的迟到回调和后台线程完成三种情况。用日志记线程、调用阶段和退出状态，避免把工作账号、设备标识和真实接口输入写入公开例程。
+
 ## 参考链接
 
 ### 补充阅读
@@ -78,3 +86,4 @@ Java 编译器通常先生成 class 字节码。解释执行和 JIT 编译属于
 - [[编程语言]] · [[移动端接入与平台问题]] · [[DevOps常用工具链]]
 - [Java SE 21 Class API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Class.html)
 - [Java SE 21 虚拟机规范中的 boolean](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.3.4)
+- [Android JNI 官方指南](https://developer.android.com/ndk/guides/jni-tips)
