@@ -9,7 +9,7 @@ status: reviewed
 confidence: 0.8
 visibility: public
 last_curated: 2026-12-09
-source_count: 6
+source_count: 7
 ---
 
 > 正文使用通用图形学概念与 Unity 2022.3 示例。具体渲染管线的接口按项目版本核对。
@@ -72,6 +72,35 @@ source_count: 6
 
 按正上、正右、斜上、屏幕中心、分屏偏移以及屏幕尺寸变化逐项检查。对每个边缘点回代椭圆方程，验证绝对位置之外还应验证指示器的朝向。
 
+## 把坐标变换、顶点数据和混合分开验证
+
+画一个带投影的立方体，逐步替换顶点和片元阶段。顶点阶段输出裁剪坐标，纹理坐标通过相应插值字段传到片元阶段。比较法线与视线时先变换到同一空间。非均匀缩放下应采用渲染管线提供的法线变换，普通方向矩阵可能改变法线与表面的垂直关系。把数学坐标转换到屏幕时按目标 API 的原点、轴和投影范围处理，避免统一套用 Y 轴翻转。
+
+### 用同一个颜色核对两种 Alpha 约定
+
+先选在线性空间下的 RGB 和一个不透明背景，手算一次覆盖。直通颜色乘 Alpha 后再与背景混合。预乘颜色已经包含那次乘法，应与预乘混合因子配套。中间 RenderTexture 若继续携带 Alpha，也要一致设置清屏颜色、目标格式，以及最终 UI 材质的混合规则。
+
+```python
+from math import isclose
+
+def over_opaque(original, alpha, backdrop):
+    return tuple(a * alpha + b * (1 - alpha) for a, b in zip(original, backdrop))
+
+def over_opaque_premultiplied(premultiplied, alpha, backdrop):
+    return tuple(a + b * (1 - alpha) for a, b in zip(premultiplied, backdrop))
+
+color = (0.8, 0.4, 0.2)
+background = (0.2, 0.3, 0.4)
+alpha = 0.5
+from_straight = over_opaque(color, alpha, background)
+premultiplied = tuple(channel * alpha for channel in color)
+from_premultiplied = over_opaque_premultiplied(premultiplied, alpha, background)
+assert all(isclose(a, b) for a, b in zip(from_straight, from_premultiplied))
+assert all(isclose(a, b) for a, b in zip(from_straight, (0.5, 0.35, 0.3)))
+```
+
+这是两种数学表达在同一不透明背景上的对照。场景验收再分别检查直接显示、离屏合成、缩放边缘和目标设备，避免把混合问题误判为贴图本身变黑。
+
 ## 参考链接
 
 ### 官方文档
@@ -82,3 +111,4 @@ source_count: 6
 
 - [[Unity-UI与优化]] · [[算法与计算机基础]]
 - [Unreal 世界到 Widget 投影 API](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/UMG/Blueprint/UWidgetLayoutLibrary/ProjectWorldLoca-)
+- [Unity Shader 语义](https://docs.unity3d.com/2022.3/Documentation/Manual/SL-ShaderSemantics.html)

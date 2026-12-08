@@ -10,7 +10,7 @@ status: reviewed
 confidence: 0.65
 visibility: public
 last_curated: 2026-12-09
-source_count: 6
+source_count: 7
 ---
 
 ## 结论
@@ -56,6 +56,12 @@ source_count: 6
 
 补间曲线影响进度随时间的变化。若从固定起点到终点必须匀速，显式选线性缓动并核对等时间点的位移。对象在补间中被回收时，只停止这轮持有的补间，再刷新新一轮初始值。验收开启、取消、复用和切场景四种路径，确认上一次完成回调不会改写本轮状态。
 
+## 为骨骼数据导出准备可重复的验收样例
+
+把一个自己拥有或明确允许使用的角色分成少量不重叠部件。在源工程里保存关节点、旋转轴、槽位顺序和两段动作。分别导出骨骼数据、图集描述和纹理。用目标运行时导入，检查版本匹配、引用完整、附件命名，以及跳到动画中间后重播是否一致。替换皮肤和缩放时，再记录部件有无错层、旋转轴有无偏移。
+
+从序列帧反推骨骼时，成图已经合成了遮挡、层次和变形，多个骨骼解都可能画出接近的结果。可以先把帧序列作为一组附件播放来验证时序，再独立测试是否能恢复可编辑的关节与约束。需要后续人工修改时，至少验收带遮挡和侧身的几帧，而非只看首帧是否像原图。内容与插件允许的使用范围也应跟样例一起记录。
+
 ## 参考链接
 
 ### 官方文档
@@ -67,3 +73,4 @@ source_count: 6
 
 - [[Unity-UI与优化]] · [[Unity-框架与工具]] · [[Unity-知识索引]]
 - [Unity PlayableDirector API](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Playables.PlayableDirector.html)
+- [Spine 编辑器与运行时支持版本](https://esotericsoftware.com/spine-versioning)

@@ -9,7 +9,7 @@ status: reviewed
 confidence: 0.7
 visibility: public
 last_curated: 2026-12-09
-source_count: 41
+source_count: 42
 ---
 
 ## 结论
@@ -266,6 +266,14 @@ ew、少装箱、字符串拼接改复用；列表复用 Clear 而非反复分�
 
 图形优化做同条件对照。先选一个帧与固定的相机路线，用 Frame Debugger 检查材质、Shader Pass、遮罩与排序。再分别切换一个候选选项，比较主线程、渲染线程、GPU 耗时和内存。合批数下降不保证整体加快。预制体上的直接资源引用也会影响加载依赖，优先核对实际包依赖和卸载结果。
 
+## 先分清字节口径，再验证加载与释放
+
+在相同平台用同一场景做四次快照，分别在预热结束、首次打开、关闭后空闲、第二次关闭后采集。区分托管对象、引擎对象、插件分配和图形资源。应用进程的 RSS 或 PSS 与 Profiler 中的某一分类口径不同。只看进程总量不能直接知道哪个引用仍持有对象。释放后仍应允许分配器缓存或资源池保持稳定容量，再用多轮趋势与引用链确认是否滞留。
+
+可读纹理的 CPU 原始数据和显存分配要分别核对。一个用 Unity 2019.4.40f1 实跑的 RGBA32 例子，256 × 256 完整 Mipmap 链为 349524 字节，8 × 4 为 172 字节。具体目标的纹理压缩、对齐、上传时机和图形后端都会改变实际内存表现。对不同设备测量时保留同样的相机路线、进口设置、平台覆盖设置和质量档位。
+
+AssetBundle 应核对依赖是否实际载入。加载者记录资源和依赖 Bundle 的所有者，释放时再按顺序处理。可复现用例至少包含两个界面共用同一纹理、关闭其中之一、关闭最后一个并重开。让测试同时看图面是否丢失和引用是否能释放。
+
 ## 参考链接
 
 > 以下链接仅保留正文仍需回看的核心资料入口。
@@ -277,3 +285,4 @@ ew、少装箱、字符串拼接改复用；列表复用 Clear 而非反复分�
 - [mysheng8/SnapDragonProfilerCLI](https://github.com/mysheng8/SnapDragonProfilerCLI)
 - [Unity 手册：Profiler](https://docs.unity3d.com/Manual/Profiler.html)
 - [Unity 协程文档](https://docs.unity3d.com/2022.3/Documentation/Manual/Coroutines.html)
+- [Unity AssetBundle 依赖](https://docs.unity3d.com/2022.3/Documentation/Manual/AssetBundles-Dependencies.html)
