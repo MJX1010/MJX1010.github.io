@@ -152,6 +152,12 @@ TextMesh Pro 包版本会影响可见菜单和包资源布局。公共示例只�
 
 自定义 UI Shader 才需要额外顶点通道时，只在相应的 Canvas 开必要通道。逐项检查网格顶点生成了什么，Shader 实际读取哪个字段，以及同组元素是否仍能正确合批。在页面关闭、尺寸切换和回池时，按统一所有者释放临时绘制目标和该对象独占的材质。
 
+## 逐层核对锚点、坐标转换和射线结果
+
+对于父矩形宽度 800、横向锚点 `0.25 → 0.75` 的 RectTransform，拉伸基础宽度为 400。若 `sizeDelta.x = -40`，宽度为 360。锚点改为同一点后，基础宽度变为零，固定宽度 360 应写入 `sizeDelta.x`。在 Canvas Scaler 生效时，用当前父 RectTransform 的局部矩形计算，计算单位是 UI 局部坐标。
+
+处理拖拽时，通过 `RectTransformUtility.ScreenPointToLocalPointInRectangle` 把指针转换到将要写入的父矩形。指针按下时优先用 `pointerEventData.pressEventCamera`，Overlay 场景的该值通常为空。转换成功说明交点落在矩形所在平面，还需要用 `rect.Contains(localPoint)` 判断范围。最后从事件系统的射线结果核对命中的 Graphic、排序和 Raycast Target 设置。用两个不同分辨率、两个重叠按钮和一个遮罩对象做最小用例。
+
 ## 参考链接
 
 > 以下链接作为本笔记的资料来源保留。
