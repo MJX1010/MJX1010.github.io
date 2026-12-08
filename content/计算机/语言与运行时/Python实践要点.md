@@ -7,8 +7,8 @@ description: Python 做工具脚本/导出时的实践摘要
 status: reviewed
 confidence: 0.8
 visibility: public
-last_curated: 2026-12-08
-source_count: 4
+last_curated: 2026-12-09
+source_count: 5
 ---
 
 ## 结论
@@ -59,6 +59,22 @@ python -m venv .venv
 
 系统工具经常依赖发行版自带的 Python。安装业务依赖时使用项目环境，避免改动系统解释器和全局软件包。
 
+## 正则校验要明确整串、字符集与工作量边界
+
+例如编号契约为两个大写 ASCII 字母、一个短横线、四个 ASCII 数字。对整个输入匹配，末尾换行、前缀和全角数字都应失败。这里把允许字符范围直接写进模式，所需名称与业务规则一致。
+
+```python
+import re
+
+record_id = re.compile(r"[A-Z]{2}-[0-9]{4}")
+assert record_id.fullmatch("AB-0042") is not None
+assert record_id.fullmatch("AB-0042\n") is None
+assert record_id.fullmatch("xAB-0042") is None
+assert record_id.fullmatch("AB-０１２３") is None
+```
+
+处理多行文本时，先确认是要找某行、整个块还是多个块。用样例补齐最后一个换行、找不到边界及空输入。对会来自网络或批处理的大文本，先用长度、行数或结构限制缩小工作量。尽量简单地表达边界，避免嵌套模糊量词。有执行超时功能的引擎可再规定时间预算，遇到超时按明确错误或降级处理。异步调度会改变等待所在的线程，无法消除解析成本。
+
 ## 参考链接
 
 ### 官方文档
@@ -70,3 +86,4 @@ python -m venv .venv
 - [[编程语言]] · [[DevOps常用工具链]]
 - [Python 文档：文本与二进制 I/O](https://docs.python.org/3/library/io.html#text-i-o)
 - [Python venv 官方文档](https://docs.python.org/3/library/venv.html)
+- [Python 正则整串匹配](https://docs.python.org/3/library/re.html#re.fullmatch)
