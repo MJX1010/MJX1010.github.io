@@ -8,7 +8,7 @@ status: draft
 confidence: 0.5
 visibility: public
 last_curated: 2026-12-08
-source_count: 8
+source_count: 9
 ---
 
 > [!note]  
@@ -90,6 +90,29 @@ link /nologo main.obj math.obj /out:app.exe
 
 编译成功后，去掉链接命令中的 `math.obj` 会得到未解析符号。此时补头文件无法补齐函数定义。恢复目标文件后若仍失败，再用 `dumpbin /symbols math.obj` 对照链接器寻找的符号。跨平台版本应分别确认平台架构、运行库和编译器约定。
 
+## 查询映射时先确定能否插入元素
+
+`std::map::find` 只查找，缺键时返回 `end()`。`operator[]` 缺键时会插入一个值初始化的元素。对于整数值，新增项看起来像读到了 0，但容器已发生修改。若查询结果用于统计、序列化或判断配置完整性，这个区别会影响后续行为。
+
+```cpp
+std::map<std::string, int> counts;
+const auto missing = counts.find("widget");
+assert(missing == counts.end());
+assert(counts.empty());
+
+const int value = counts["widget"];
+assert(value == 0);
+assert(counts.size() == 1);
+```
+
+需要读取值时，可用一次 `find` 并检查迭代器。明确要在缺键时建立默认项的计数场景才使用 `[]`。C++20 的 `contains` 适合只判断存在性，后续仍需取值时直接使用 `find`。
+
+## 别把非空当作对象仍然存活
+
+编辑器退出并重新进入运行状态时，某个工厂缓存仍可能指向已销毁的实例。地址保留为非空，判空便无法拦住悬空使用。明确对象由谁拥有，关闭时让依赖方先解绑或清除缓存，再让拥有者释放资源。对外提供标识或在生命周期内可验证的引用。只有多个组件确实共享所有权时才考虑共享指针，不能用延长持有期掩盖归属错误。
+
+可用「创建、缓存、退出、重进、首次访问」复现。对照释放前后缓存状态，检查重新创建时旧引用已失效。若 IDE 仍能跳转到类型却无法编译同一用例，应对照实际构建的语言标准、包含路径与宏配置。
+
 ## 参考链接
 
 ### 官方文档
@@ -101,3 +124,4 @@ link /nologo main.obj math.obj /out:app.exe
 
 - [[C-CSharp-CPP参考]] · [[UE-C++与蓝图]]
 - [Microsoft Learn：LNK2019 的原因和检查方式](https://learn.microsoft.com/en-us/cpp/error-messages/tool-errors/linker-tools-error-lnk2019)
+- [C++ 标准草案：map 元素访问](https://eel.is/c++draft/map.access)
