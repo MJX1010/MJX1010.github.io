@@ -8,8 +8,8 @@ tags:
 status: reviewed
 confidence: 0.7
 visibility: public
-last_curated: 2026-10-30
-source_count: 11
+last_curated: 2026-12-08
+source_count: 12
 ---
 
 ## 结论
@@ -116,6 +116,20 @@ source_count: 11
 - 稳妥序：Awake 里先断开/延后 `group` 绑定 → 绑定业务 `onValueChanged` → 再设置 `group` 与默认选中。
 - 以本机版本复测为准；标 draft。
 
+## 从参考分辨率到实际布局与点击
+
+`CanvasScaler` 负责画布整体比例。`RectTransform` 的锚点和偏移控制元素如何随父级移动和伸缩。`LayoutGroup` 或 `ContentSizeFitter` 可进一步驱动子元素尺寸，因此只调整画布比例不一定修复局部布局。
+
+例如用 `Scale With Screen Size` 设计一个底部按钮区域。先确定参考分辨率与 `Match Width Or Height`，再把底部区域锚定到父容器底边。用接近参考比例和明显更窄的屏幕对照，看文字是否换行、按钮是否越出区域和触控范围是否仍匹配。多级布局时要核对实际驱动尺寸的那一层，避免两个组件同时争用位置或尺寸。
+
+### 把视觉遮挡与点击拦截分别定位
+
+1. 先确认事件系统与 Canvas 上的射线检测组件有效。
+2. 查看最上方命中的 Graphic。透明图像也可能接收射线，检查其 `Raycast Target`，并沿祖先查 `CanvasGroup` 是否阻挡事件。
+3. 对嵌套 Canvas 或不同相机的界面，检查渲染模式、相机和排序规则。不要只用 Z 轴大小推断实际绘制或点击顺序。
+
+列表复用时，旧条目的监听器不能继续作用于新条目。绑定时保存当前业务标识，解绑时只移除本组件添加的监听器。测试快速切换数据、滚动离开后复用、关闭页面再打开，以及透明覆盖层启停。校验一次点击只产生一次业务调用。
+
 ## 参考链接
 
 > 以下链接作为本笔记的资料来源保留。
@@ -133,3 +147,4 @@ source_count: 11
 
 - [基于 Unity TextMeshPro 的图文混排和超链接功能](https://www.lfzxb.top/unity-textmeshpro-something/)
 - [WillRenderCanvases 源码解读](https://edu.uwa4d.com/lesson-detail/79/99/0?isPreview=0)
+- [Unity UI 1.0 Canvas Scaler](https://docs.unity3d.com/Packages/com.unity.ugui%401.0/manual/script-CanvasScaler.html)

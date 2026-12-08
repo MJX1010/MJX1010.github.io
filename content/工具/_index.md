@@ -13,7 +13,7 @@ source_count: 0
 
 ## 栏目
 
-- [[DevOps与自动化]]
+- [[工具/DevOps与自动化/_index|DevOps与自动化]]
 
 ## 笔记
 
