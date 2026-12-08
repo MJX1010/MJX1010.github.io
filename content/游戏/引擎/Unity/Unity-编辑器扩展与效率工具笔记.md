@@ -10,7 +10,7 @@ status: reviewed
 confidence: 0.7
 visibility: public
 last_curated: 2026-12-08
-source_count: 6
+source_count: 7
 ---
 
 ## 结论
@@ -71,6 +71,14 @@ serializedObject.ApplyModifiedProperties();
 - 比较原资源、导入状态和生成文件。先对单个改动资源执行定向导入，并保存日志。历史个案中的清理缓存或反复导入，要有对应复现才能沿用。
 - 验收普通对象、Prefab 实例、撤销和重做。重新打开工程后检查字段仍能读回，查看版本控制只出现需要的资产差异。
 
+## 用双客户端验证多人交互
+
+ParrelSync 可在本机从同一 Unity 项目打开多个编辑器实例。不论使用工具还是单独测试工程，都要让两端的身份、运行状态、日志和本地存档可区分。公用资源与各端独立状态也要明确归属。
+
+一个最小用例是客户端 A 发出对局动作，客户端 B 观察服务端分发后的结果。分别记录请求发生的客户端、接收事件的客户端和本次会话的关联标识。随后只关闭 B 再连接，检查 A 的状态是否正常保留，B 是否按协议恢复。
+
+本机双编辑器适合尽快发现事件归属和重复绑定错误。联网、跨设备性能和发布裁剪行为要在相应运行环境复验。使用共享克隆时核对资源改动是否被另外一个编辑器立即观察到，避免两端同时编辑同一测试资产。
+
 ## 参考链接
 
 ### 官方文档
@@ -86,3 +94,4 @@ serializedObject.ApplyModifiedProperties();
 
 - [[Unity-框架与工具]] · [[Unity-知识索引]] · [[AI-Coding-与-Agent]]
 - [Unity 2022.3 SerializedObject](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/SerializedObject.html)
+- [ParrelSync 项目与本机多人验证](https://github.com/VeriorPies/ParrelSync)
