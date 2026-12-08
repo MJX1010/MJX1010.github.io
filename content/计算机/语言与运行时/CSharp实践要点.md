@@ -8,8 +8,8 @@ description: C# 在游戏与工具开发中的实践要点：异步、线程、�
 status: reviewed
 confidence: 0.7
 visibility: public
-last_curated: 2026-12-08
-source_count: 11
+last_curated: 2026-12-09
+source_count: 12
 ---
 
 ## 结论
@@ -181,6 +181,41 @@ IEnumerable<object> items = names;
 
 遇到 `MSB3644` 时，核对对应 .NET Framework 的引用程序集和开发人员目标包。运行时和原项目需要的目标包分别安装。不要为通过构建直接把旧项目的目标框架改成当前 SDK 版本。
 
+## 用最小用例验证捕获与协作取消
+
+闭包捕获局部变量。在 for 循环外层只存在一个循环变量，延后执行多个回调时可能都读到迭代结束后的值。每次迭代先保存局部副本，再由回调捕获。取消后台任务时，传入 CancellationToken，由任务在可取消操作或安全边界观察。取消请求成功只表示已发出请求，调用者还要等待任务结束并确认结果。
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+
+var deferred = new List<Func<int>>();
+for (int i = 0; i < 3; i++) {
+    int item = i;
+    deferred.Add(() => item);
+}
+if (!deferred.Select(f => f()).SequenceEqual(new[] { 0, 1, 2 }))
+    throw new InvalidOperationException("Wrong capture");
+
+using var cancellation = new CancellationTokenSource();
+var work = Task.Delay(Timeout.Infinite, cancellation.Token);
+cancellation.Cancel();
+try {
+    await work;
+    throw new InvalidOperationException("Expected cancellation");
+}
+catch (OperationCanceledException) when (cancellation.IsCancellationRequested) {
+    Console.WriteLine("capture and cancellation verified");
+}
+```
+
+用 .NET 8 控制台运行，应输出 capture and cancellation verified。此样例的等待由 CancellationToken 打断。在真实任务中测试正常完成、进入等待后取消和关闭时重复取消。事件解绑应复用订阅时的委托，避免重新构造一个看起来相同的匿名回调。
+
+C# 的 volatile 读写语义不能把读、加一、写回合成单次原子操作。单个计数用 Interlocked 等原语，多个字段有共同不变量时用同一同步范围。早期 .NET Framework 中强制中断线程的做法不能当作现代 .NET 的可移植取消流程。
+
 ## 参考链接
 
 ### 官方文档
@@ -194,3 +229,4 @@ IEnumerable<object> items = names;
 - [Microsoft Learn：C# 异步编程](https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/)
 - [Microsoft Learn：Roslyn 编译器平台](https://learn.microsoft.com/en-us/dotnet/csharp/roslyn-sdk/)
 - [Microsoft Learn：global.json SDK 解析规则](https://learn.microsoft.com/dotnet/core/tools/global-json)
+- [.NET 协作取消文档](https://learn.microsoft.com/dotnet/standard/threading/cancellation-in-managed-threads)

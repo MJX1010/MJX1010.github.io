@@ -7,8 +7,8 @@ description: JVM/JIT 与工具链选择摘要（Android/桌面脚本向）
 status: reviewed
 confidence: 0.8
 visibility: public
-last_curated: 2026-12-08
-source_count: 4
+last_curated: 2026-12-09
+source_count: 5
 ---
 
 ## 结论
@@ -63,9 +63,18 @@ public final class Types {
 
 保存为 `Types.java`，执行 `javac Types.java` 和 `java Types`。正常情况以退出码 0 结束。类型对象之间用 `isAssignableFrom` 检查赋值方向，已取得的实例用 `instanceof`。用 `getDeclaredConstructor().newInstance()` 表明构造意图，并按需要区分构造器缺失、访问限制和构造器执行异常。
 
+## 区分 Java 源码语义与 JVM 的运行实现
+
+Java 的 boolean 表达 true 与 false。根据它做判断即可。字段、局部变量、数组和对象头占多少字节受到虚拟机、数据布局或编译方案影响。需要测内存时先说明 JDK、虚拟机和对象形状，避免把某个观察值写成语言规范。
+
+Java 编译器通常先生成 class 字节码。解释执行和 JIT 编译属于虚拟机执行阶段。性能复查可把首次运行与预热后的固定循环分别测量，保持 JDK、运行参数和数据规模一致。避免把首次初始化、I/O 和后续计算吞吐混成同一种耗时。是否触发某个编译层级和具体阈值取决于虚拟机实现。
+
+验收时先确认相同输入产生相同结果，再比较性能。小到只执行一次的片段容易被启动开销掩盖，过小的循环又可能被优化掉，不能单凭一次样本推断语言整体运行速度。
+
 ## 参考链接
 
 ### 补充阅读
 
 - [[编程语言]] · [[移动端接入与平台问题]] · [[DevOps常用工具链]]
 - [Java SE 21 Class API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Class.html)
+- [Java SE 21 虚拟机规范中的 boolean](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.3.4)
