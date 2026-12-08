@@ -11,7 +11,7 @@ status: reviewed
 confidence: 0.7
 visibility: public
 last_curated: 2026-12-09
-source_count: 12
+source_count: 13
 ---
 
 ## 结论
@@ -200,6 +200,28 @@ Python 输出进度可用 `print("构建开始", flush=True)`，也可用 `pytho
 
 Shell 中用固定格式 `printf '%s\n' "$message"` 输出内容。用 `if [ -n "$value" ]; then` 检查非空。引号保留空值、空格和通配符的原义。Windows Batch 中 `%~dp0` 是脚本所在路径，`%CD%` 是调用时的工作目录。用包含空格的测试目录分别从脚本目录和外部目录调用，确认相对资源位置一致。
 
+## 按输出来源核对字节和解码
+
+旧工具与现代 Python 可能在不同的边界采用不同编码。排障先保存子进程产生的原始 stdout 和 stderr 字节，各自按生产方约定解码，再决定如何显示或写入 UTF-8 文件。避免只改变 Python 自身的终端编码就推断所有子进程都改了输出。
+
+这个例子故意让一个子进程的两路数据使用不同编码。先用二进制方式分别接收，验证实际字节能按指定编码严格解码。
+
+```python
+import subprocess
+import sys
+
+producer = (
+    "import sys\n"
+    "sys.stdout.buffer.write('示例'.encode('gb18030'))\n"
+    "sys.stderr.buffer.write('完成'.encode('utf-8'))\n"
+)
+result = subprocess.run([sys.executable, "-c", producer], capture_output=True, check=True)
+assert result.stdout.decode("gb18030", errors="strict") == "示例"
+assert result.stderr.decode("utf-8", errors="strict") == "完成"
+```
+
+生产排障时写下工具版本、生成端约定、实际原始样例和读取端解码。编码未知时，把失败位置和少量原始字节记入受控日志，再查实际生产端。静默替换未知字节会掩盖不兼容，改变系统区域设置也不能修复每一个既有文件。
+
 ## 参考链接
 
 ### 官方文档
@@ -213,3 +235,4 @@ Shell 中用固定格式 `printf '%s\n' "$message"` 输出内容。用 `if [ -n 
 - [[IDE与桌面工具]] · [[Unity-编辑器扩展与效率工具笔记]]
 - [Git 官方命令参考：浅克隆和历史深度](https://git-scm.com/docs/git-clone)
 - [Jenkins Pipeline 的节点与进程步骤](https://www.jenkins.io/doc/pipeline/steps/workflow-durable-task-step/)
+- [Python subprocess 字节流与文本模式](https://docs.python.org/3/library/subprocess.html)

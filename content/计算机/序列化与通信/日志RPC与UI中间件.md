@@ -10,7 +10,7 @@ status: reviewed
 confidence: 0.8
 visibility: public
 last_curated: 2026-12-09
-source_count: 8
+source_count: 9
 ---
 
 > 来自个人框架笔记提炼；未对最新包版本全量复核。
@@ -100,6 +100,54 @@ var wireText = amount.ToString(CultureInfo.InvariantCulture);  // "1.5"
 
 RPC 文件同时决定两端可接受的参数和返回值。用同一份 IDL 和固定生成器编译一个只返回固定字符串的服务，分别跑正常、客户端超时、服务端异常以及旧客户端调用新版服务。重试前明确操作是否幂等。对会改状态的操作，用请求标识和服务端回执防止重试导致重复写入。
 
+## 让消息边界与连接边界各自可验证
+
+TCP 按顺序传递字节流。一次写入可以分成多次读取，多次写入也可被一次读取取回。应用应约定帧边界，例如固定长度头与明确的整数端序。先读取完整头，再验证长度上限，最后读取完整消息。正常断开与半条消息中断需要分别处理。
+
+下例用字节流模拟短读与相邻帧，协议为两个大端长度字节后接负载。它识别干净的流结束、半截头、半截负载和超出上限四种结果。
+
+```python
+from io import BytesIO
+
+def exact(stream, count, eof_allowed=False):
+    pending = bytearray()
+    while len(pending) < count:
+        part = stream.read(count - len(pending))
+        if not part:
+            if eof_allowed and not pending:
+                return None
+            raise EOFError("incomplete frame")
+        pending.extend(part)
+    return bytes(pending)
+
+def read_frame(stream, limit=4096):
+    header = exact(stream, 2, eof_allowed=True)
+    if header is None:
+        return None
+    length = int.from_bytes(header, "big")
+    if length > limit:
+        raise ValueError("frame too large")
+    return exact(stream, length)
+
+class Fragmented(BytesIO):
+    def read(self, count):
+        return super().read(min(1, count))
+
+frames = Fragmented(b"\x00\x02hi\x00\x03bye")
+assert read_frame(frames) == b"hi"
+assert read_frame(frames) == b"bye"
+assert read_frame(frames) is None
+assert read_frame(BytesIO(b"\x00\x00")) == b""
+for sample, expected in ((b"\x00", EOFError), (b"\x00\x02a", EOFError), (b"\x10\x01", ValueError)):
+    try:
+        read_frame(BytesIO(sample))
+    except expected:
+        continue
+    raise AssertionError("invalid frame accepted")
+```
+
+真实连接仍需读写期限、背压和失败清理。重连后应重新验证会话、恢复必要订阅，并确认能否重发上一请求。若业务不能重复执行，应通过服务端识别请求身份或使用明确的查询回执。显示连接建立与业务恢复时分开记录。
+
 ## 参考链接
 
 ### 开源 / 文档
@@ -113,3 +161,4 @@ RPC 文件同时决定两端可接受的参数和返回值。用同一份 IDL �
 - [RFC 9293：TCP 字节流语义](https://www.rfc-editor.org/rfc/rfc9293.html)
 - [ICU 完整消息格式与复数处理](https://unicode-org.github.io/icu/userguide/format_parse/messages/)
 - [NLog AsyncWrapper 官方说明](https://github.com/NLog/NLog/wiki/AsyncWrapper-target)
+- [RFC 9293 TCP](https://www.rfc-editor.org/rfc/rfc9293.html)
