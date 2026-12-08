@@ -146,6 +146,12 @@ source_count: 13
 
 TextMesh Pro 包版本会影响可见菜单和包资源布局。公共示例只需引入对应版本的 Essential Resources，不要求复制 Examples & Extras，也不要求把课程字体或截图打包。
 
+## 渲染到界面时核对资源所有者与顶点通道
+
+用不透明、半透明与完全透明三个区域测试 RenderTexture 显示。在同一场景分别让相机直接绘制，以及让相机把结果交给 RawImage。先对照目标是否有 Alpha、相机清屏颜色和输出尺寸，再核对 UI 材质使用直通还是预乘数据。根据当前色彩空间和渲染管线复测两个入口。
+
+自定义 UI Shader 才需要额外顶点通道时，只在相应的 Canvas 开必要通道。逐项检查网格顶点生成了什么，Shader 实际读取哪个字段，以及同组元素是否仍能正确合批。在页面关闭、尺寸切换和回池时，按统一所有者释放临时绘制目标和该对象独占的材质。
+
 ## 参考链接
 
 > 以下链接作为本笔记的资料来源保留。
@@ -162,6 +168,6 @@ TextMesh Pro 包版本会影响可见菜单和包资源布局。公共示例只�
 ### 补充阅读
 
 - [基于 Unity TextMeshPro 的图文混排和超链接功能](https://www.lfzxb.top/unity-textmeshpro-something/)
-- [WillRenderCanvases 源码解读](https://edu.uwa4d.com/lesson-detail/79/99/0?isPreview=0)
 - [Unity UI 1.0 Canvas Scaler](https://docs.unity3d.com/Packages/com.unity.ugui%401.0/manual/script-CanvasScaler.html)
 - [Unity UI ToggleGroup API](https://docs.unity3d.com/Packages/com.unity.ugui@1.0/api/UnityEngine.UI.ToggleGroup.html)
+- [Unity Render Texture 手册](https://docs.unity3d.com/2022.3/Documentation/Manual/class-RenderTexture.html)
