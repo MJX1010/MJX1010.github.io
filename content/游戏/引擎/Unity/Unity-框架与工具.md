@@ -9,7 +9,7 @@ tags:
 status: reviewed
 confidence: 0.7
 visibility: public
-last_curated: 2026-12-08
+last_curated: 2026-12-09
 source_count: 196
 ---
 
@@ -163,6 +163,12 @@ source_count: 196
 验收需要两个真实构建入口。修改一个最小输入后检查两个目标都更新生成结果，移除输入后检查旧定义不再出现。
 
 [Microsoft Learn：global.json 与 SDK 选择](https://learn.microsoft.com/en-us/dotnet/core/tools/global-json)
+
+## 用实际场景验证启动和退出顺序
+
+跨场景服务应由明确的入口创建。场景自己的相机、选择状态和订阅交给场景对象管理。启动时先绑定场景对象依赖，再触发首帧业务。关闭时先停止新消息，再释放场景订阅。Additive 加载下同时记录 `SceneManager.GetActiveScene()` 和各对象的 `gameObject.scene`，以便发现对象被创建到当前活动场景的情况。
+
+同一对象能用 `Awake` 建立局部引用，在 `OnEnable` 接入事件，在 `OnDisable` 解除接入。多个对象之间需要等待资源或服务就绪时，使用明确的初始化调用或就绪信号。验收时从入口场景和直接打开目标场景各运行一次，再完成加载、卸载、重进。记录服务实例数、接入次数和卸载后收到的事件数。把实例数相同但订阅数持续上升的情况单独定位到生命周期。
 
 ## 参考链接
 
