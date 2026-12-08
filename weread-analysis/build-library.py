@@ -2061,6 +2061,16 @@ def shelf_section(title: str, description: str, rows: list[sqlite3.Row]) -> str:
     )
 
 
+def public_intro(value: str) -> str:
+    """书籍简介可包含联系人邮箱和手机号，导出阅读页时只保留正文。"""
+    return re.sub(
+        r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b|(?<!\d)1[3-9]\d{9}(?!\d)",
+        "[联系信息已省略]",
+        value,
+        flags=re.IGNORECASE,
+    )
+
+
 def serialize_book(row: sqlite3.Row) -> dict[str, Any]:
     return {
         "id": row["book_id"],
@@ -2069,7 +2079,7 @@ def serialize_book(row: sqlite3.Row) -> dict[str, Any]:
         "cover": row["cover"],
         "rating": row["rating"],
         "ratingCount": row["rating_count"],
-        "intro": row["intro"],
+        "intro": public_intro(row["intro"] or ""),
         "category": row["category"],
         "publisher": row["publisher"],
         "publishTime": row["publish_time"],

@@ -10,8 +10,8 @@ echo ==============================
 echo.
 
 for /f %%i in ('git branch --show-current') do set CURRENT_BRANCH=%%i
-if /I not "%CURRENT_BRANCH%"=="main" (
-    echo [ERROR] 当前分支是 %CURRENT_BRANCH%，请切换到 main 后再发布。
+if /I "%CURRENT_BRANCH%"=="main" (
+    echo [ERROR] 请在待合并的发布分支执行，main 受分支保护。
     pause
     exit /b 1
 )
@@ -25,8 +25,12 @@ if %errorlevel% neq 0 (
     exit /b 1
 )
 
+echo [STEP] 校验公开源和暂存区...
+python scripts\publication_guard.py --sources
+if errorlevel 1 exit /b 1
+
 echo [STEP] 执行 Quartz 构建校验...
-npx quartz build
+call npx quartz build
 if %errorlevel% neq 0 (
     echo.
     echo [ERROR] Quartz 构建失败，请先修复后再发布。
@@ -43,21 +47,15 @@ if %errorlevel% neq 0 (
     exit /b 1
 )
 
-echo [STEP] 隐私预检扫描...
-python scripts\harness.py privacy-scan --path content
-if %errorlevel% neq 0 (
-    echo.
-    echo [ERROR] 隐私扫描发现敏感内容，请先修复后再发布。
-    pause
-    exit /b 1
-)
-
-echo [STEP] 暂存所有改动...
-git add -A
+echo [STEP] 校验待发布页面和实际暂存区...
+python scripts\publication_guard.py --artifact public
+if errorlevel 1 exit /b 1
+python scripts\publication_guard.py --staged
+if errorlevel 1 exit /b 1
 
 git diff --cached --quiet --exit-code 2>nul
 if %errorlevel% equ 0 (
-    echo [INFO] 没有新的已暂存改动，将直接尝试推送 main。
+    echo [INFO] 没有新的已暂存改动，将检查和推送当前发布分支。
 ) else (
     set "COMMIT_MSG=Publish knowledge base"
     if not "%~1"=="" set "COMMIT_MSG=%~1"
@@ -71,8 +69,12 @@ if %errorlevel% equ 0 (
     )
 )
 
-echo [STEP] 推送到 origin/main...
-git push origin main
+echo [STEP] 校验待推送的提交...
+python scripts\publication_guard.py --range origin/main..HEAD
+if errorlevel 1 exit /b 1
+
+echo [STEP] 推送当前发布分支...
+git push --set-upstream origin "HEAD:refs/heads/%CURRENT_BRANCH%"
 
 if %errorlevel% neq 0 (
     echo.
@@ -82,7 +84,7 @@ if %errorlevel% neq 0 (
 )
 
 echo.
-echo [OK] 发布完成！GitHub Actions 将自动构建并部署。
+echo [OK] 分支已推送。通过 PR 检查并合并到 main 后，GitHub Actions 会部署。
 echo      仓库: https://github.com/MJX1010/MJX1010.github.io
 echo      站点: https://mjx1010.github.io
 echo.

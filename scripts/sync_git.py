@@ -20,6 +20,7 @@ def run_git(*args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
         cwd=ROOT,
         check=check,
         text=True,
+        encoding="utf-8",
         capture_output=True,
     )
 
@@ -35,7 +36,7 @@ def get_status_lines() -> list[str]:
 
 
 def get_changed_paths() -> list[str]:
-    result = run_git("status", "--porcelain=v1")
+    result = run_git("-c", "core.quotePath=false", "status", "--porcelain=v1", "--untracked-files=all")
     paths: list[str] = []
     for line in result.stdout.splitlines():
         if len(line) < 4:
@@ -65,24 +66,15 @@ def has_staged_changes() -> bool:
     return result.returncode != 0
 
 
-def run_privacy_scan(scopes: list[str], excludes: list[str], scan_all: bool) -> dict[str, object]:
-    cmd = [sys.executable, str(ROOT / "scripts" / "privacy_preflight.py")]
-    if scan_all:
-        cmd.extend(["--path", "."])
-    else:
-        for scope in scopes:
-            cmd.extend(["--path", scope])
-    for exclude in excludes:
-        cmd.extend(["--exclude", exclude])
+def publication_guard(*args: str) -> dict[str, object]:
     result = subprocess.run(
-        cmd,
-        cwd=ROOT,
-        check=False,
-        text=True,
-        capture_output=True,
+        [sys.executable, str(ROOT / "scripts" / "publication_guard.py"), *args],
+        cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
     )
     payload = json.loads(result.stdout or "{}")
-    payload["exit_code"] = result.returncode
+    if result.returncode or not payload.get("ok", False):
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        raise SystemExit(result.returncode or 3)
     return payload
 
 
@@ -93,16 +85,8 @@ def commit(message: str) -> str:
 
 
 def push(branch: str) -> str:
-    result = run_git("push", check=False)
-    if result.returncode == 0:
-        return result.stdout.strip() or result.stderr.strip() or "git push succeeded"
-    upstream = run_git("rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}", check=False)
-    if upstream.returncode == 0:
-        raise RuntimeError(result.stderr.strip() or result.stdout.strip() or "git push failed")
-    result = run_git("push", "-u", "origin", branch, check=False)
-    if result.returncode != 0:
-        raise RuntimeError(result.stderr.strip() or result.stdout.strip() or "git push failed")
-    return result.stdout.strip() or result.stderr.strip() or "git push -u origin succeeded"
+    result = run_git("push", "--set-upstream", "origin", f"HEAD:refs/heads/{branch}")
+    return result.stdout.strip() or result.stderr.strip() or "git push succeeded"
 
 
 def main() -> int:
@@ -130,6 +114,9 @@ def main() -> int:
     scopes = normalize_paths(args.path)
     excludes = normalize_paths([*DEFAULT_EXCLUDES, *args.exclude])
     branch = get_branch()
+    if not args.no_push and branch in {"main", "HEAD"}:
+        print(json.dumps({"ok": False, "reason": "push_requires_release_branch"}, ensure_ascii=False))
+        return 2
     status_before = get_status_lines()
     changed_paths = get_changed_paths()
     unexpected = [
@@ -154,24 +141,8 @@ def main() -> int:
         )
         return 2
 
-    privacy_report = run_privacy_scan(scopes, excludes, args.all)
-    if not privacy_report.get("ok", False):
-        print(
-            json.dumps(
-                {
-                    "ok": False,
-                    "reason": "privacy_scan_failed",
-                    "branch": branch,
-                    "privacy_report": privacy_report,
-                },
-                ensure_ascii=False,
-                indent=2,
-            )
-        )
-        return 3
-
     if args.all:
-        run_git("add", "-A")
+        run_git("add", "-A", "--", ".", *(f":(exclude){path}" for path in excludes))
     elif scopes:
         run_git("add", "--", *scopes)
     else:
@@ -203,9 +174,19 @@ def main() -> int:
         )
         return 2
 
+    staged_paths = [path for path in run_git("diff", "--cached", "--name-only", "-z").stdout.split("\0") if path]
+    outside_scope = [
+        path for path in staged_paths
+        if (args.all and is_under(path, excludes)) or (not args.all and not is_under(path, scopes))
+    ]
+    if outside_scope:
+        print(json.dumps({"ok": False, "reason": "staged_paths_outside_scope", "paths": outside_scope}, ensure_ascii=False))
+        return 2
+    publication_guard("--staged")
     commit_hash = commit(args.message)
     push_result = "push skipped"
     if not args.no_push:
+        publication_guard("--range", "origin/main..HEAD")
         push_result = push(branch)
 
     status_after = get_status_lines()
@@ -219,10 +200,7 @@ def main() -> int:
                 "message": args.message,
                 "pushed": not args.no_push,
                 "push_result": push_result,
-                "privacy_scan": {
-                    "scanned_file_count": privacy_report.get("scanned_file_count", 0),
-                    "finding_count": privacy_report.get("finding_count", 0),
-                },
+                "privacy_scan": {"finding_count": 0},
                 "status_before": status_before,
                 "status_after": status_after,
                 "recent_log": recent_log,
