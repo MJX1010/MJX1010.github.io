@@ -9,7 +9,7 @@ tags:
 status: reviewed
 confidence: 0.7
 visibility: public
-last_curated: 2026-12-08
+last_curated: 2026-12-09
 source_count: 29
 ---
 
@@ -189,6 +189,14 @@ Prefab 在 Editor 中显示正常，只说明编辑器能访问工程资源。�
 
 [Unity 2022.3 的 AssetBundle 依赖说明](https://docs.unity3d.com/2022.3/Documentation/Manual/AssetBundles-Dependencies.html)
 
+## 给数据生成和编译各留一个可复现入口
+
+用无业务字段的测试 schema 从空输出目录跑一次生成，记录输入、生成器版本和输出清单。先核对定义本身可解析，再检查 Unity 能否加载生成结果。显式的生成命令应能单独重跑。编译器内的源生成器更适合接收已声明的输入并为当前编译添加源码。把下载、修改外部表、启动工具和编辑器反复触发的编译绑定在一起，会让构建受当前路径、网络和导入时序影响。
+
+验证时至少准备有效数据、非法枚举、缺少的外键及缺少可选字段四种输入。先验证诊断能定位字段，再检查成功产物的重复生成与读取。对 Unity 编译所需的分析器，核对 Editor 版本、导入标签和支持的 Roslyn 版本，并用实际编译结果确认。只在 Visual Studio 中看到生成节点不足以证明同一插件生效于 Unity。
+
+把配置读写方放在独立目录验证。新旧客户端暂时共存时，先保留能让上一版读取的导出结果，确定字段升级条件后再切换。
+
 ## 参考链接
 
 > 以下链接作为本笔记的资料来源保留。
@@ -203,7 +211,6 @@ Prefab 在 Editor 中显示正常，只说明编辑器能访问工程资源。�
 
 - [DangoRyn/UnityGameFramework_HybridCLR](https://github.com/DangoRyn/UnityGameFramework_HybridCLR)
 - [It-Life/Deer_GameFramework_Wolong](https://github.com/It-Life/Deer_GameFramework_Wolong)
-- [xasset/xasset](https://github.com/xasset/xasset?tab=readme-ov-file)
 
 ### 链接分组
 
@@ -214,3 +221,4 @@ Prefab 在 Editor 中显示正常，只说明编辑器能访问工程资源。�
 ### GitHub 相关链接
 
 - [GameFrameX/GameFrameX](https://github.com/GameFrameX/GameFrameX)
+- [Luban 官方项目](https://github.com/focus-creative-games/luban)

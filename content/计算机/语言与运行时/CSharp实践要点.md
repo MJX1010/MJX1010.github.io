@@ -9,7 +9,7 @@ status: reviewed
 confidence: 0.7
 visibility: public
 last_curated: 2026-12-09
-source_count: 12
+source_count: 13
 ---
 
 ## 结论
@@ -216,6 +216,12 @@ catch (OperationCanceledException) when (cancellation.IsCancellationRequested) {
 
 C# 的 volatile 读写语义不能把读、加一、写回合成单次原子操作。单个计数用 Interlocked 等原语，多个字段有共同不变量时用同一同步范围。早期 .NET Framework 中强制中断线程的做法不能当作现代 .NET 的可移植取消流程。
 
+## 把生成器输入和诊断做成可对照的测试
+
+在测试项目声明一份很小的附加输入。它应只含一个名称、一个整数和一个可选项。验证正确输入生成可编译源码，缺字段产生明确诊断，文件名与声明范围一致。附加输入是编译器提供的读取通道，修改它不等于直接修改任意文件。
+
+使用增量生成器时，尽量让输入和值具有可比较的结构。改一个输入文件应只影响依赖它的输出。用两次相同构建确认源码内容稳定，再只改一个字段核对差异。生成器应固定输入和输出语义。编译宿主加载失败时，分别检查生成器的目标框架、所需的 Roslyn API 与实际宿主，避免误以为应用项目能编译就说明生成插件也能运行。
+
 ## 参考链接
 
 ### 官方文档
@@ -230,3 +236,4 @@ C# 的 volatile 读写语义不能把读、加一、写回合成单次原子操�
 - [Microsoft Learn：Roslyn 编译器平台](https://learn.microsoft.com/en-us/dotnet/csharp/roslyn-sdk/)
 - [Microsoft Learn：global.json SDK 解析规则](https://learn.microsoft.com/dotnet/core/tools/global-json)
 - [.NET 协作取消文档](https://learn.microsoft.com/dotnet/standard/threading/cancellation-in-managed-threads)
+- [Roslyn 增量源生成器文档](https://github.com/dotnet/roslyn/blob/main/docs/features/incremental-generators.md)
