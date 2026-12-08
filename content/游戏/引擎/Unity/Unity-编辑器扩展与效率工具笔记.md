@@ -9,8 +9,8 @@ description: Unity 编辑器扩展、多开联调与效率工具选型；强调�
 status: reviewed
 confidence: 0.7
 visibility: public
-last_curated: 2026-10-29
-source_count: 5
+last_curated: 2026-12-08
+source_count: 6
 ---
 
 ## 结论
@@ -53,6 +53,24 @@ source_count: 5
 - 任何「破解」「汉化补丁商店」类来源。
 - 带登录态的公司内网构建页（归 `private/`）。
 
+## 从可撤销的序列化修改开始
+
+Inspector 操作跨越场景对象、Prefab 实例和项目资源。先辨认正在编辑哪一类对象，再选择写入方式。普通序列化字段可通过 `SerializedObject` 和 `SerializedProperty` 修改，使用 `Update` 读取现有数据后绘制属性，最后通过 `ApplyModifiedProperties` 应用修改。结果可以与 Unity 的撤销和 Prefab 覆盖机制配合。
+
+```csharp
+serializedObject.Update();
+EditorGUILayout.PropertyField(serializedObject.FindProperty("moveSpeed"));
+serializedObject.ApplyModifiedProperties();
+```
+
+示例适用于自定义 Inspector 中已经声明为可序列化的字段。多选时应按序列化字段绘制，并核对是否允许覆盖多对象不同值。若编辑操作必须直接修改对象，应先向 Undo 记录该对象，再修改字段，按目标是场景对象、Prefab 实例还是资产使用各自的保存入口。
+
+### 如何定位编辑器异常
+
+- Console 的 Error Pause 只能停在消息出现的时刻。需要定位调用来源时再附加调试器，确认问题出在编辑器工具、运行时代码还是导入回调。
+- 比较原资源、导入状态和生成文件。先对单个改动资源执行定向导入，并保存日志。历史个案中的清理缓存或反复导入，要有对应复现才能沿用。
+- 验收普通对象、Prefab 实例、撤销和重做。重新打开工程后检查字段仍能读回，查看版本控制只出现需要的资产差异。
+
 ## 参考链接
 
 ### 官方文档
@@ -67,3 +85,4 @@ source_count: 5
 ### 补充阅读
 
 - [[Unity-框架与工具]] · [[Unity-知识索引]] · [[AI-Coding-与-Agent]]
+- [Unity 2022.3 SerializedObject](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/SerializedObject.html)

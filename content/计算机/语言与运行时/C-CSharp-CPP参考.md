@@ -39,7 +39,7 @@ source_count: 4
 ### 官方文档
 
 - [C# language reference](https://learn.microsoft.com/dotnet/csharp/)
-- [cppreference](https://en.cppreference.com/w/)
+- [cppreference](https://en.cppreference.com/)
 - [C language (Microsoft)](https://learn.microsoft.com/cpp/c-language/)
 
 ### 补充阅读
