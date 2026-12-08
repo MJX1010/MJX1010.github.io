@@ -10,7 +10,7 @@ status: reviewed
 confidence: 0.8
 visibility: public
 last_curated: 2026-12-09
-source_count: 7
+source_count: 8
 ---
 
 > 来自个人框架笔记提炼；未对最新包版本全量复核。
@@ -92,6 +92,14 @@ var wireText = amount.ToString(CultureInfo.InvariantCulture);  // "1.5"
 
 分别使用无参数、有一个合法参数和类型不匹配三种样本。检查结果与错误都映射到中间件的公开状态，调用方能定位失败发生于参数转换、原生执行还是异步回调。
 
+## 核对日志通道与远程调用失败语义
+
+当 NLog 的两条规则都匹配 Error，且前一规则未停止后续匹配，一条日志可能同时进入 stdout 和 stderr。用一条 Info 和一条 Error，将两个流分别收集，确认采集层是否又做了一次合并。日志读者不能用是否出现 stderr 代替程序退出状态。
+
+异步日志使用有界队列。先在低吞吐验证不会重复，再用短时间高吞吐比较队列饱和时的策略。阻塞写入会增加调用线程延迟，丢弃会减少可诊断线索，扩大队列会增加资源使用。程序正常退出时要按库的方式刷新并验证最后一条日志。
+
+RPC 文件同时决定两端可接受的参数和返回值。用同一份 IDL 和固定生成器编译一个只返回固定字符串的服务，分别跑正常、客户端超时、服务端异常以及旧客户端调用新版服务。重试前明确操作是否幂等。对会改状态的操作，用请求标识和服务端回执防止重试导致重复写入。
+
 ## 参考链接
 
 ### 开源 / 文档
@@ -104,3 +112,4 @@ var wireText = amount.ToString(CultureInfo.InvariantCulture);  // "1.5"
 - [[配表与序列化选型]] · [[移动端接入与平台问题]] · [[Unity-框架与工具]]
 - [RFC 9293：TCP 字节流语义](https://www.rfc-editor.org/rfc/rfc9293.html)
 - [ICU 完整消息格式与复数处理](https://unicode-org.github.io/icu/userguide/format_parse/messages/)
+- [NLog AsyncWrapper 官方说明](https://github.com/NLog/NLog/wiki/AsyncWrapper-target)

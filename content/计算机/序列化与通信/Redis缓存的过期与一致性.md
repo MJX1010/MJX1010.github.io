@@ -8,8 +8,8 @@ description: 用可复现用例理解 Cache-Aside、有效期与并发写入造�
 status: reviewed
 confidence: 0.85
 visibility: public
-last_curated: 2026-12-08
-source_count: 1
+last_curated: 2026-12-09
+source_count: 2
 ---
 
 Redis 可保存支持快速读取的副本。数据库仍是业务事实的来源。开始设计前，先确定允许陈旧多久、单个热键数据库能承受多少回源，以及 Redis 暂时不可用时是降级到数据库还是快速失败。
@@ -38,6 +38,19 @@ TTL 应是接近 30 的非负剩余秒数，GET 应返回 `fresh`。超时后 GE
 
 至少复现缓存命中、过期后回源、并发读写、热点失效四种情况。日志保留键类别和数据版本即可，完整业务值应按用户数据处理规则过滤。
 
+## 用对照命令确认更新后是否仍会过期
+
+在本机隔离测试库使用新的测试键。对照三组更新方式，更新完成后分别查 TTL 和读取值。
+
+| 更新操作 | 期望 |
+| --- | --- |
+| 对已有过期键执行普通 SET | 新值写入，TTL 为 -1 |
+| 执行 SET 并带 EX | 新值写入，TTL 重新计算 |
+| Redis 6.0 或以上用 SET KEEPTTL 更新同一已有过期键 | 新值写入，仍沿用原有到期时间 |
+
+如果设置过期的键已经不存在，保留原 TTL 无法为新键建立一个原不存在的到期时间。根据业务选择显式提供新的有效期，或限定更新只作用于已有键。测试前先确认连接属于隔离实例，避免把对照命令发送到生产数据库。
+
 ## 参考链接
 
 - [Redis EXPIRE 命令与 TTL 示例](https://redis.io/docs/latest/commands/expire/)
+- [Redis SET 命令与 TTL 行为](https://redis.io/docs/latest/commands/set/)
