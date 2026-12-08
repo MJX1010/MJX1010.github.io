@@ -8,8 +8,8 @@ tags:
 status: reviewed
 confidence: 0.7
 visibility: public
-last_curated: 2026-12-08
-source_count: 6
+last_curated: 2026-12-09
+source_count: 7
 ---
 
 ## 定位说明
@@ -84,6 +84,14 @@ source_count: 6
 
 以后收拢历史附件时先用摘要识别完全相同的内容。遇到同名不同图时保留可辨识的文件名，并逐个更新引用。换路径之前保存原始映射，最终构建后再核查真正显示的图片和标题锚点。
 
+## 迁移时同时验收原稿、引用和公开正文
+
+以三个 Markdown 文件做样例。第一份含属性与图片，第二份含同名笔记链接和标题锚点，第三份模拟互相矛盾的说法。在独立的目标目录导入并打开，逐项检查 YAML 属性、相对图片、链接解析和锚点。若链接仍依赖原机路径，先在公开副本重写为可解析的页面或引用。只有插件界面中才能读到的查询结果，需决定是否给普通 Markdown 读者提供等价正文。
+
+公开正文保留已核实的结论、适用版本、自造案例与公开出处。原稿和私有来源对照留在本机。可以用本机台账记录原文件内容摘要、审核决定与公开页面入口，交付时以绝对路径定位本机账本，站点正文中使用可公开访问的引用。
+
+两份旧笔记冲突时，先列出版本、实验条件和可以复现差异的最小样例。无法确认时，记录为待核问题。若旧结论已被更准确的公开章节覆盖，就更新它的索引或回到同一正文修订。
+
 ## 参考链接
 
 > 以下链接保留为仍有必要回看的原始资料入口。
@@ -95,3 +103,4 @@ source_count: 6
 - [altairwei/wiz-markdown](https://github.com/altairwei/wiz-markdown)
 - [chenfeicqq/wiz-to-obsidian](https://github.com/chenfeicqq/wiz-to-obsidian)
 - [chenfeicqq/obsidian-attachment-manager](https://github.com/chenfeicqq/obsidian-attachment-manager)
+- [Obsidian 导入笔记指南](https://help.obsidian.md/import)
