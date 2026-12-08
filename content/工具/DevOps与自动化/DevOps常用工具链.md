@@ -10,8 +10,8 @@ description: 个人常用 DevOps 工具链的公开实践摘要（不含内网�
 status: reviewed
 confidence: 0.7
 visibility: public
-last_curated: 2026-12-08
-source_count: 11
+last_curated: 2026-12-09
+source_count: 12
 ---
 
 ## 结论
@@ -192,6 +192,14 @@ PowerShell 报告找不到 `npm` 时，先确认对应安装目录和命令解�
 
 批量文本修改用工作副本验收。Vim 中先用全局匹配打印命中行，再根据输出决定清理范围。像 `:sort u` 这样的命令兼有排序与去重，会改变行序。对于日志、配置和有顺序语义的数据，应先明确是否允许重排，再选实现。
 
+## 为构建日志校验编码和退出状态
+
+在同一构建节点用一个临时任务分别输出两次，第一次打印中文后成功结束，第二次打印中文后返回约定的非零退出码。区分三个位置。子进程写出的字节、Jenkins 采集输出时的解码、浏览器打开构建附件时的字符集各自有自己的配置。
+
+Python 输出进度可用 `print("构建开始", flush=True)`，也可用 `python -u` 调整缓冲。如果节点上的脚本以 UTF-8 输出，流水线步骤也应按 UTF-8 解码。例如调用 Jenkins 的 `bat` 或 `sh` 时指定对应的 `encoding`。如果步骤用 `returnStatus` 接收退出码，必须让流水线按该值处理失败。把输出作为附件时，检查实际内容和响应字符集。向任意旧日志插入 UTF-8 BOM 并不会把旧编码转换成 UTF-8。
+
+Shell 中用固定格式 `printf '%s\n' "$message"` 输出内容。用 `if [ -n "$value" ]; then` 检查非空。引号保留空值、空格和通配符的原义。Windows Batch 中 `%~dp0` 是脚本所在路径，`%CD%` 是调用时的工作目录。用包含空格的测试目录分别从脚本目录和外部目录调用，确认相对资源位置一致。
+
 ## 参考链接
 
 ### 官方文档
@@ -204,3 +212,4 @@ PowerShell 报告找不到 `npm` 时，先确认对应安装目录和命令解�
 
 - [[IDE与桌面工具]] · [[Unity-编辑器扩展与效率工具笔记]]
 - [Git 官方命令参考：浅克隆和历史深度](https://git-scm.com/docs/git-clone)
+- [Jenkins Pipeline 的节点与进程步骤](https://www.jenkins.io/doc/pipeline/steps/workflow-durable-task-step/)
