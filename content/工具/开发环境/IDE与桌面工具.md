@@ -8,8 +8,8 @@ description: IDE 与桌面开发工具选型；强调官方通道与可迁移配
 status: reviewed
 confidence: 0.7
 visibility: public
-last_curated: 2026-10-30
-source_count: 6
+last_curated: 2026-12-09
+source_count: 7
 ---
 
 ## 结论
@@ -71,6 +71,17 @@ source_count: 6
 - 文件占用：任务管理器/资源管理器查句柄；桌面无响应可「运行新任务」`explorer`。
 - 显存查看：`dxdiag` → 显示。**破解/激活类内容一律不收录。**
 
+## 从工程生成需求反推 Visual Studio 组件
+
+先打开项目文件判断目标框架或 C++ 工具集，再检查 Visual Studio Installer 的对应工作负载与组件。仅装 IDE 能浏览代码，也可能在实际构建时缺少框架目标包、旧工具链或 Windows SDK。VS 版本和编译器工具集版本应分别记录。已有安装用安装器修改组件，避免把旧下载器或扩展安装包当成长期入口。
+
+### 用小工程验证工具链
+
+1. 记录项目原本指定的 `PlatformToolset` 和 `WindowsTargetPlatformVersion`。
+2. 在开发者命令行核对编译器版本，并用原工程的解决方案构建指定配置和架构。
+3. 如果团队使用 FASTBuild，从项目固定的配置文件读取工具链信息，先跑一个目标，记录实际选用的编译器、SDK 和产物路径。
+4. 新工具链的适配先用独立配置验证，再决定是否更新权威配置。旧版本教程的 SDK 路径和版本值只对原环境有效。
+
 ## 参考链接
 
 ### 官方入口
@@ -82,3 +93,4 @@ source_count: 6
 ### 补充阅读
 
 - [[DevOps常用工具链]] · [[Obsidian与知识库]] · [[AI-Coding-与-Agent]]
+- [Visual Studio Community 工作负载与组件 ID](https://learn.microsoft.com/en-us/visualstudio/install/workload-component-id-vs-community)
