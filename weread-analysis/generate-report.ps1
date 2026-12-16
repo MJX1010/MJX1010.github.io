@@ -1,4 +1,4 @@
-$outputDir = "d:\Notes\MJX1010.github.io\weread-analysis"
+﻿$outputDir = $PSScriptRoot
 $allBookDetails = Get-Content "$outputDir/all-books-details.json" -Raw | ConvertFrom-Json
 
 Write-Host "分析 $($allBookDetails.Count) 本书..."
