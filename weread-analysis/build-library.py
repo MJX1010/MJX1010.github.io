@@ -58,6 +58,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             box-sizing: border-box;
         }
 
+        [hidden] {
+            display: none !important;
+        }
+
         html {
             scroll-behavior: smooth;
         }
@@ -156,6 +160,31 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             gap: 14px;
             flex-wrap: wrap;
             margin-top: 26px;
+        }
+
+        .snapshot-note {
+            margin-top: 22px;
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            background: rgba(137, 180, 255, 0.09);
+            border: 1px solid rgba(137, 180, 255, 0.22);
+            display: flex;
+            gap: 12px;
+            align-items: baseline;
+            flex-wrap: wrap;
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--muted);
+        }
+
+        .snapshot-note strong {
+            color: var(--accent);
+            font-size: 14px;
+        }
+
+        .sync-console[hidden],
+        .snapshot-note[hidden] {
+            display: none;
         }
 
         .sync-console {
@@ -1064,10 +1093,15 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                         <p>把分散在微信读书里的藏书、评分、阅读状态和分类，整理成一个更像“个人书房”的离线图书馆。数据已经归档到本地 SQLite，页面可直接打开浏览，后续继续加标签、摘录或借阅清单也更方便。</p>
                         <div class="hero-meta">
                             <span class="meta-pill">最近生成：__GENERATED_AT__</span>
+                            <span class="meta-pill">数据截止：__DATA_AS_OF__</span>
                             <span class="meta-pill">数据源：SQLite / JSON 双轨存档</span>
                             <span class="meta-pill">主文件：__DB_NAME__</span>
                         </div>
-                        <div class="sync-console" id="syncConsole">
+                        <div class="snapshot-note" id="snapshotNote">
+                            <strong>静态快照</strong>
+                            <span>本页由 __DATA_AS_OF__ 的书架快照在 __GENERATED_AT__ 重建，共 __TOTAL_BOOKS__ 条记录；距上次抓取已 __STALE_DAYS__ 天，数据不会自动更新。实时同步需在本机运行 local-service.py 并配置 WEREAD_API_KEY。</span>
+                        </div>
+                        <div class="sync-console" id="syncConsole" hidden>
                             <div class="sync-console-top">
                                 <div>
                                     <div class="sync-console-title">本地服务同步</div>
@@ -1252,12 +1286,22 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         const CATEGORY_OPTIONS = JSON.parse(document.getElementById('categoryOptionsData').textContent);
         const YEAR_OPTIONS = JSON.parse(document.getElementById('yearOptionsData').textContent);
 
+        // 搜索词只在初始化时拼接一次，避免每次按键都对 3800+ 条记录重复组装字符串。
+        LIBRARY_BOOKS.forEach((book) => {
+            book._search = [book.title, book.author, book.publisher, book.category, book.intro]
+                .filter(Boolean)
+                .join(' ')
+                .toLowerCase();
+        });
+
         const statusFilter = document.getElementById('statusFilter');
         const categoryFilter = document.getElementById('categoryFilter');
         const yearFilter = document.getElementById('yearFilter');
         const sortFilter = document.getElementById('sortFilter');
         const searchInput = document.getElementById('searchInput');
         const booksGrid = document.getElementById('booksGrid');
+        const syncConsole = document.getElementById('syncConsole');
+        const snapshotNote = document.getElementById('snapshotNote');
         const resultSummary = document.getElementById('resultSummary');
         const emptyState = document.getElementById('emptyState');
         const quickFilters = Array.from(document.querySelectorAll('.filter-pill'));
@@ -1316,10 +1360,15 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         }
 
         function isLocalServiceMode() {
-            return window.location.protocol === 'http:' || window.location.protocol === 'https:';
+            const host = window.location.hostname;
+            return window.location.protocol === 'http:' &&
+                (host === '127.0.0.1' || host === 'localhost' || host === '[::1]' || host === '::1');
         }
 
         function setSyncUiDisconnected(message) {
+            // 探测不到本地服务时保持静态快照视图，不把同步控制台暴露给线上/预览环境。
+            syncConsole.hidden = true;
+            snapshotNote.hidden = false;
             serviceModeChip.textContent = '服务未连接';
             serviceStatusValue.textContent = '未连接';
             syncModeValue.textContent = '不可用';
@@ -1363,7 +1412,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                 ['公众号订阅', formatNumber(summary.articles)],
                 ['有评分书目', formatNumber(summary.ratedBooks)],
                 ['高分书目', formatNumber(summary.highRating)],
-                ['近三个月入库', formatNumber(summary.recentBooks)],
+                ['近三年出版', formatNumber(summary.recentBooks)],
             ];
             syncSummaryGrid.innerHTML = cells
                 .map(([label, value]) => '<div class="sync-summary-cell"><span>' + escapeHtml(label) + '</span><strong>' + escapeHtml(value) + '</strong></div>')
@@ -1394,6 +1443,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                 return;
             }
 
+            // 只有 /api/status 真正可用时才切到同步控制台。
+            syncConsole.hidden = false;
+            snapshotNote.hidden = true;
             const inProgress = Boolean(status.inProgress);
             const modeLabel = status.remoteSyncEnabled ? '抓微信读书 + 重建' : '仅重建本地书库';
             serviceModeChip.textContent = inProgress ? '同步进行中' : '服务已连接';
@@ -1420,7 +1472,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
         async function fetchSyncStatus() {
             if (!isLocalServiceMode()) {
-                setSyncUiDisconnected('当前是文件直开模式。要使用“立即同步”，请先启动本地服务。');
+                // 线上站点与文件直开都是静态快照：不向站点发出注定 404 的 /api 请求。
                 return null;
             }
 
@@ -1575,18 +1627,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
                 if (!keyword) return true;
 
-                const haystack = [
-                    book.title,
-                    book.author,
-                    book.publisher,
-                    book.category,
-                    book.intro,
-                ]
-                    .filter(Boolean)
-                    .join(' ')
-                    .toLowerCase();
-
-                return haystack.includes(keyword);
+                return book._search.includes(keyword);
             });
 
             books.sort((a, b) => {
@@ -1696,20 +1737,25 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                 const ratingText = book.rating ? `${book.rating} 分` : '暂无评分';
                 const countText = book.ratingCount ? `${book.ratingCount} 条点评` : '评价较少';
                 const cardClass = book.sourceType === 'article' ? 'book-card is-subscription' : 'book-card';
-                const titleHtml = book.isExternalLink
+                const hasLink = Boolean(book.url);
+                const isSearchLink = hasLink && book.url.indexOf('/search/books') !== -1;
+                const actionLabel = !hasLink
+                    ? (book.sourceType === 'article' ? '公众号订阅' : '本地导入 · 无在线页')
+                    : (isSearchLink ? '在书城按书名搜索' : '前往微信读书');
+                const titleHtml = hasLink
                     ? `<a href="${escapeHtml(book.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(book.title)}</a>`
                     : `<span>${escapeHtml(book.title)}</span>`;
-                const footerAction = book.isExternalLink
-                    ? `<a class="book-link" href="${escapeHtml(book.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(book.actionLabel || '前往微信读书')}</a>`
-                    : `<span class="book-link is-disabled">${escapeHtml(book.actionLabel || '公众号订阅')}</span>`;
+                const footerAction = hasLink
+                    ? `<a class="book-link" href="${escapeHtml(book.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(actionLabel)}</a>`
+                    : `<span class="book-link is-disabled">${escapeHtml(actionLabel)}</span>`;
                 const extraNote = book.sourceType === 'article'
                     ? '<div class="subscription-note">这是微信读书中的公众号订阅条目，不是可直达的单本图书；当前仅作为订阅记录展示。</div>'
-                    : '';
+                    : (!hasLink ? '<div class="subscription-note">这是导入书架的本地文件，微信读书网页端没有对应的在线详情页。</div>' : '');
 
                 return `
                     <article class="${cardClass}">
                         <div class="book-cover">
-                            <img src="${escapeHtml(book.cover)}" alt="${escapeHtml(book.title)}">
+                            <img src="${escapeHtml(book.cover)}" alt="${escapeHtml(book.title)}" loading="lazy" decoding="async">
                             <div class="book-badges">
                                 <span class="badge status-${escapeHtml(book.status)}">${escapeHtml(statusLabel)}</span>
                                 ${rightBadge}
@@ -1752,9 +1798,13 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         populateOptions(categoryFilter, CATEGORY_OPTIONS);
         populateOptions(yearFilter, YEAR_OPTIONS);
 
-        [searchInput, statusFilter, categoryFilter, yearFilter, sortFilter].forEach((element) => {
-            element.addEventListener('input', applyFilters);
-            element.addEventListener('change', applyFilters);
+        let searchDebounceTimer = null;
+        searchInput.addEventListener('input', () => {
+            window.clearTimeout(searchDebounceTimer);
+            searchDebounceTimer = window.setTimeout(() => applyFilters(true), 120);
+        });
+        [statusFilter, categoryFilter, yearFilter, sortFilter].forEach((element) => {
+            element.addEventListener('change', () => applyFilters(true));
         });
 
         quickFilters.forEach((button) => {
@@ -1777,7 +1827,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         });
 
         applyFilters(true);
-        fetchSyncStatus();
+        // 默认展示静态快照；仅在 http + localhost 环境下探测 /api/status，
+        // 探测成功才显示同步控制台，避免线上站点和普通静态预览误发请求或露出死按钮。
+        if (isLocalServiceMode()) {
+            fetchSyncStatus();
+        }
     </script>
 </body>
 </html>
@@ -1789,7 +1843,8 @@ def normalize_text(text: Any) -> str:
 
 
 def safe_json_dumps(value: Any) -> str:
-    return json.dumps(value, ensure_ascii=False).replace("</", "<\\/")
+    # 紧凑分隔符可让内联书库数据少掉约一成的空白字符。
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
 def normalize_search_keywords(title: str) -> str:
@@ -1806,9 +1861,13 @@ def build_public_account_url(title: str) -> str:
 
 def build_book_url(book_id: str, title: str) -> str:
     book_id = normalize_text(book_id)
-    if book_id.startswith("MP_WXS_"):
+    # 公众号订阅与用户自行导入的本地文件（CB_ 前缀）在网页端没有可直达的详情页。
+    # 返回空 URL，前端会渲染成不可点击的本地条目，避免生成 404 死链。
+    if book_id.startswith("MP_WXS_") or book_id.startswith("CB_"):
         return build_public_account_url(title)
 
+    # 网页端书籍 ID 是形如 424328c0718c84094248231 的 hash，书架 API 返回的数字 ID
+    # 无法直接拼成 /web/bookDetail/{id}（实测 404），因此统一退回按书名搜索。
     if not book_id or book_id.isdigit() or book_id.startswith("YueWen_"):
         return "https://weread.qq.com/web/search/books?keyword=" + quote(normalize_search_keywords(title), safe="")
 
@@ -2032,13 +2091,13 @@ def shelf_book_card(row: sqlite3.Row) -> str:
     ]
     tags_html = "".join(f'<span class="tag">{escape(tag)}</span>' for tag in tags if tag)
     title_html = (
-        f'<span>{escape(row["title"])}</span>'
-        if row["source_type"] == "article"
-        else f'<a href="{escape(row["search_url"])}" target="_blank" rel="noopener noreferrer">{escape(row["title"])}</a>'
+        f'<a href="{escape(row["search_url"])}" target="_blank" rel="noopener noreferrer">{escape(row["title"])}</a>'
+        if row["search_url"]
+        else f'<span>{escape(row["title"])}</span>'
     )
     return (
         '<article class="shelf-book">'
-        f'<img src="{escape(row["cover"] or "")}" alt="{escape(row["title"])}">'
+        f'<img src="{escape(row["cover"] or "")}" alt="{escape(row["title"])}" loading="lazy" decoding="async">'
         "<div>"
         f"<h4>{title_html}</h4>"
         f'<p>{escape(row["author"] or "未知作者")}</p>'
@@ -2072,6 +2131,11 @@ def public_intro(value: str) -> str:
 
 
 def serialize_book(row: sqlite3.Row) -> dict[str, Any]:
+    # 卡片只展示前 92 字简介，内联数据保留 180 字即可兼顾搜索与体积。
+    # 其余标签由前端依据 sourceType / url 推导，不再重复下发。
+    intro = public_intro(normalize_text(row["intro"]))
+    if len(intro) > 180:
+        intro = intro[:180].rstrip() + "…"
     return {
         "id": row["book_id"],
         "title": row["title"],
@@ -2079,18 +2143,14 @@ def serialize_book(row: sqlite3.Row) -> dict[str, Any]:
         "cover": row["cover"],
         "rating": row["rating"],
         "ratingCount": row["rating_count"],
-        "intro": public_intro(row["intro"] or ""),
+        "intro": intro,
         "category": row["category"],
         "publisher": row["publisher"],
-        "publishTime": row["publish_time"],
         "publishYear": row["publish_year"],
         "status": row["reading_status"],
         "sourceType": row["source_type"],
         "url": row["search_url"],
         "sortScore": row["sort_score"],
-        "actionLabel": "公众号订阅" if row["source_type"] == "article" else "前往微信读书",
-        "sourceLabel": "公众号订阅" if row["source_type"] == "article" else "图书",
-        "isExternalLink": row["source_type"] != "article",
     }
 
 
@@ -2192,12 +2252,19 @@ def build_html(conn: sqlite3.Connection, output_path: str, db_name: str) -> None
     )
 
     generated_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    # 页面构建时间不等于数据抓取时间，单独标注源文件时间，避免把旧数据误当成新快照。
+    source_path = os.path.join(os.path.dirname(output_path), JSON_NAME)
+    source_mtime = datetime.fromtimestamp(os.path.getmtime(source_path))
+    data_as_of = source_mtime.strftime("%Y-%m-%d")
+    stale_days = max(0, (datetime.now() - source_mtime).days)
     books_json = safe_json_dumps([serialize_book(row) for row in all_books])
     category_json = safe_json_dumps(category_values)
     year_json = safe_json_dumps(year_values)
 
     html = (
         HTML_TEMPLATE.replace("__GENERATED_AT__", escape(generated_at))
+        .replace("__DATA_AS_OF__", escape(data_as_of))
+        .replace("__STALE_DAYS__", str(stale_days))
         .replace("__DB_NAME__", escape(db_name))
         .replace("__TOTAL_BOOKS__", str(total_books))
         .replace("__METRIC_CARDS__", metrics_html)

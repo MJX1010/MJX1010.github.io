@@ -2,7 +2,7 @@ import json
 import os
 from datetime import datetime
 
-output_dir = r"d:\Notes\MJX1010.github.io\weread-analysis"
+output_dir = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(output_dir, exist_ok=True)
 
 with open(os.path.join(output_dir, "all-books-details.json"), "r", encoding="utf-8-sig") as f:
