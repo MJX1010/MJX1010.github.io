@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按主题和技术语言浏览 MJX1010 的公开 GitHub Star。">
+  <title>GitHub Star · 收藏中心</title>
+  <script defer src="./catalog.js"></script>
+</head>
+<body class="collection-surface">
+  <main class="collection-main">
+    <header class="collection-heading">
+      <h1>GitHub Star</h1>
+      <p id="catalog-source">公开仓库收藏。<a href="https://github.com/MJX1010?tab=stars">在 GitHub 查看</a></p>
+    </header>
+    <section class="collection-panel" aria-labelledby="recent-heading" id="recent" hidden>
+      <h2 id="recent-heading">最近加星</h2>
+      <ul class="collection-recent"></ul>
+    </section>
+    <section id="library-browser" aria-labelledby="catalog-heading">
+      <h2 id="catalog-heading">仓库目录</h2>
+      <div class="collection-panel collection-controls">
+        <label class="github-search">搜索
+          <input id="searchInput" type="search" placeholder="搜索仓库名、描述或主题" autocomplete="off">
+        </label>
+        <label>主题<select id="categoryFilter"><option value="">全部主题</option></select></label>
+        <label>语言<select id="languageFilter"><option value="">全部语言</option></select></label>
+        <label>排序<select id="sortFilter">
+          <option value="starredAt">最近加星</option>
+          <option value="pushedAt">最近推送</option>
+          <option value="stars">Star 数量</option>
+          <option value="name">仓库名称</option>
+        </select></label>
+        <div class="collection-catalog-options">
+          <label><input type="checkbox" id="activeOnly"> 隐藏已归档仓库</label>
+          <label><input type="checkbox" id="pendingOnly"> 只看待看</label>
+          <button type="button" id="exportReading" class="collection-button" disabled>导出待看</button>
+        </div>
+      </div>
+      <p id="resultSummary">正在载入仓库…</p>
+      <noscript><p>开启 JavaScript 即可筛选仓库。也可以<a href="https://github.com/MJX1010?tab=stars">直接打开 GitHub Star</a>。</p></noscript>
+      <div class="collection-cards" id="repoGrid"></div>
+      <div class="collection-pages" id="pagination" hidden>
+        <button type="button" class="collection-button" id="prevPage">上一页</button>
+        <span id="pageSummary"></span>
+        <button type="button" class="collection-button" id="nextPage">下一页</button>
+      </div>
+      <template id="repoCard">
+        <article class="collection-panel collection-card">
+          <h3><a target="_blank" rel="noopener noreferrer"></a></h3>
+          <p class="repo-description"></p>
+          <p class="repo-details"></p>
+          <button class="collection-button" type="button" aria-pressed="false">待看</button>
+        </article>
+      </template>
+    </section>
+  </main>
+</body>
+</html>

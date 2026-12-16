@@ -1,0 +1,33 @@
+services:
+  kb-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mjx-kb:dev
+    container_name: mjx-kb-dev
+    command: ["npx", "quartz", "build", "--serve", "--port", "8080", "--wsPort", "3011"]
+    ports:
+      # HTTP preview (host 8080 was free at audit time)
+      - "127.0.0.1:8080:8080"
+      # Quartz hot-reload WebSocket; avoid host 3001 (already used by designer-devbox)
+      - "127.0.0.1:3011:3011"
+    environment:
+      CHOKIDAR_USEPOLLING: "1"
+    volumes:
+      # Live-edit notes without rebuilding the image. Quartz ignores content/private by name.
+      - ./content:/usr/src/app/content
+      - ./quartz.config.ts:/usr/src/app/quartz.config.ts:ro
+      - ./quartz.layout.ts:/usr/src/app/quartz.layout.ts:ro
+    restart: unless-stopped
+
+  # Optional static preview (enable with: docker compose --profile static up -d --build kb-static)
+  kb-static:
+    profiles: ["static"]
+    build:
+      context: .
+      dockerfile: Dockerfile.static
+    image: mjx-kb:static
+    container_name: mjx-kb-static
+    ports:
+      - "127.0.0.1:8088:80"
+    restart: unless-stopped
