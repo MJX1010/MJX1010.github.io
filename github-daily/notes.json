@@ -1,0 +1,17 @@
+{
+  "ccch1mneyyy/dsh-Go": "在手机上继续电脑里的编程任务，也能直接在移动端运行编程助手。",
+  "google-gemini/demolab": "把 Gemini 演示拆成可复用的设计指引、提示词和脚本，方便对照复现。",
+  "alibaba/open-code-review": "在命令行审阅代码差异，把规则检查与模型分析放在一起，反馈定位到改动行。",
+  "mlflow/mlflow": "记录模型实验，逐步查看 AI 应用的调用过程，比较不同版本的评测结果。",
+  "nextlevelbuilder/ui-ux-pro-max-skill": "给编程助手一套界面设计参考，能按产品场景查配色、字体和交互规范。",
+  "kalil0321/reverse-api-engineer": "把网站交互整理成带类型定义的接口客户端，适用于自有或获授权的站点。",
+  "Gamer92000/echo-dot-assist": "把部分旧款 Echo 音箱接入 Home Assistant，保留原有的拾音和唤醒能力。",
+  "ccch1mneyyy/dsh-TUI": "为 DeepSeek Harness 提供终端界面，支持鼠标交互和自定义显示。",
+  "pydantic/monty": "用 Rust 实现轻量级 Python 运行环境，面向模型生成的短程序。",
+  "armanlife/arman-vpn-client": "使用 Firefox 账号的第三方 VPN 客户端。项目与 Mozilla 没有隶属关系。",
+  "thesysdev/openui": "把模型的流式输出渲染成交互组件，可在多种网页和原生框架中使用。",
+  "BerriAI/litellm": "用统一的调用格式连接不同模型服务，集中管理请求路由与用量。",
+  "0x0funky/agent-sprite-forge": "用文字描述生成二维游戏角色、动作与地图，适合快速试做玩法原型。",
+  "pingdotgg/t3code": "在同一界面管理多种编程助手，离开电脑后可以在手机上继续审批任务。",
+  "Thysrael/Horizon": "把 RSS 和代码仓库等来源汇成中英文简报，可以按兴趣筛选，并限制各主题的篇数。"
+}

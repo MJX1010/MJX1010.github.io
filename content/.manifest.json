@@ -1,0 +1,1114 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-26T09:50:20+00:00",
+  "content_root": "content",
+  "policy": {
+    "private_content": "content/private/ is ignored by git and Quartz publication",
+    "link_format": "wikilink",
+    "frontmatter_spec": "stored in content/_meta/ and excluded from publication"
+  },
+  "sources": [],
+  "review_queue": [],
+  "notes": {
+    "AI/_index.md": {
+      "title": "AI",
+      "tags": [
+        "AI",
+        "index"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.8,
+      "sha256": "0ab48d373bf24b5e57385624d5ac63f62afde08b65ae7e065b90db06cd74ac9b",
+      "external_link_count": 0
+    },
+    "AI/工具与导航/AI工具与导航.md": {
+      "title": "AI工具与导航",
+      "tags": [
+        "AI",
+        "工具"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.7,
+      "sha256": "072323177805cbcf81aebecedf9397d9018bb5128886dd0cdea82c98e96e4252",
+      "external_link_count": 4
+    },
+    "AI/开发与Agent/AI-Coding-与-Agent.md": {
+      "title": "AI-Coding-与-Agent",
+      "tags": [
+        "AI",
+        "Agent",
+        "MCP",
+        "编程"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.7,
+      "sha256": "3e621c91db409fa04afc30ce4e417f570f0e2d001937d23ced96a3cc4e61a04d",
+      "external_link_count": 8
+    },
+    "AI/开发与Agent/AI-Skills实践综述.md": {
+      "title": "AI-Skills实践综述",
+      "tags": [
+        "AI",
+        "Skills",
+        "Agent"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.65,
+      "sha256": "0d33eb4b8ea36e1e3806c707870d9cb75a42d85e69bf9648498575fd7b9b7ee6",
+      "external_link_count": 1
+    },
+    "AI/模型与产品/大模型产品.md": {
+      "title": "大模型产品",
+      "tags": [
+        "AI",
+        "大模型"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.65,
+      "sha256": "8f5c99ea17efad092573242350ba70ae820fd7c167cc904aca60f69e2788c1f4",
+      "external_link_count": 3
+    },
+    "archives.md": {
+      "title": "文章存档",
+      "tags": [
+        "知识库",
+        "index"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.9,
+      "sha256": "e66735158070053a31b7522bdb9090b1729f03e612840e8582c89a064093131d",
+      "external_link_count": 0
+    },
+    "index.md": {
+      "title": "MJX1010 知识库",
+      "tags": [
+        "index",
+        "知识库"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.9,
+      "sha256": "e1bafb8fb7dd23ed981dc02a235ae334597d62fbb262aa77ea446b5066c9b753",
+      "external_link_count": 1
+    },
+    "工具/_index.md": {
+      "title": "工具",
+      "tags": [
+        "工具",
+        "index"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.8,
+      "sha256": "997f99db6df23881a3d5769758920394fe1db5a7acb54a20db799631a39202bd",
+      "external_link_count": 0
+    },
+    "工具/DevOps与自动化/_index.md": {
+      "title": "DevOps与自动化",
+      "tags": [
+        "工具",
+        "DevOps"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.7,
+      "sha256": "9404179ee9d3bb6d96d529e1668bf30bf4032374c46fcd07ab2979e07266cb80",
+      "external_link_count": 0
+    },
+    "工具/DevOps与自动化/DevOps常用工具链.md": {
+      "title": "DevOps常用工具链",
+      "tags": [
+        "工具",
+        "DevOps",
+        "Git",
+        "Docker",
+        "Jenkins"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.7,
+      "sha256": "56210197b66b7ef54d669f786d0cdf6f795d270f759d8596e9323d9b0e401f95",
+      "external_link_count": 8
+    },
+    "工具/DevOps与自动化/游戏与移动端自动化选型.md": {
+      "title": "游戏与移动端自动化选型",
+      "tags": [
+        "开发工具",
+        "自动化",
+        "测试"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.8,
+      "sha256": "2cf03e1df97a6b4cc14be2f90ca3c19c5f1508f4c032b9377c0829c80010aa7e",
+      "external_link_count": 4
+    },
+    "工具/在线协作/在线工具与协作.md": {
+      "title": "在线工具与协作",
+      "tags": [
+        "工具",
+        "协作"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.65,
+      "sha256": "d9b9261514d752f7f51a398f9e3cb7b562fcf636dc97ada2edb32c4141945081",
+      "external_link_count": 2
+    },
+    "工具/学习与导航/学习导航.md": {
+      "title": "学习导航",
+      "tags": [
+        "学习",
+        "基础",
+        "导航"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.7,
+      "sha256": "9ddd82bf1141a074ade023bcec271933bcff9d0e4d3c5ea1731593ee5c682329",
+      "external_link_count": 6
+    },
+    "工具/开发环境/IDE与桌面工具.md": {
+      "title": "IDE与桌面工具",
+      "tags": [
+        "工具",
+        "IDE",
+        "开发环境"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.7,
+      "sha256": "390e3c3fb1eba862dc4cd37008931e70f33251e2aae3d3050547a9edb9acece9",
+      "external_link_count": 6
+    },
+    "工具/知识管理/Obsidian与知识库.md": {
+      "title": "Obsidian 与知识库",
+      "tags": [
+        "开发工具",
+        "知识管理",
+        "obsidian",
+        "markdown"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.7,
+      "sha256": "3a0d30bd1f2e975ed7bf35e7230d5e0e6f5012894a081c5ae32ebf0fba003cd2",
+      "external_link_count": 9
+    },
+    "工具/网络与连接/网络与代理.md": {
+      "title": "网络与代理",
+      "tags": [
+        "开发工具",
+        "代理",
+        "网络"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.7,
+      "sha256": "d2bd133ac9d28d87f7423e5af18351b070ee4019e2dd6b56856236cb47cbfb3d",
+      "external_link_count": 10
+    },
+    "游戏/_index.md": {
+      "title": "游戏",
+      "tags": [
+        "游戏",
+        "index"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.8,
+      "sha256": "0118b9b609b525b7e4ba3cbe12913d9c98b96779fa006b46210dab5450795f48",
+      "external_link_count": 0
+    },
+    "游戏/平台与发行/移动端接入与平台问题.md": {
+      "title": "移动端接入与平台问题",
+      "tags": [
+        "移动端",
+        "平台",
+        "Android",
+        "iOS",
+        "firebase",
+        "补充资料"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.7,
+      "sha256": "5b73a20cf8735b01f37cefd0f3108acabd2909b0fecef77f4ede7663bc0d5126",
+      "external_link_count": 23
+    },
+    "游戏/引擎/Unity/Unity-Android-iOS平台问题笔记.md": {
+      "title": "Unity-Android-iOS平台问题笔记",
+      "tags": [
+        "游戏",
+        "Unity",
+        "Android",
+        "iOS"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.7,
+      "sha256": "2e498676cb06f7f1fa854aeb16fff2fe5ff2c8d068626cd801c7800e5e31a1e2",
+      "external_link_count": 4
+    },
+    "游戏/引擎/Unity/Unity-FMOD音频接入笔记.md": {
+      "title": "Unity FMOD 音频接入笔记",
+      "tags": [
+        "Unity",
+        "FMOD",
+        "音频",
+        "移动端"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.7,
+      "sha256": "d573f0f11f797af7574a7cabfabd66d82bbc798f1e5347461e3185b9a54d7ce8",
+      "external_link_count": 7
+    },
+    "游戏/引擎/Unity/Unity-UGUI与UI工具笔记.md": {
+      "title": "Unity UGUI 与 UI 工具笔记",
+      "tags": [
+        "Unity",
+        "UGUI",
+        "UI",
+        "工具链"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.7,
+      "sha256": "092c4afd38faf3f5c0b5567f2f1b4354fc24eae45825fd2f7bc1a3f42e82a14b",
+      "external_link_count": 10
+    },
+    "游戏/引擎/Unity/Unity-UI与优化.md": {
+      "title": "Unity-UI与优化",
+      "tags": [
+        "游戏",
+        "Unity",
+        "UGUI",
+        "性能"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.75,
+      "sha256": "97b731de15746061c1da4c04f35e743744de454921c35c37783232e9878a876b",
+      "external_link_count": 3
+    },
+    "游戏/引擎/Unity/Unity-内存与性能优化笔记.md": {
+      "title": "Unity 内存与性能优化笔记",
+      "tags": [
+        "Unity",
+        "性能优化",
+        "内存",
+        "移动端"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.7,
+      "sha256": "9e1195768bba703a28de9b490943e5e02562b3a78e0d249a1ab4a39165a47b8b",
+      "external_link_count": 44
+    },
+    "游戏/引擎/Unity/Unity-动画与Tween笔记.md": {
+      "title": "Unity-动画与Tween笔记",
+      "tags": [
+        "游戏",
+        "Unity",
+        "动画",
+        "DOTween"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.65,
+      "sha256": "fc66bd344ad1d9c7de6bca99a7469c5b4995bc025249c3efea6020874f23c485",
+      "external_link_count": 5
+    },
+    "游戏/引擎/Unity/Unity-框架与工具.md": {
+      "title": "Unity 框架与工具",
+      "tags": [
+        "游戏开发",
+        "引擎",
+        "Unity",
+        "框架",
+        "工具链"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.7,
+      "sha256": "6fe4290b026ab1f1de266d250a2475ec3c7769ceda903e029c2fcb4fa91bcd80",
+      "external_link_count": 11
+    },
+    "游戏/引擎/Unity/Unity-热更新与资源配置工程化笔记.md": {
+      "title": "Unity 热更新与资源配置工程化笔记",
+      "tags": [
+        "Unity",
+        "热更新",
+        "资源管理",
+        "配表",
+        "工程化"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.7,
+      "sha256": "41b5a265d7b03fe0a5c3e09bca28614f6e807bf772a2d9b8e3c08a9a00ba6cfd",
+      "external_link_count": 33
+    },
+    "游戏/引擎/Unity/Unity-知识索引.md": {
+      "title": "Unity-知识索引",
+      "tags": [
+        "游戏",
+        "Unity",
+        "index"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.8,
+      "sha256": "fc206f4127139eac49186f51a68dc1d6933e05b356c61859d98df77c41346fd1",
+      "external_link_count": 3
+    },
+    "游戏/引擎/Unity/Unity-编辑器扩展与效率工具笔记.md": {
+      "title": "Unity-编辑器扩展与效率工具笔记",
+      "tags": [
+        "游戏",
+        "Unity",
+        "Editor",
+        "工具"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.7,
+      "sha256": "f97c5bff6fd81eb6bb4eac6c22e16c1c70c0747ced8eedbfee0d043fd0fe1396",
+      "external_link_count": 7
+    },
+    "游戏/引擎/Unreal/UE-C++与蓝图.md": {
+      "title": "UE-C++与蓝图",
+      "tags": [
+        "游戏",
+        "Unreal",
+        "C++",
+        "蓝图"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.8,
+      "sha256": "ba69e56c6b6090678789a8ed41d9e84b265fad499f6f1f812c5d9f8cc6b63076",
+      "external_link_count": 6
+    },
+    "游戏/引擎/Unreal/UE-内存性能与打包.md": {
+      "title": "UE-内存性能与打包",
+      "tags": [
+        "游戏",
+        "Unreal",
+        "性能",
+        "打包"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.8,
+      "sha256": "7e061f9aa4cfffea8793a4b3279512591f3609fa1e9f94eb24caf407df80d3cd",
+      "external_link_count": 6
+    },
+    "游戏/引擎/Unreal/Unreal-Engine.md": {
+      "title": "Unreal-Engine",
+      "tags": [
+        "游戏",
+        "Unreal",
+        "UE4",
+        "UE5"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.65,
+      "sha256": "b1482a19852cc1298ad61288c12d3614c85d2ce209853b9c99c845030967d9ee",
+      "external_link_count": 3
+    },
+    "游戏/引擎/其他引擎/其他引擎.md": {
+      "title": "其他引擎",
+      "tags": [
+        "游戏开发",
+        "引擎",
+        "godot",
+        "rpg-maker"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.7,
+      "sha256": "68901f84ad7834fdc09c3c7050cd37ec903406324bed74a3e0a5d12a71ad3038",
+      "external_link_count": 9
+    },
+    "游戏/架构与工程/_index.md": {
+      "title": "架构与工程",
+      "tags": [
+        "游戏",
+        "架构"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.7,
+      "sha256": "0158d396d7371afe1f2a83ad7ae52f501c11894451035ea34dc4af6cc0da77e3",
+      "external_link_count": 0
+    },
+    "游戏/架构与工程/Spine骨骼动画自动化.md": {
+      "title": "Spine 骨骼动画自动化",
+      "tags": [
+        "游戏开发",
+        "Spine",
+        "动画"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.8,
+      "sha256": "c3177c70d5ae00e08efbc80d8fbded5858c5c22f6f8d90c89819ccc3971d9d07",
+      "external_link_count": 3
+    },
+    "游戏/架构与工程/热更新与版本策略.md": {
+      "title": "热更新与版本策略",
+      "tags": [
+        "游戏",
+        "热更新",
+        "HybridCLR",
+        "版本"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.7,
+      "sha256": "609d5d6b1c10195b732e93b315c8978e916f816d98b42e23db3173712ffafc4c",
+      "external_link_count": 3
+    },
+    "游戏/架构与工程/设计模式与客户端架构.md": {
+      "title": "设计模式与客户端架构",
+      "tags": [
+        "游戏",
+        "架构",
+        "设计模式",
+        "MVVM"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.7,
+      "sha256": "6ae7ea71552c60b985f35e7b2908a2ce6ee934da46755deb56ed88d26bce97da",
+      "external_link_count": 2
+    },
+    "游戏/玩法与系统/客户端开发经验摘要.md": {
+      "title": "客户端开发经验摘要",
+      "tags": [
+        "游戏",
+        "客户端",
+        "经验"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.65,
+      "sha256": "265d818fd44c4b7f1bdb29b12dbf9a83d048f0a02cbbe8bf6a4dc05bbf1d1b12",
+      "external_link_count": 0
+    },
+    "游戏/玩法与系统/帧同步与游戏AI.md": {
+      "title": "帧同步与游戏AI",
+      "tags": [
+        "游戏",
+        "帧同步",
+        "网络",
+        "AI"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.7,
+      "sha256": "116edd0466e63d363a728c1c9bb65f949300c96f54eb31d0bc27497bc1a0dc42",
+      "external_link_count": 5
+    },
+    "计算机/_index.md": {
+      "title": "计算机",
+      "tags": [
+        "计算机",
+        "index"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.8,
+      "sha256": "0758aeefbf533ece3e747591956f7a8d1a89242e21458a6bf285b8fe45640f82",
+      "external_link_count": 0
+    },
+    "计算机/基础与规范/SQL注入防御清单.md": {
+      "title": "SQL注入防御清单",
+      "tags": [
+        "计算机",
+        "安全",
+        "数据库"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.8,
+      "sha256": "8da3570bd45caaed4b0b0618a098621cf1110bebe13d2f352668e5ddb81f9be7",
+      "external_link_count": 3
+    },
+    "计算机/基础与规范/图形学与Shader入门.md": {
+      "title": "图形学与Shader入门",
+      "tags": [
+        "计算机",
+        "图形学",
+        "Shader"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.8,
+      "sha256": "aeec1bb117314a35955b4b956d51f69268b0690e123c97e3a22218865113ffcf",
+      "external_link_count": 4
+    },
+    "计算机/基础与规范/平台与规范.md": {
+      "title": "平台与规范",
+      "tags": [
+        "计算机",
+        "规范",
+        "平台"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.65,
+      "sha256": "af0a217cd9dc9ee02405db4bbe232e6be1a5ab18de99bf05f25683548e115044",
+      "external_link_count": 1
+    },
+    "计算机/基础与规范/算法与计算机基础.md": {
+      "title": "算法与计算机基础",
+      "tags": [
+        "计算机",
+        "算法",
+        "编码"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.7,
+      "sha256": "9314e5c6335ec22410173d3114f0014760bced96c56d6d78f48b4ca4c0bda871",
+      "external_link_count": 3
+    },
+    "计算机/序列化与通信/_index.md": {
+      "title": "序列化与通信",
+      "tags": [
+        "计算机",
+        "序列化"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.65,
+      "sha256": "ce3307ccccabc1418aeb9e76816bb5ffcb68afab58aeef13e88527d663a70109",
+      "external_link_count": 0
+    },
+    "计算机/序列化与通信/Redis缓存的过期与一致性.md": {
+      "title": "Redis 缓存的过期与一致性",
+      "tags": [
+        "数据库",
+        "Redis",
+        "缓存"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.85,
+      "sha256": "e06bc2b6df084e3e7b56e6cfc10e4532a7f6dc5b44ea87d76e0e124b98e5aad4",
+      "external_link_count": 2
+    },
+    "计算机/序列化与通信/日志RPC与UI中间件.md": {
+      "title": "日志RPC与UI中间件",
+      "tags": [
+        "计算机",
+        "中间件",
+        "日志",
+        "RPC"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.8,
+      "sha256": "bb3e5edaa81c48b4e91da5367906c65bebd10a9087d24de60abfe7a38e8eff27",
+      "external_link_count": 8
+    },
+    "计算机/序列化与通信/配表与序列化选型.md": {
+      "title": "配表与序列化选型",
+      "tags": [
+        "计算机",
+        "序列化",
+        "Luban"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.7,
+      "sha256": "20aa1fbb72c0e4849b3d6d2ca12b1d08bc0b5d145100255ad355b756d7966dc9",
+      "external_link_count": 5
+    },
+    "计算机/数据结构与算法/_index.md": {
+      "title": "数据结构与算法",
+      "tags": [
+        "计算机",
+        "数据结构与算法",
+        "index"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.65,
+      "sha256": "a5cede5a20409b378dc7857a9eb9667b0823281a15824e495fba0d77b5c7b14a",
+      "external_link_count": 0
+    },
+    "计算机/数据结构与算法/数据结构与算法-01-复杂度数组与链表.md": {
+      "title": "数据结构与算法-01-复杂度数组与链表",
+      "tags": [
+        "计算机",
+        "数据结构与算法",
+        "复杂度",
+        "数组",
+        "链表"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.86,
+      "sha256": "705585fe73f6fe9de7a31e112859c8d7bca4d1a430682df12edd57f86721fc67",
+      "external_link_count": 1
+    },
+    "计算机/数据结构与算法/数据结构与算法-02-链表散列与高级结构.md": {
+      "title": "数据结构与算法-02-链表散列与高级结构",
+      "tags": [
+        "计算机",
+        "数据结构与算法",
+        "链表",
+        "散列表",
+        "树",
+        "堆",
+        "图"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.86,
+      "sha256": "7ec0de67ae12fe75c6eacd92aef7263ee87ca6705a6b48193946a22dcc700d6e",
+      "external_link_count": 1
+    },
+    "计算机/数据结构与算法/数据结构与算法-03-排序算法.md": {
+      "title": "数据结构与算法-03-排序算法",
+      "tags": [
+        "计算机",
+        "数据结构与算法",
+        "排序"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.86,
+      "sha256": "e18958c1971bb99eb6181afc7697e273df70c0d4ee1c2d1d38d60e6a5696e25d",
+      "external_link_count": 1
+    },
+    "计算机/数据结构与算法/数据结构与算法-04-搜索递归与动态规划.md": {
+      "title": "数据结构与算法-04-搜索递归与动态规划",
+      "tags": [
+        "计算机",
+        "数据结构与算法",
+        "搜索",
+        "递归",
+        "动态规划",
+        "二分查找"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.86,
+      "sha256": "130d5914cccd5a9ab482ac349e4bd279bb30a2783b17f11a387262284a509dcf",
+      "external_link_count": 1
+    },
+    "计算机/数据结构与算法/数据结构与算法-05-字符串匹配.md": {
+      "title": "数据结构与算法-05-字符串匹配",
+      "tags": [
+        "计算机",
+        "数据结构与算法",
+        "字符串",
+        "KMP",
+        "Trie"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.86,
+      "sha256": "efe1cc2ea7d0034afbc6164b18ac0b95cb8af6317d12d033f3444aa1c4eae6f9",
+      "external_link_count": 1
+    },
+    "计算机/语言与运行时/C-CSharp-CPP参考.md": {
+      "title": "C-CSharp-CPP参考",
+      "tags": [
+        "计算机",
+        "C",
+        "CSharp",
+        "CPP"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.7,
+      "sha256": "4ebff071eda5bc40c5f603c42914a06dcf457f5b9d3583e29688534806e45252",
+      "external_link_count": 3
+    },
+    "计算机/语言与运行时/CPP实践要点.md": {
+      "title": "CPP实践要点",
+      "tags": [
+        "计算机",
+        "CPP"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.8,
+      "sha256": "94b25a8b0e1014f55a3d5e762224fe32c7b5aa441709b0fec5272eac008816b4",
+      "external_link_count": 6
+    },
+    "计算机/语言与运行时/CSharp实践要点.md": {
+      "title": "CSharp实践要点",
+      "tags": [
+        "计算机",
+        "CSharp",
+        "异步"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.7,
+      "sha256": "d938b0569c59e7c383c02f63caa58bb0c4e7dc13e167a958b8477f8030c0fa4d",
+      "external_link_count": 10
+    },
+    "计算机/语言与运行时/C实践要点.md": {
+      "title": "C实践要点",
+      "tags": [
+        "计算机",
+        "C"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.8,
+      "sha256": "a76e2f3cc34061aa7f1b75cc66a3af354061a6ab47c4ae246a21c2093315c475",
+      "external_link_count": 0
+    },
+    "计算机/语言与运行时/Java实践要点.md": {
+      "title": "Java实践要点",
+      "tags": [
+        "计算机",
+        "Java"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.8,
+      "sha256": "031988a000f94c619e15d6c55cf58752b1b14b8d048fb42c7f605dacf31183b7",
+      "external_link_count": 4
+    },
+    "计算机/语言与运行时/Lua实践要点.md": {
+      "title": "Lua实践要点",
+      "tags": [
+        "计算机",
+        "Lua"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.8,
+      "sha256": "15b3402ec68faa16f497d193981b8839d986f843da7a20fc83292ac98ea53971",
+      "external_link_count": 4
+    },
+    "计算机/语言与运行时/Python实践要点.md": {
+      "title": "Python实践要点",
+      "tags": [
+        "计算机",
+        "Python"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.8,
+      "sha256": "d800209361cbe4eed93165bbf97647af3ae2096784b877e900d5e83263e64d88",
+      "external_link_count": 5
+    },
+    "计算机/语言与运行时/编程语言.md": {
+      "title": "编程语言",
+      "tags": [
+        "计算机",
+        "语言"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.7,
+      "sha256": "3df1f06c075875e1622c4e93c9b08b1b9195e22d55ab0d8d960f8fff410f4c05",
+      "external_link_count": 0
+    },
+    "读书/_index.md": {
+      "title": "个人书房",
+      "tags": [
+        "reading",
+        "读书笔记",
+        "weread"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.9,
+      "sha256": "1c9664e19ac8b3ee426469dc1c6fed1a588407922f384c4cb6ec41da5d1863c8",
+      "external_link_count": 3
+    },
+    "读书/AI与大模型书单.md": {
+      "title": "AI 与大模型书单",
+      "tags": [
+        "reading",
+        "AI",
+        "llm",
+        "书单"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.8,
+      "sha256": "4c2e4c93fc9132afba085b444211f31a189c334584d47b1190b51d30504f0137",
+      "external_link_count": 1
+    },
+    "读书/商业与管理书单.md": {
+      "title": "商业与管理书单",
+      "tags": [
+        "reading",
+        "business",
+        "management",
+        "书单"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.8,
+      "sha256": "9248b16e38fc81580ae9b7594f070016ee920dbc2b85c9bfcd65e1c00912f320",
+      "external_link_count": 0
+    },
+    "读书/游戏开发书单.md": {
+      "title": "游戏开发书单",
+      "tags": [
+        "reading",
+        "gamedev",
+        "Unity",
+        "书单"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.8,
+      "sha256": "42d2fc45235579f6930fc21680abd098954a53f28176c8ddd8f2d21b3661889b",
+      "external_link_count": 0
+    },
+    "读书/编程与技术书单.md": {
+      "title": "编程与技术书单",
+      "tags": [
+        "reading",
+        "programming",
+        "书单"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.8,
+      "sha256": "fbb707cb59ea5379ebe80dd12dc6698f4559e6ff980f53439f9f9b84696f2d88",
+      "external_link_count": 0
+    },
+    "读书/认知与成长书单.md": {
+      "title": "认知与成长书单",
+      "tags": [
+        "reading",
+        "growth",
+        "psychology",
+        "书单"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.8,
+      "sha256": "afe16a9beec25fcc23c5d4784ecfd877fc81624383b42b8790d8f5b156bcf3cd",
+      "external_link_count": 0
+    },
+    "读书/认知边界/2026-12-24-mobile-frame-pacing.md": {
+      "title": "平均帧率接近 60，为什么真机还是卡？",
+      "tags": [
+        "认知边界",
+        "游戏性能",
+        "帧节奏"
+      ],
+      "status": "verified",
+      "visibility": "public",
+      "confidence": 0.9,
+      "sha256": "39fff9c9c58e672902fe454af36789a888cba92dd07fbd7939980eeaa2e5aef4",
+      "external_link_count": 5
+    },
+    "读书/认知边界/2026-12-24-simpsons-paradox.md": {
+      "title": "为什么两个平台都更稳定，总成功率却更低？",
+      "tags": [
+        "认知边界",
+        "统计推理",
+        "因果推断"
+      ],
+      "status": "verified",
+      "visibility": "public",
+      "confidence": 0.9,
+      "sha256": "4b63f850387f2aec02b1b74f1c60db814275affd660e79584beeade4316ecd26",
+      "external_link_count": 3
+    },
+    "读书/认知边界/2026-12-25-main-thread-scheduling.md": {
+      "title": "主线程的 12 ms，究竟花在了哪里？",
+      "tags": [
+        "认知边界",
+        "游戏性能",
+        "CPU调度",
+        "Android",
+        "iOS"
+      ],
+      "status": "verified",
+      "visibility": "public",
+      "confidence": 0.9,
+      "sha256": "1a3c225db445ceb4db34b4fc146de059c14b8b6bc2a2ae5be303ceaec0c655df",
+      "external_link_count": 4
+    },
+    "读书/认知边界/_index.md": {
+      "title": "认知边界",
+      "tags": [
+        "学习",
+        "认知边界"
+      ],
+      "status": "verified",
+      "visibility": "public",
+      "confidence": 0.9,
+      "sha256": "94f433160b551c00b3f5c75dffb8f27a8901b6595a5badb4e43f3e561d17d63c",
+      "external_link_count": 2
+    },
+    "读书/认知边界/mobile-game-performance.md": {
+      "title": "移动端游戏性能优化学习路线",
+      "tags": [
+        "认知边界",
+        "游戏性能",
+        "Android",
+        "iOS"
+      ],
+      "status": "verified",
+      "visibility": "public",
+      "confidence": 0.9,
+      "sha256": "1e6a9649212a18db9adc076b58609d0f92e6bcc5571a9118120b2b578aa1e149",
+      "external_link_count": 7
+    },
+    "资源/_index.md": {
+      "title": "资源与素材",
+      "tags": [
+        "resources",
+        "ebooks",
+        "software"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.9,
+      "sha256": "ec4c5960f87f3590c1aec3b3ac593ae0211d42c04744917d138fc80f7e433aa9",
+      "external_link_count": 0
+    },
+    "资源/电子书与素材.md": {
+      "title": "电子书与素材",
+      "tags": [
+        "资源",
+        "电子书",
+        "素材"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.7,
+      "sha256": "683271543865c87f79be9e0e1b46daffa55a9b020cb3007f35c2b450de13a1a9",
+      "external_link_count": 11
+    },
+    "资源/笔记整理索引.md": {
+      "title": "笔记整理索引",
+      "tags": [
+        "学习",
+        "工程笔记"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.9,
+      "sha256": "4e2f753d4fe4c6c42d5a9abb91829ce37c75b25449db48c806b271c2164204c1",
+      "external_link_count": 0
+    },
+    "资源/软件与游戏资源.md": {
+      "title": "软件与游戏资源",
+      "tags": [
+        "资源",
+        "软件",
+        "游戏"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.7,
+      "sha256": "d280e3067214a4d2cda2d68cee79a33859e8d4642f85d0a69804184451c712e1",
+      "external_link_count": 7
+    },
+    "资讯/_index.md": {
+      "title": "资讯与社区",
+      "tags": [
+        "news",
+        "community",
+        "blogs"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.9,
+      "sha256": "e8c36ce3d79d3dfbf7f25d7fa360717a43c42058cc0efc90725610c1ff5e85dc",
+      "external_link_count": 0
+    },
+    "资讯/GitHub日报/2026-12-25.md": {
+      "title": "GitHub 日报｜离开电脑，怎么继续写代码？",
+      "tags": [
+        "GitHub",
+        "开源"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.9,
+      "sha256": "7790e04111d804f66d14ab9f6e41befcf0131a8ece223ab6ea4ee69b5bfc4a89",
+      "external_link_count": 16
+    },
+    "资讯/GitHub日报/2026-12-26.md": {
+      "title": "GitHub 日报｜订阅了几十个信息源，早上先读哪几条？",
+      "tags": [
+        "GitHub",
+        "开源"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.9,
+      "sha256": "71d2f160c1c6acdc0d61a9d717049b2319dbc53aae6f6166d0721a5bd9912480",
+      "external_link_count": 17
+    },
+    "资讯/GitHub日报/_index.md": {
+      "title": "GitHub 热门项目日报",
+      "tags": [
+        "GitHub",
+        "开源"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.9,
+      "sha256": "497dc925ff03d668231bc101cee5569f9dc1e28cc3134bcd0a67044a5704bfef",
+      "external_link_count": 2
+    },
+    "资讯/媒体与观察/综合媒体.md": {
+      "title": "综合媒体",
+      "tags": [
+        "news",
+        "media"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.8,
+      "sha256": "70424ea18035de94186d8936f82f9cafce6bcf775af13a217887282d1b7c36b5",
+      "external_link_count": 8
+    },
+    "资讯/社区与博客/技术博客与社区.md": {
+      "title": "技术博客与社区",
+      "tags": [
+        "news",
+        "blogs",
+        "社区"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.8,
+      "sha256": "a6ab09e7bb70c1d7334a6b648d849006beafd174f5682a9f3931b95073657f54",
+      "external_link_count": 9
+    },
+    "资讯/视频与课程/视频与课程.md": {
+      "title": "视频与课程",
+      "tags": [
+        "news",
+        "video",
+        "课程"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.8,
+      "sha256": "8b694a86827d7269c534691b02895d377e9111e85b8abc267a7a8c52f4ca8a44",
+      "external_link_count": 10
+    }
+  }
+}
