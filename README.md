@@ -9,7 +9,8 @@
 ## 仓库定位
 
 - `content/`：实际发布的知识库内容，按顶层主题和二级专题目录组织
-- `content/private/`：私有整理材料，不发布到站点
+- `content/private/`：Obsidian 本地笔记与收藏目录，Git 和 Quartz 均忽略
+- `private/`：原始来源与核对记录，位于 Obsidian 库及站点目录之外
 - `scripts/`：链接整理、内容抓取、索引生成等辅助脚本
 - `quartz/`：Quartz 站点构建框架
 
@@ -43,6 +44,38 @@ npx quartz build
 node scripts/publish_collections.mjs
 python scripts/publication_guard.py --artifact public
 ```
+
+## 本地 Agent Wiki
+
+用 Obsidian 打开 `content/`。本地首页位于 `private/Agent Wiki/Wiki 首页.md`。首页串联专题索引、收藏地图、来源核验和维护日志。新建笔记、模板和书签由本地库配置管理。公开站点仍从 `content/index.md` 进入。
+
+在仓库根目录使用 Python 运行下列命令。搜索直接读取 Markdown，返回文件、行号和片段。可用 `--scope public` 限定公开材料，用 `notes` 查询整理后的笔记，用 `links` 找收藏。来源编号可传给 `source` 查看原分组及日期。
+
+```powershell
+python -B -X utf8 scripts/harness.py agent-wiki search "Unity 热更新" --scope notes
+python -B -X utf8 scripts/harness.py agent-wiki search "知识管理" --scope links --limit 3
+python -B -X utf8 scripts/harness.py agent-wiki record --help
+python -B -X utf8 scripts/harness.py agent-wiki index
+python -B -X utf8 scripts/harness.py agent-wiki check
+```
+
+`record` 接收题目、结论、适用边界和至少一项依据。`--ref` 可多次指定库内笔记路径或收藏编号，`--from-file` 将已读的 UTF-8 文本或 Markdown 原件按内容摘要保存在私有目录。它拒绝覆盖同名页，写入本地专题后刷新索引并追加维护日志。核对原文、判断矛盾和合并已有专题由使用者或 Agent 完成。内容组织参考 [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)。
+
+原始地址和来源映射保存在仓库根目录 `private/agent-wiki/`。用 `check` 核对编号、出处、双链、可见范围及索引。私有数据与 Obsidian 设置不会随 Git 克隆分发。换机时应单独备份两处私有目录和 `content/.obsidian/`。公开发布前按现有规则检查发布产物。
+
+## 知芽家庭学习馆
+
+在仓库根目录执行以下命令，然后打开 [知芽](http://127.0.0.1:8787/)。默认部署只监听本机回环地址。两部手机共用记录时，在家庭电脑或 NAS 上运行[家庭 Wi-Fi 版](learning/home/使用说明.md)。手机通过同一张二维码配对，记录变更会同步到已打开的页面。
+
+```powershell
+docker compose --profile learning up -d --no-deps --build --wait learning
+docker compose --profile learning ps learning
+```
+
+- **亲子启蒙**按月龄与主题选择玩法。先读步骤，再和宝宝面对面玩。可记录爸爸、妈妈或两人共同参与，以及宝宝当时的回应。编辑 [活动原稿](learning/activities.json) 后重新构建服务。
+- **成人自学**从 `content/读书/认知边界/` 读取以日期开头的文章和学习路线，另读取 [内容入口](learning/catalog.mjs) 选定的 Unity 笔记。文章名采用 `YYYY-MM-DD-主题.md`。笔记须标明 `visibility: public`、`status: reviewed` 或 `status: verified`，并允许发布。新增或修改 Markdown 后，点「刷新内容」即可读取。
+- **插画与换图**列出每个位置的固定文件名。将成品放到 `private/zhiyalearning/images/`，点「刷新内容」。文件同名时按 `.webp`、`.png`、`.jpg`、`.jpeg` 依次选取。移出替换图后恢复内置图。首页建议宽高比 2∶1，卡片建议 16∶9。用于重绘的原始参考照片可单独保存在 `private/zhiyalearning/references/`，该目录不挂到容器。
+- **存储与备份**使用 Compose 数据卷 `zhiya-data` 保存月龄选择、收藏、阅读和陪玩记录。大字设置由本机浏览器保存。备份时先用 `docker compose --profile learning stop learning` 停止写入，用 `docker compose --profile learning cp learning:/data/. <新的本地备份目录>` 复制完整数据目录，再用 `docker compose --profile learning start learning` 启动。自行保存私有图片和原始笔记。
 
 ## 技术博客与公开阅读
 

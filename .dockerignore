@@ -31,6 +31,7 @@ content/private
 # docs / tests not needed for serve
 docs
 tests
+learning/
 
 # weread bulky local artifacts (html still copied if needed via separate step)
 weread-analysis/*.db

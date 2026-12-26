@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#faf9f5" />
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="icon" href="/picture/family-home" />
+    <title>知芽 · 家庭学习馆</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="shell bar">
+        <button class="brand" data-tab="family" aria-label="知芽首页">
+          <span class="logo" aria-hidden="true"><i></i></span>知芽
+        </button>
+        <nav class="switch" aria-label="学习空间">
+          <button data-tab="family" class="active"><i data-icon="leaf"></i>亲子启蒙</button
+          ><button data-tab="study"><i data-icon="book"></i>成人自学</button>
+        </nav>
+        <div class="utility">
+          <label class="search"
+            ><i data-icon="search"></i
+            ><input
+              id="query"
+              type="search"
+              placeholder="搜索活动和文章"
+              autocomplete="off"
+              maxlength="100"
+              aria-label="搜索活动和文章" /></label
+          ><button data-tab="saved" aria-label="我的收藏">
+            <i data-icon="star"></i><span class="caption">我的收藏</span></button
+          ><button data-tab="history" aria-label="家庭记录">
+            <i data-icon="history"></i><span class="caption">家庭记录</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <noscript>请在本机浏览器中启用 JavaScript 以使用学习馆。</noscript>
+      <section id="loading" role="status" class="empty">正在打开学习馆…</section>
+      <div id="workspace" hidden>
+        <section id="hero" aria-label="今日推荐" hidden></section>
+        <section id="familybar" class="familybar" aria-label="陪玩选项" hidden>
+          <strong>今天谁陪她玩？</strong>
+          <div id="companions" class="people" role="group" aria-label="选择陪玩人"></div>
+          <button class="type-toggle" data-font aria-pressed="false">大字模式</button>
+        </section>
+        <div class="heading">
+          <h2 id="section"></h2>
+          <span class="meta" aria-live="polite" id="count"></span>
+        </div>
+        <div id="guide" hidden></div>
+        <div id="ages" class="chips" role="group" aria-label="选择月龄" hidden></div>
+        <div id="themes" class="chips" role="group" aria-label="选择主题" hidden></div>
+        <section id="cards" class="cards" aria-label="学习内容"></section>
+      </div>
+      <footer>
+        <span id="guidance">先读玩法，再放下屏幕和宝宝一起玩。</span>
+        <div class="inline">
+          <button class="text-link" data-tab="pictures">插画与换图</button>
+          <button class="text-link" data-refresh>刷新内容</button>
+        </div>
+      </footer>
+    </main>
+    <dialog id="detail" aria-labelledby="lesson">
+      <div class="toolbar">
+        <button type="button" class="close" aria-label="关闭" data-close>
+          <i data-icon="x"></i>
+        </button>
+      </div>
+      <div class="sheet" id="sheet"></div>
+      <div class="feedback" role="status" hidden id="dialogNotice"></div>
+    </dialog>
+    <div class="feedback" role="status" hidden id="notice"></div>
+  </body>
+</html>

@@ -28,4 +28,4 @@ aliases:
 
 - [[读书/_index|个人书房]]
 - [[资源/_index|资源与素材]]
-- [[AI]]
+- [[AI/_index|AI]]

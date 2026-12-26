@@ -18,16 +18,15 @@ g/
 
 # --- curation 2026-10-29 hardening ---
 # private/ already covers root private/ and content/private/
-# keep large local clones local-only
-_temp/
-g/
+# 本机 Python 字节码和内容工具的输出
+__pycache__/
+*.py[cod]
 github-daily/output/
 
 # local agent / cache tooling
 .trae/
 .claude/
 .omc/
-.memsearch/
 
 # weread local DB / temp dumps (keep tracked scripts/html/json curated files)
 weread-analysis/*.db
