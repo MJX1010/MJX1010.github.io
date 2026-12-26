@@ -523,9 +523,9 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
     )
   }
 
-  let stopAnimation = false
+  // 图谱位于长文末尾，离开可视区域时无需在后台持续绘制。
+  let frame = 0
   function animate(time: number) {
-    if (stopAnimation) return
     for (const n of nodeRenderData) {
       const { x, y } = n.simulationData
       if (!x || !y) continue
@@ -546,13 +546,19 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
 
     tweens.forEach((t) => t.update(time))
     app.renderer.render(stage)
-    requestAnimationFrame(animate)
+    frame = requestAnimationFrame(animate)
   }
 
-  requestAnimationFrame(animate)
+  const visibility = new IntersectionObserver(([entry]) => {
+    cancelAnimationFrame(frame)
+    if (entry.isIntersecting) frame = requestAnimationFrame(animate)
+  })
+  visibility.observe(graph)
   return () => {
-    stopAnimation = true
-    app.destroy()
+    visibility.disconnect()
+    cancelAnimationFrame(frame)
+    simulation.stop()
+    app.destroy({ removeView: true })
   }
 }
 
@@ -573,30 +579,56 @@ function cleanupGlobalGraphs() {
   globalGraphCleanups = []
 }
 
-document.addEventListener("nav", async (e: CustomEventMap["nav"]) => {
+document.addEventListener("nav", (e: CustomEventMap["nav"]) => {
   const slug = e.detail.url
   addToVisited(simplifySlug(slug))
 
+  // 图谱移到页尾后，首屏不再需要创建 GPU 上下文。换页或换主题时，过期的异步初始化自行释放。
+  const localContainers = new Set<HTMLElement>()
+  let generation = 0
   async function renderLocalGraph() {
+    const current = ++generation
     cleanupLocalGraphs()
-    const localGraphContainers = document.getElementsByClassName("graph-container")
-    for (const container of localGraphContainers) {
-      localGraphCleanups.push(await renderGraph(container as HTMLElement, slug))
+    for (const container of localContainers) {
+      const cleanup = await renderGraph(container, slug)
+      if (current !== generation || !container.isConnected) {
+        cleanup()
+        return
+      }
+      localGraphCleanups.push(cleanup)
     }
   }
 
-  await renderLocalGraph()
+  const nearViewport = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        nearViewport.unobserve(entry.target)
+        localContainers.add(entry.target as HTMLElement)
+        void renderLocalGraph()
+      }
+    },
+    { rootMargin: "180px" },
+  )
+  for (const container of document.querySelectorAll(".graph-container")) {
+    nearViewport.observe(container)
+  }
   const handleThemeChange = () => {
     void renderLocalGraph()
   }
 
   document.addEventListener("themechange", handleThemeChange)
   window.addCleanup(() => {
+    generation++
+    nearViewport.disconnect()
+    localContainers.clear()
     document.removeEventListener("themechange", handleThemeChange)
   })
 
   const containers = [...document.getElementsByClassName("global-graph-outer")] as HTMLElement[]
+  let globalGeneration = 0
   async function renderGlobalGraph() {
+    const current = ++globalGeneration
     const slug = getFullSlug(window)
     for (const container of containers) {
       container.classList.add("active")
@@ -608,12 +640,18 @@ document.addEventListener("nav", async (e: CustomEventMap["nav"]) => {
       const graphContainer = container.querySelector(".global-graph-container") as HTMLElement
       registerEscapeHandler(container, hideGlobalGraph)
       if (graphContainer) {
-        globalGraphCleanups.push(await renderGraph(graphContainer, slug))
+        const cleanup = await renderGraph(graphContainer, slug)
+        if (current !== globalGeneration || !graphContainer.isConnected) {
+          cleanup()
+          return
+        }
+        globalGraphCleanups.push(cleanup)
       }
     }
   }
 
   function hideGlobalGraph() {
+    globalGeneration++
     cleanupGlobalGraphs()
     for (const container of containers) {
       container.classList.remove("active")
@@ -643,6 +681,7 @@ document.addEventListener("nav", async (e: CustomEventMap["nav"]) => {
   document.addEventListener("keydown", shortcutHandler)
   window.addCleanup(() => {
     document.removeEventListener("keydown", shortcutHandler)
+    globalGeneration++
     cleanupLocalGraphs()
     cleanupGlobalGraphs()
   })

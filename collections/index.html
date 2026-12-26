@@ -3,20 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="微信读书、B 站收藏与 GitHub Star 的统一收藏入口。">
-  <title>收藏中心 · MJX1010</title>
+  <meta name="description" content="微信读书、B 站收藏与 GitHub 收藏的统一入口。">
+  <title>收藏中心 · MJX1010 知识库</title>
 </head>
-<body class="collection-surface">
-  <main class="collection-main collection-home">
-    <header class="collection-heading">
-      <h1>收藏中心</h1>
-      <p>从书架、视频和开源项目里找回想继续读、看或研究的内容。</p>
-    </header>
-    <ul class="collection-list">
-      <li><a href="/weread/"><span>微信读书</span><span>按书名、作者、分类和阅读状态浏览书架。</span></a></li>
-      <li><a href="/bilibili/"><span>B 站收藏</span><span>查找收藏视频、订阅合集和 UP 主。</span></a></li>
-      <li><a href="/github-collections/"><span>GitHub Star</span><span>按主题和语言筛选开源项目，保存待看清单。</span></a></li>
-    </ul>
+<body>
+  <main id="main" class="directory">
+    <div class="crumb"><a href="/">首页</a> / 收藏中心</div>
+    <h1>收藏中心</h1>
+    <p class="sub">书架、视频与开源项目分开整理。每个栏目都标明了数据日期。</p>
+    <div class="directory-list">
+      <a href="/weread/">
+        <h2>微信读书</h2><span class="enter">浏览书架 →</span>
+        <p>找一本想读的书，或接着读上次翻过的书。</p>
+        <div class="at">{{weread}}</div>
+      </a>
+      <a href="/bilibili/">
+        <h2>B 站收藏</h2><span class="enter">浏览收藏 →</span>
+        <p>按视频、课程和 UP 主查找内容，查看分集和自己的学习备注。</p>
+        <div class="at">{{bilibili}}</div>
+      </a>
+      <a href="/github-collections/">
+        <h2>GitHub 收藏</h2><span class="enter">浏览仓库 →</span>
+        <p>按技术栈或用途找回加星的项目，整理下一次要研究的仓库。</p>
+        <div class="at">{{github}}</div>
+      </a>
+    </div>
+    <aside class="daily-note">
+      <h2><a href="/资讯/GitHub日报/">GitHub 热门项目日报 →</a></h2>
+      <p>想发现新项目？日报按当日新增 Star 排序，附项目用途和中文短评。</p>
+    </aside>
   </main>
 </body>
 </html>

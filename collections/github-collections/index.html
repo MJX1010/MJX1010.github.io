@@ -4,40 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="按主题和技术语言浏览 MJX1010 的公开 GitHub Star。">
-  <title>GitHub Star · 收藏中心</title>
+  <title>GitHub 收藏 · MJX1010 知识库</title>
   <script defer src="./catalog.js"></script>
 </head>
-<body class="collection-surface">
-  <main class="collection-main">
-    <header class="collection-heading">
-      <h1>GitHub Star</h1>
-      <p id="catalog-source">公开仓库收藏。<a href="https://github.com/MJX1010?tab=stars">在 GitHub 查看</a></p>
-    </header>
-    <section class="collection-panel" aria-labelledby="recent-heading" id="recent" hidden>
-      <h2 id="recent-heading">最近加星</h2>
-      <ul class="collection-recent"></ul>
-    </section>
-    <section id="library-browser" aria-labelledby="catalog-heading">
-      <h2 id="catalog-heading">仓库目录</h2>
-      <div class="collection-panel collection-controls">
-        <label class="github-search">搜索
-          <input id="searchInput" type="search" placeholder="搜索仓库名、描述或主题" autocomplete="off">
-        </label>
-        <label>主题<select id="categoryFilter"><option value="">全部主题</option></select></label>
-        <label>语言<select id="languageFilter"><option value="">全部语言</option></select></label>
-        <label>排序<select id="sortFilter">
+<body data-shelf="github-collections">
+  <main id="main">
+    <div class="crumb"><a href="/">首页</a> / <a href="/collections/">收藏中心</a> / GitHub 收藏</div>
+    <div class="titleline"><h1>GitHub 收藏</h1><span class="date">加星快照　{{date}}</span></div>
+    <p class="sub">按主题和语言查找收藏的仓库。待看清单保存在当前浏览器，可以导出。</p>
+    <section id="library-browser" aria-label="仓库目录">
+      <div class="toolrow">
+        <input id="searchInput" type="search" aria-label="搜索 GitHub 收藏" placeholder="搜索仓库名、描述或技术主题…" autocomplete="off">
+        <select aria-label="主题" id="categoryFilter"><option value="">全部主题</option></select>
+        <select aria-label="语言" id="languageFilter"><option value="">全部语言</option></select>
+        <select aria-label="排序" id="sortFilter">
           <option value="starredAt">最近加星</option>
           <option value="pushedAt">最近推送</option>
           <option value="stars">Star 数量</option>
           <option value="name">仓库名称</option>
-        </select></label>
-        <div class="collection-catalog-options">
-          <label><input type="checkbox" id="activeOnly"> 隐藏已归档仓库</label>
-          <label><input type="checkbox" id="pendingOnly"> 只看待看</label>
-        <button type="button" id="exportReading" class="collection-button" title="导出时跳过已标记失效的链接" disabled>导出待看</button>
-        </div>
+        </select>
       </div>
-      <p id="resultSummary">正在载入仓库…</p>
+      <div class="collection-catalog-options">
+        <label><input type="checkbox" id="activeOnly"> 隐藏已归档仓库</label>
+        <label><input type="checkbox" id="pendingOnly"> 只看待看</label>
+        <button type="button" id="exportReading" class="collection-button" title="导出时跳过已标记失效的链接" disabled>导出待看清单</button>
+      </div>
+      {{results}}
       <noscript><p>开启 JavaScript 即可筛选仓库。也可以<a href="https://github.com/MJX1010?tab=stars">直接打开 GitHub Star</a>。</p></noscript>
       <div class="collection-cards" id="repoGrid"></div>
       <div class="collection-pages" id="pagination" hidden>
@@ -53,6 +45,13 @@
           <button class="collection-button" type="button" aria-pressed="false">待看</button>
         </article>
       </template>
+    </section>
+    <section class="extras" id="extras" aria-label="最近收藏与来源">
+      <details id="recent" hidden>
+        <summary>最近加星</summary>
+        <ul class="collection-recent"></ul>
+      </details>
+      <p id="catalog-source" class="footnote">公开仓库收藏。<a href="https://github.com/MJX1010?tab=stars">在 GitHub 查看</a></p>
     </section>
   </main>
 </body>

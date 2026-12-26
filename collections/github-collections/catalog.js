@@ -80,7 +80,7 @@
       ].filter(Boolean).join(" · ");
       const button = node.querySelector("button");
       const saved = reading.has(repo.key);
-      button.textContent = saved ? "已待看" : "待看";
+      button.textContent = saved ? "已加入待看" : "加入待看";
       button.setAttribute("aria-pressed", String(saved));
       button.setAttribute("aria-label", (saved ? "移出待看 " : "标记待看 ") + repo.name);
       if (repo.key === focusedKey) button.dataset.restoreFocus = "true";

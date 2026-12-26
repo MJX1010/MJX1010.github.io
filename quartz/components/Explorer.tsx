@@ -79,6 +79,7 @@ export default ((userOpts?: Partial<Options>) => {
         <button
           type="button"
           class="explorer-toggle mobile-explorer hide-until-loaded"
+          aria-label="打开或收起站点目录"
           data-mobile={true}
           aria-controls={id}
         >

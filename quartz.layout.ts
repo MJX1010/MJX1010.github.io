@@ -1,68 +1,61 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
+import { ArticleDate, Masthead, ReadingGuide, ReadingTools } from "./quartz/components/Journal"
+import type { QuartzComponent } from "./quartz/components/types"
 
-// components shared across all pages
+const withRelations = (component: QuartzComponent) =>
+  Component.ConditionalRender({
+    component,
+    condition: ({ fileData }) =>
+      !!fileData.relativePath && !["index", "archives"].includes(fileData.slug!),
+  })
+
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
   header: [],
-  afterBody: [],
+  afterBody: [withRelations(Component.Graph()), withRelations(Component.Backlinks())],
   footer: Component.Footer({
     links: {
-      GitHub: "https://github.com/jackyzha0/quartz",
+      "Agent 索引": "/llms.txt",
+      RSS: "/index.xml",
+      "Quartz 源码": "https://github.com/jackyzha0/quartz",
       "Discord Community": "https://discord.gg/cRFFHYye7t",
     },
   }),
 }
 
-// components for pages that display a single page (e.g. a single note)
+const top = [
+  Masthead,
+  Component.Search(),
+  Component.Darkmode(),
+  Component.Explorer({ title: "目录" }),
+]
+const onNote = (component: QuartzComponent) =>
+  Component.ConditionalRender({
+    component,
+    condition: ({ fileData }) => fileData.slug !== "index" && fileData.slug !== "archives",
+  })
+const title = Component.ConditionalRender({
+  component: Component.ArticleTitle(),
+  condition: ({ fileData }) => fileData.slug !== "index",
+})
+const crumbs = Component.Breadcrumbs({ rootName: "首页", showCurrentPage: false })
+
 export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
-    Component.ConditionalRender({
-      component: Component.Breadcrumbs(),
-      condition: (page) => page.fileData.slug !== "index",
-    }),
-    Component.ArticleTitle(),
-    Component.ContentMeta(),
-    Component.TagList(),
+    onNote(crumbs),
+    title,
+    onNote(ArticleDate),
+    onNote(Component.TagList()),
+    ReadingTools,
+    ReadingGuide,
   ],
-  left: [
-    Component.PageTitle(),
-    Component.MobileOnly(Component.Spacer()),
-    Component.Flex({
-      components: [
-        {
-          Component: Component.Search(),
-          grow: true,
-        },
-        { Component: Component.Darkmode() },
-        { Component: Component.ReaderMode() },
-      ],
-    }),
-    Component.Explorer(),
-  ],
-  right: [
-    Component.Graph(),
-    Component.DesktopOnly(Component.TableOfContents()),
-    Component.Backlinks(),
-  ],
+  left: top,
+  right: [onNote(Component.TableOfContents())],
 }
 
-// components for pages that display lists of pages  (e.g. tags or folders)
 export const defaultListPageLayout: PageLayout = {
-  beforeBody: [Component.Breadcrumbs(), Component.ArticleTitle(), Component.ContentMeta()],
-  left: [
-    Component.PageTitle(),
-    Component.MobileOnly(Component.Spacer()),
-    Component.Flex({
-      components: [
-        {
-          Component: Component.Search(),
-          grow: true,
-        },
-        { Component: Component.Darkmode() },
-      ],
-    }),
-    Component.Explorer(),
-  ],
-  right: [],
+  beforeBody: [crumbs, title, ArticleDate, ReadingTools],
+  left: top,
+  right: [Component.TableOfContents()],
 }

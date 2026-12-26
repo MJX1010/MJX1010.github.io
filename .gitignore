@@ -21,6 +21,7 @@ g/
 # keep large local clones local-only
 _temp/
 g/
+github-daily/output/
 
 # local agent / cache tooling
 .trae/

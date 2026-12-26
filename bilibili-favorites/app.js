@@ -1,4 +1,5 @@
         const LIBRARY = JSON.parse(document.getElementById('libraryData').textContent);
+        const publicShelf = document.body.dataset.shelf === 'bilibili';
         const bilibiliStorageName = 'mjx1010.bilibiliFavorites.v1';
         const STATUS_LABELS = {
             '': '未标记',
@@ -305,26 +306,29 @@
                 const selected = status === value ? ' selected' : '';
                 return `<option value="${escapeHtml(value)}"${selected}>${escapeHtml(label)}</option>`;
             }).join('');
-            return `
+            const form = `
                 <div class="local-form" data-id="${escapeHtml(id)}">
                     <div class="local-form-row">
                         <span>状态</span>
-                        <select class="control js-status">${statusOptions}</select>
+                        <select class="control js-status" aria-label="观看状态">${statusOptions}</select>
                     </div>
                     <div class="local-form-row">
                         <span>标签</span>
-                        <input class="control js-tags" type="text" value="${escapeHtml(tags)}" placeholder="逗号分隔，例如：启蒙, 渲染">
+                        <input class="control js-tags" aria-label="标签" type="text" value="${escapeHtml(tags)}" placeholder="逗号分隔，例如：启蒙, 渲染">
                     </div>
                     <div class="local-form-row">
                         <span>分组</span>
-                        <select class="control js-list">${listOptions}</select>
+                        <select class="control js-list" aria-label="自定义分组">${listOptions}</select>
                     </div>
                     <div class="local-form-row">
                         <span>备注</span>
-                        <textarea class="control js-note" placeholder="只保存在本机浏览器">${escapeHtml(note)}</textarea>
+                        <textarea class="control js-note" aria-label="本地备注" placeholder="只保存在本机浏览器">${escapeHtml(note)}</textarea>
                     </div>
                 </div>
             `;
+            return publicShelf
+                ? `<details class="local-block"><summary>管理状态、标签与备注</summary>${form}</details>`
+                : form;
         }
 
         function renderOwnedCard(video) {
@@ -336,7 +340,7 @@
                 <article class="book-card is-video">
                     <div class="book-cover"><div class="cover-caption"><span>${monogram(video.uploader || video.title)}</span><small>${escapeHtml(video.bvid || '无 BV')}</small></div></div>
                     <div class="book-badges">
-                        <span class="badge kind-owned">自有收藏</span>
+                        <span class="badge kind-owned">${publicShelf ? escapeHtml(video.bvid || '收藏视频') : '自有收藏'}</span>
                         ${statusBadge(video.id)}
                     </div>
                     <div class="book-body">
@@ -397,8 +401,8 @@
                     ? `已核对完整课表 ${videos.length} 条`
                     : `已列出分集 ${videos.length} 条${missingTitles ? `，其中 ${missingTitles} 条标题未核到` : ''}，不是全部标称集数`;
                 nested = `
-                <details class="nested-wrap"${videos.length <= 8 ? ' open' : ''}>
-                    <summary>${escapeHtml(summary)}。点击展开或收起；有 BV 的条目可跳转视频</summary>
+                <details class="nested-wrap"${!publicShelf && videos.length <= 8 ? ' open' : ''}>
+                    <summary>${escapeHtml(summary)}${publicShelf ? '' : '。点击展开或收起；有 BV 的条目可跳转视频'}</summary>
                     <div class="nested-videos">
                     ${videos.map((video, index) => `
                         <div class="nested-video${video.title ? '' : ' is-missing-title'}">
@@ -538,7 +542,12 @@
             if (currentPage > pageCount) currentPage = pageCount;
             const start = (currentPage - 1) * pageSize;
             const pageItems = items.slice(start, start + pageSize);
+            // 同页改标记或分组后，继续编辑的条目保持展开。
+            const editing = Array.from(els.booksGrid.querySelectorAll('.local-block[open] .local-form'), form => form.dataset.id);
             els.booksGrid.innerHTML = pageItems.map(renderCard).join('');
+            for (const form of els.booksGrid.querySelectorAll('.local-block .local-form')) {
+                if (editing.includes(form.dataset.id)) form.closest('details').open = true;
+            }
             els.emptyState.hidden = total > 0;
             els.resultSummary.textContent = total
                 ? `「${tabLabel(currentTab)}」筛选后 ${total} 条，正在显示第 ${start + 1}–${start + pageItems.length} 条。`
@@ -682,6 +691,7 @@
             if (!state.lists[name]) state.lists[name] = [];
             els.newListInput.value = '';
             saveState();
+            applyFilters(false);
         });
         els.exportButton.addEventListener('click', () => {
             const payload = JSON.stringify(state, null, 2);

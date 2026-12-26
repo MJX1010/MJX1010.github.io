@@ -57,14 +57,16 @@ export const Latex: QuartzTransformerPlugin<Partial<Options>> = (opts) => {
       }
     },
     externalResources() {
+      const katexAssets = process.env.QUARTZ_READER_LOCAL === "1"
+        ? "/static/katex" : "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist"
       switch (engine) {
         case "katex":
           return {
-            css: [{ content: "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" }],
+            css: [{ content: katexAssets + "/katex.min.css" }],
             js: [
               {
                 // fix copy behaviour: https://github.com/KaTeX/KaTeX/blob/main/contrib/copy-tex/README.md
-                src: "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js",
+                src: katexAssets + "/contrib/copy-tex.min.js",
                 loadTime: "afterDOMReady",
                 contentType: "external",
               },

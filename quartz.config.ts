@@ -1,5 +1,9 @@
 import { QuartzConfig } from "./quartz/cfg"
 import * as Plugin from "./quartz/plugins"
+import palette from "./quartz/styles/palette.json"
+import { JournalContent } from "./quartz/components/Journal"
+import { ReadingSources } from "./quartz/plugins/emitters/readingSources"
+import { JournalIntro } from "./quartz/plugins/transformers/journalIntro"
 
 /**
  * Quartz 4 Configuration
@@ -12,50 +16,31 @@ const config: QuartzConfig = {
     pageTitleSuffix: "",
     enableSPA: true,
     enablePopovers: true,
-    analytics: {
-      provider: "plausible",
-    },
+    analytics:
+      process.env.QUARTZ_READER_LOCAL === "1"
+        ? null
+        : {
+            provider: "plausible",
+          },
     locale: "zh-CN",
     baseUrl: "mjx1010.github.io",
     ignorePatterns: ["private", "_meta", "templates", ".obsidian"],
     defaultDateType: "modified",
     theme: {
-      fontOrigin: "googleFonts",
+      fontOrigin: "local",
       cdnCaching: true,
       typography: {
         header: "Schibsted Grotesk",
         body: "Source Sans Pro",
         code: "IBM Plex Mono",
       },
-      colors: {
-        lightMode: {
-          light: "#faf8f8",
-          lightgray: "#e5e5e5",
-          gray: "#b8b8b8",
-          darkgray: "#4e4e4e",
-          dark: "#2b2b2b",
-          secondary: "#284b63",
-          tertiary: "#84a59d",
-          highlight: "rgba(143, 159, 169, 0.15)",
-          textHighlight: "#fff23688",
-        },
-        darkMode: {
-          light: "#161618",
-          lightgray: "#393639",
-          gray: "#646464",
-          darkgray: "#d4d4d4",
-          dark: "#ebebec",
-          secondary: "#7b97aa",
-          tertiary: "#84a59d",
-          highlight: "rgba(143, 159, 169, 0.15)",
-          textHighlight: "#b3aa0288",
-        },
-      },
+      colors: palette,
     },
   },
   plugins: {
     transformers: [
       Plugin.FrontMatter(),
+      JournalIntro(),
       Plugin.CreatedModifiedDate({
         priority: ["frontmatter", "git", "filesystem"],
       }),
@@ -73,14 +58,12 @@ const config: QuartzConfig = {
       Plugin.Description(),
       Plugin.Latex({ renderEngine: "katex" }),
     ],
-    filters: [
-      Plugin.RemoveDrafts(),
-      Plugin.PublicVisibility(),
-    ],
+    filters: [Plugin.RemoveDrafts(), Plugin.PublicVisibility()],
     emitters: [
       Plugin.AliasRedirects(),
       Plugin.ComponentResources(),
-      Plugin.ContentPage(),
+      Plugin.ContentPage({ pageBody: JournalContent }),
+      ReadingSources(),
       Plugin.FolderPage(),
       Plugin.TagPage(),
       Plugin.ContentIndex({
@@ -91,8 +74,8 @@ const config: QuartzConfig = {
       Plugin.Static(),
       Plugin.Favicon(),
       Plugin.NotFoundPage(),
-      // Comment out CustomOgImages to speed up build time
-      Plugin.CustomOgImages(),
+      // 本地阅读不依赖分享卡片，也无需为其联网下载字体。
+      ...(process.env.QUARTZ_READER_LOCAL === "1" ? [] : [Plugin.CustomOgImages()]),
     ],
   },
 }
