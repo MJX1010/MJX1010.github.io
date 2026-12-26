@@ -1,0 +1,110 @@
+{
+  "githubAt": "2026-12-26T06:18:48.000Z",
+  "projects": [
+    {
+      "name": "ccch1mneyyy/dsh-Go",
+      "language": "Dart",
+      "stars": 78289,
+      "today": 2375,
+      "description": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。",
+      "trendshift": 22
+    },
+    {
+      "name": "google-gemini/demolab",
+      "language": "JavaScript",
+      "stars": 10327,
+      "today": 870,
+      "description": "Skills, prompts, and scripts used to build and reproduce Gemini model demos"
+    },
+    {
+      "name": "alibaba/open-code-review",
+      "language": "Go",
+      "stars": 61358,
+      "today": 469,
+      "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible."
+    },
+    {
+      "name": "mlflow/mlflow",
+      "language": "Python",
+      "stars": 30393,
+      "today": 69,
+      "description": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data."
+    },
+    {
+      "name": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "language": "Python",
+      "stars": 172022,
+      "today": 1962,
+      "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+      "trendshift": 25
+    },
+    {
+      "name": "kalil0321/reverse-api-engineer",
+      "language": "Python",
+      "stars": 11839,
+      "today": 1504,
+      "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+      "trendshift": 13
+    },
+    {
+      "name": "Gamer92000/echo-dot-assist",
+      "language": "C",
+      "stars": 3840,
+      "today": 281,
+      "description": "Turn Amazon Echos (Echo Dot 3, Echo Dot 2, Echo 2) into local Home Assistant voice satellites. Keeps Amazon's mic processing and wake word engine, replaces Alexa with a small C daemon speaking ESPHome or Wyoming. Multiroom music via Music Assistant, Bluetooth speaker and proxy, n"
+    },
+    {
+      "name": "ccch1mneyyy/dsh-TUI",
+      "language": "TypeScript",
+      "stars": 9733,
+      "today": 83,
+      "description": "DSH's officially top-recommended TUI plugin — high performance, low overhead, cute pixel whale, smooth mouse interaction. One-command install via npm. / DSH 官方首推的 TUI 插件，高性能低占用，可爱像素鲸鱼，流畅鼠标交互，npm 一键安装"
+    },
+    {
+      "name": "pydantic/monty",
+      "language": "Rust",
+      "stars": 10299,
+      "today": 294,
+      "description": "A secure Python sandbox, written in Rust, for code written by AI."
+    },
+    {
+      "name": "armanlife/arman-vpn-client",
+      "language": "Go",
+      "stars": 2591,
+      "today": 340,
+      "description": "Unofficial Firefox VPN client for Android, Windows, macOS, and Linux. Works with your Mozilla account."
+    },
+    {
+      "name": "thesysdev/openui",
+      "language": "TypeScript",
+      "stars": 26200,
+      "today": 354,
+      "description": "The Open Standard for Generative UI",
+      "trendshift": 17
+    },
+    {
+      "name": "BerriAI/litellm",
+      "language": "Python",
+      "stars": 66103,
+      "today": 271,
+      "description": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]"
+    },
+    {
+      "name": "0x0funky/agent-sprite-forge",
+      "language": "Python",
+      "stars": 7543,
+      "today": 142,
+      "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+      "trendshift": 21
+    },
+    {
+      "name": "pingdotgg/t3code",
+      "language": "TypeScript",
+      "stars": 112515,
+      "today": 1281,
+      "description": "The best way to control Claude Code, Codex and more from any computer or phone"
+    }
+  ],
+  "trendshiftAt": "2026-12-26T06:19:14.000Z",
+  "trendshiftSize": 25
+}

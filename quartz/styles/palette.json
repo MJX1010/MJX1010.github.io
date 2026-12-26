@@ -1,0 +1,24 @@
+{
+  "lightMode": {
+    "light": "#f9fbf8",
+    "lightgray": "#dbe5df",
+    "gray": "#596c68",
+    "darkgray": "#394c49",
+    "dark": "#192e2c",
+    "secondary": "#076955",
+    "tertiary": "#095342",
+    "highlight": "#eaf3ed",
+    "textHighlight": "#f6e6ad"
+  },
+  "darkMode": {
+    "light": "#14201e",
+    "lightgray": "#304b42",
+    "gray": "#a5bbb5",
+    "darkgray": "#c7d9d2",
+    "dark": "#e0ebe7",
+    "secondary": "#86d8bf",
+    "tertiary": "#b0e8d7",
+    "highlight": "#1d342e",
+    "textHighlight": "#604f23"
+  }
+}

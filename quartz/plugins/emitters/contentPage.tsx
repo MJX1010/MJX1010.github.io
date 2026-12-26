@@ -102,6 +102,9 @@ export const ContentPage: QuartzEmitterPlugin<Partial<FullPageLayout>> = (userOp
 
       // find all slugs that changed or were added
       const changedSlugs = new Set<string>()
+      // 文章发表、下线和日期变化都会影响首页与存档。
+      changedSlugs.add("index")
+      changedSlugs.add("archives")
       for (const changeEvent of changeEvents) {
         if (!changeEvent.file) continue
         if (changeEvent.type === "add" || changeEvent.type === "change") {

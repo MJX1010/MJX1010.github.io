@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T06:47:54+00:00",
+  "generated_at": "2026-12-26T10:54:56+00:00",
   "content_root": "content",
   "policy": {
     "private_content": "content/private/ is ignored by git and Quartz publication",
@@ -73,6 +73,18 @@
       "sha256": "8f5c99ea17efad092573242350ba70ae820fd7c167cc904aca60f69e2788c1f4",
       "external_link_count": 3
     },
+    "archives.md": {
+      "title": "文章存档",
+      "tags": [
+        "知识库",
+        "index"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.9,
+      "sha256": "e66735158070053a31b7522bdb9090b1729f03e612840e8582c89a064093131d",
+      "external_link_count": 0
+    },
     "index.md": {
       "title": "MJX1010 知识库",
       "tags": [
@@ -82,7 +94,7 @@
       "status": "reviewed",
       "visibility": "public",
       "confidence": 0.9,
-      "sha256": "1ff18350577464874cc27aa90d6713ca8fefd4de17a0e35378a2ef4f33e33a41",
+      "sha256": "5843020995e94fd028a94a51ff740fc75756c58dbd68cd2f48520f49b2f9be97",
       "external_link_count": 1
     },
     "工具/_index.md": {
@@ -1021,8 +1033,44 @@
       "status": "reviewed",
       "visibility": "public",
       "confidence": 0.9,
-      "sha256": "baa848bedb550e6b2562bb5a14dac70d2fa8c330eb1b2535c6083d439e8a6086",
+      "sha256": "3e130996b746f18dd662c273a3c518832b641bd26288412fb7ab151363bc943b",
       "external_link_count": 0
+    },
+    "资讯/GitHub日报/2026-12-25.md": {
+      "title": "GitHub 日报｜离开电脑，怎么继续写代码？",
+      "tags": [
+        "GitHub",
+        "开源"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.9,
+      "sha256": "7790e04111d804f66d14ab9f6e41befcf0131a8ece223ab6ea4ee69b5bfc4a89",
+      "external_link_count": 16
+    },
+    "资讯/GitHub日报/2026-12-26.md": {
+      "title": "GitHub 日报｜订阅了几十个信息源，早上先读哪几条？",
+      "tags": [
+        "GitHub",
+        "开源"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.9,
+      "sha256": "71d2f160c1c6acdc0d61a9d717049b2319dbc53aae6f6166d0721a5bd9912480",
+      "external_link_count": 17
+    },
+    "资讯/GitHub日报/_index.md": {
+      "title": "GitHub 热门项目日报",
+      "tags": [
+        "GitHub",
+        "开源"
+      ],
+      "status": "reviewed",
+      "visibility": "public",
+      "confidence": 0.9,
+      "sha256": "497dc925ff03d668231bc101cee5569f9dc1e28cc3134bcd0a67044a5704bfef",
+      "external_link_count": 2
     },
     "资讯/媒体与观察/综合媒体.md": {
       "title": "综合媒体",

@@ -1063,14 +1063,14 @@
                         <h1>我的微信读书图书馆</h1>
                         <p>把分散在微信读书里的藏书、评分、阅读状态和分类，整理成一个更像“个人书房”的离线图书馆。数据已经归档到本地 SQLite，页面可直接打开浏览，后续继续加标签、摘录或借阅清单也更方便。</p>
                         <div class="hero-meta">
-                            <span class="meta-pill">最近生成：2026-12-16 17:41:08</span>
+                            <span class="meta-pill">最近生成：2026-12-26 17:24:41</span>
                             <span class="meta-pill">数据截止：2026-05-21</span>
                             <span class="meta-pill">数据源：SQLite / JSON 双轨存档</span>
                             <span class="meta-pill">主文件：weread-library.db</span>
                         </div>
                         <div class="snapshot-note" id="snapshotNote">
                             <strong>静态快照</strong>
-                            <span>本页由 2026-05-21 的书架快照在 2026-12-16 17:41:08 重建，共 3841 条记录；距上次抓取已 209 天，数据不会自动更新。实时同步需在本机运行 local-service.py 并配置 WEREAD_API_KEY。</span>
+                            <span>本页由 2026-05-21 的书架快照在 2026-12-26 17:24:41 重建，共 3841 条记录；距上次抓取已 219 天，数据不会自动更新。实时同步需在本机运行 local-service.py 并配置 WEREAD_API_KEY。</span>
                         </div>
                         <div class="sync-console" id="syncConsole" hidden>
                             <div class="sync-console-top">
@@ -1244,7 +1244,7 @@
 
             <footer class="footer">
                 <div>由 <strong>build-library.py</strong> 从 SQLite 数据库生成。数据库文件：<strong>weread-library.db</strong></div>
-                <div>总计 3841 条记录，最后构建于 2026-12-16 17:41:08</div>
+                <div>总计 3841 条记录，最后构建于 2026-12-26 17:24:41</div>
             </footer>
         </div>
     </div>
@@ -1253,32 +1253,294 @@
     <script id="categoryOptionsData" type="application/json">["个人成长-人在职场","个人成长-人生哲学","个人成长-励志成长","个人成长-女性成长","个人成长-情绪心灵","个人成长-沟通表达","个人成长-认知思维","人工智能","人物传记-传记综合","人物传记-历史人物","人物传记-学者","人物传记-文学家","人物传记-科学家","公众号订阅","医学健康-两性","医学健康-健康","医学健康-医学","历史-世界史","历史-中国古代","历史-中国近现代","历史-历史典籍","历史-历史地理","历史-历史小说","历史-历史文化","历史-历史读物","历史-口述史","原版书-英文原版","哲学宗教-东方哲学","哲学宗教-哲学著作","哲学宗教-哲学读物","哲学宗教-宗教","哲学宗教-思维科学","哲学宗教-美学","哲学宗教-西方哲学","哲学宗教-逻辑学","女生小说-穿越架空","心理-亲密关系","心理-发展心理学","心理-心理学应用","心理-心理学研究","心理-社会心理学","心理-积极心理学","心理-认知与行为","心理成长","政治军事-军事","政治军事-政治","教育学习-外语","教育学习-工具书","教育学习-教材","教育学习-教育","教育学习-考试","教育学习-育儿","文学-古代诗词","文学-古典文学","文学-外国文学","文学-散文杂著","文学-文学鉴赏","文学-民间文学","文学-现代诗歌","文学-纪实文学","文学-经典作品","文学-语言文字","期刊杂志-其他","期刊杂志-财经","未分类","漫画-治愈漫画","漫画-科普漫画","生活百科-体育","生活百科-命理","生活百科-居家","生活百科-情感","生活百科-手工","生活百科-旅游","生活百科-游戏","生活百科-美食","男生小说-东方玄幻","男生小说-仙侠武侠","男生小说-游戏竞技","男生小说-都市小说","社会文化-文化","社会文化-法律","社会文化-社科","科学技术-农林牧业","科学技术-工业技术","科学技术-建筑","科学技术-科学科普","科学技术-自然科学","童书-儿童文学","童书-幼儿启蒙","精品小说-历史架空","精品小说-古言精品","精品小说-女性小说","精品小说-官场小说","精品小说-家庭故事","精品小说-年代小说","精品小说-影视原著","精品小说-悬疑推理","精品小说-情感小说","精品小说-武侠小说","精品小说-治愈小说","精品小说-玄幻小说","精品小说-社会小说","精品小说-科幻小说","精品小说-纪实小说","精品小说-职场小说","经济理财-商业","经济理财-理财","经济理财-管理","经济理财-财经","编程开发","艺术-工艺","艺术-建筑","艺术-影视","艺术-摄影","艺术-民艺","艺术-理论","艺术-绘画","艺术-设计","计算机-人工智能","计算机-图像视频","计算机-数据库","计算机-理论知识","计算机-编程设计","计算机-计算机综合","计算机-软件学习"]</script>
     <script id="yearOptionsData" type="application/json">["2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2003","1993","1991"]</script>
     <script>
-        const LIBRARY_BOOKS = JSON.parse(document.getElementById('libraryData').textContent);
-        const CATEGORY_OPTIONS = JSON.parse(document.getElementById('categoryOptionsData').textContent);
-        const YEAR_OPTIONS = JSON.parse(document.getElementById('yearOptionsData').textContent);
+const LIBRARY_BOOKS = JSON.parse(document.getElementById('libraryData').textContent);
+const CATEGORY_OPTIONS = JSON.parse(document.getElementById('categoryOptionsData').textContent);
+const YEAR_OPTIONS = JSON.parse(document.getElementById('yearOptionsData').textContent);
 
-        // 搜索词只在初始化时拼接一次，避免每次按键都对 3800+ 条记录重复组装字符串。
-        LIBRARY_BOOKS.forEach((book) => {
-            book._search = [book.title, book.author, book.publisher, book.category, book.intro]
-                .filter(Boolean)
-                .join(' ')
-                .toLowerCase();
+// 搜索词只在初始化时拼接一次，避免每次按键都对 3800+ 条记录重复组装字符串。
+LIBRARY_BOOKS.forEach((book) => {
+    book._search = [book.title, book.author, book.publisher, book.category, book.intro]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+});
+
+const statusFilter = document.getElementById('statusFilter');
+const categoryFilter = document.getElementById('categoryFilter');
+const yearFilter = document.getElementById('yearFilter');
+const sortFilter = document.getElementById('sortFilter');
+const searchInput = document.getElementById('searchInput');
+const booksGrid = document.getElementById('booksGrid');
+
+const resultSummary = document.getElementById('resultSummary');
+const emptyState = document.getElementById('emptyState');
+const quickFilters = Array.from(document.querySelectorAll('.filter-pill'));
+const pagination = document.getElementById('pagination');
+const paginationInfo = document.getElementById('paginationInfo');
+const paginationControls = document.getElementById('paginationControls');
+
+const publicShelf = document.body.dataset.shelf === 'weread';
+let quickMode = 'all';
+let currentPage = 1;
+const pageSize = 24;
+
+function truncate(text, limit) {
+    const value = String(text || '').trim();
+    if (!value) return '暂无简介';
+    return value.length > limit ? value.slice(0, limit) + '…' : value;
+}
+
+function escapeHtml(value) {
+    return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function populateOptions(select, values) {
+    values.forEach((value) => {
+        const option = document.createElement('option');
+        option.value = value;
+        option.textContent = value;
+        select.appendChild(option);
+    });
+}
+
+function matchesQuickMode(book) {
+    switch (quickMode) {
+        case 'high_rating':
+            return book.rating >= 80 && book.ratingCount >= 20;
+        case 'unread_gems':
+            return book.status === 'unread' && book.rating >= 75 && book.ratingCount >= 10;
+        case 'recent':
+            return book.publishYear >= 2023;
+        case 'articles':
+            return book.sourceType === 'article';
+        default:
+            return true;
+    }
+}
+
+function getFilteredBooks() {
+    const keyword = searchInput.value.trim().toLowerCase();
+    const status = statusFilter.value;
+    const category = categoryFilter.value;
+    const year = yearFilter.value;
+    const sortBy = sortFilter.value;
+
+    let books = LIBRARY_BOOKS.filter((book) => {
+        if (!matchesQuickMode(book)) return false;
+        if (status === 'article' && book.sourceType !== 'article') return false;
+        if (status !== 'all' && status !== 'article' && book.status !== status) return false;
+        if (category !== 'all' && book.category !== category) return false;
+        if (year !== 'all' && String(book.publishYear) !== year) return false;
+
+        if (!keyword) return true;
+
+        return book._search.includes(keyword);
+    });
+
+    books.sort((a, b) => {
+        if (sortBy === 'recent') {
+            return (b.publishYear || 0) - (a.publishYear || 0) || b.sortScore - a.sortScore;
+        }
+        if (sortBy === 'rating') {
+            return (b.rating || 0) - (a.rating || 0) || (b.ratingCount || 0) - (a.ratingCount || 0);
+        }
+        if (sortBy === 'title') {
+            return String(a.title || '').localeCompare(String(b.title || ''), 'zh-Hans-CN');
+        }
+        return (b.sortScore || 0) - (a.sortScore || 0);
+    });
+
+    return books;
+}
+
+function renderPagination(totalItems) {
+    const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+
+    if (totalItems === 0 || totalPages === 1) {
+        pagination.hidden = true;
+        paginationControls.innerHTML = '';
+        return;
+    }
+
+    pagination.hidden = false;
+    paginationInfo.textContent = `第 ${currentPage} / ${totalPages} 页，每页 ${pageSize} 条`;
+
+    const pages = [];
+    const start = Math.max(1, currentPage - 2);
+    const end = Math.min(totalPages, currentPage + 2);
+    for (let page = start; page <= end; page += 1) {
+        pages.push(page);
+    }
+
+    const buttons = [];
+    buttons.push(`<button class="page-btn" type="button" data-page="${currentPage - 1}" ${currentPage === 1 ? 'disabled' : ''}>上一页</button>`);
+
+    if (start > 1) {
+        buttons.push('<button class="page-btn" type="button" data-page="1">1</button>');
+        if (start > 2) {
+            buttons.push('<button class="page-btn" type="button" disabled>…</button>');
+        }
+    }
+
+    pages.forEach((page) => {
+        buttons.push(`<button class="page-btn ${page === currentPage ? 'is-active' : ''}" type="button" data-page="${page}">${page}</button>`);
+    });
+
+    if (end < totalPages) {
+        if (end < totalPages - 1) {
+            buttons.push('<button class="page-btn" type="button" disabled>…</button>');
+        }
+        buttons.push(`<button class="page-btn" type="button" data-page="${totalPages}">${totalPages}</button>`);
+    }
+
+    buttons.push(`<button class="page-btn" type="button" data-page="${currentPage + 1}" ${currentPage === totalPages ? 'disabled' : ''}>下一页</button>`);
+
+    paginationControls.innerHTML = buttons.join('');
+    paginationControls.querySelectorAll('[data-page]').forEach((button) => {
+        button.addEventListener('click', () => {
+            const page = Number(button.dataset.page);
+            if (!page || page === currentPage || page < 1 || page > totalPages) {
+                return;
+            }
+            currentPage = page;
+            applyFilters(false);
+            const browserTop = document.getElementById('library-browser').offsetTop - 24;
+            window.scrollTo({ top: browserTop, behavior: 'smooth' });
         });
+    });
+}
 
-        const statusFilter = document.getElementById('statusFilter');
-        const categoryFilter = document.getElementById('categoryFilter');
-        const yearFilter = document.getElementById('yearFilter');
-        const sortFilter = document.getElementById('sortFilter');
-        const searchInput = document.getElementById('searchInput');
-        const booksGrid = document.getElementById('booksGrid');
+function renderBooks(books) {
+    const totalItems = books.length;
+    const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+    if (currentPage > totalPages) {
+        currentPage = totalPages;
+    }
+    const startIndex = (currentPage - 1) * pageSize;
+    const pageBooks = books.slice(startIndex, startIndex + pageSize);
+
+    resultSummary.textContent = publicShelf
+        ? `共 ${totalItems.toLocaleString('zh-CN')} 条，显示 ${totalItems ? startIndex + 1 : 0}–${startIndex+pageBooks.length} 条`
+        : `当前显示第 ${currentPage} 页 ${pageBooks.length} 本，共 ${totalItems} / ${LIBRARY_BOOKS.length} 条记录`;
+
+    if (!totalItems) {
+        booksGrid.innerHTML = '';
+        emptyState.hidden = false;
+        pagination.hidden = true;
+        return;
+    }
+
+    emptyState.hidden = true;
+    renderPagination(totalItems);
+
+    booksGrid.innerHTML = pageBooks.map((book) => {
+        const statusLabelMap = {
+            unread: '未开始',
+            in_progress: '读过一些',
+            finished: '已读完',
+        };
+        const statusLabel = statusLabelMap[book.status] || '未开始';
+        const rightBadge = book.sourceType === 'article' ? '<span class="badge status-subscription">公众号订阅</span>' : `<span class="badge">评分 ${book.rating || '暂无'}</span>`;
+        const description = truncate(book.intro, 92);
+        const yearText = book.publishYear ? `${book.publishYear} 年` : '年份未知';
+        const ratingText = book.rating ? `${book.rating} 分` : '暂无评分';
+        const countText = book.ratingCount ? `${book.ratingCount.toLocaleString('zh-CN')} 条点评` : '评价较少';
+        const cardClass = book.sourceType === 'article' ? 'book-card is-subscription' : 'book-card';
+        const hasLink = Boolean(book.url);
+        const isSearchLink = hasLink && book.url.indexOf('/search/books') !== -1;
+        const actionLabel = !hasLink
+            ? (book.sourceType === 'article' ? '公众号订阅' : '本地导入 · 无在线页')
+            : (isSearchLink ? '在书城按书名搜索' : '前往微信读书');
+        const titleHtml = hasLink
+            ? `<a href="${escapeHtml(book.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(book.title)}</a>`
+            : `<span>${escapeHtml(book.title)}</span>`;
+        const footerAction = hasLink
+            ? `<a class="book-link" href="${escapeHtml(book.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(actionLabel)}</a>`
+            : `<span class="book-link is-disabled">${escapeHtml(actionLabel)}</span>`;
+        const extraNote = book.sourceType === 'article'
+            ? '<div class="subscription-note">公众号订阅仅保留记录。</div>'
+            : (!hasLink ? '<div class="subscription-note">已导入书架，暂无在线详情页。</div>' : '');
+
+        return `
+            <article class="${cardClass}">
+                <div class="book-cover">
+                    ${publicShelf ? '' : `<img src="${escapeHtml(book.cover)}" alt="${escapeHtml(book.title)}" loading="lazy" decoding="async">`}
+                    <div class="book-badges">
+                        <span class="badge status-${escapeHtml(book.status)}">${escapeHtml(statusLabel)}</span>
+                        ${rightBadge}
+                    </div>
+                </div>
+                <div class="book-body">
+                    <div>
+                        <h3 class="book-title">${titleHtml}</h3>
+                        <div class="book-author">${escapeHtml(book.author || '未知作者')}</div>
+                    </div>
+                    <div class="book-meta">
+                        <div class="meta-block">
+                            ${publicShelf ? '' : `<strong>${escapeHtml(ratingText)}</strong>`}
+                            <span>${escapeHtml(countText)}</span>
+                        </div>
+                        <div class="meta-block">
+                            <strong>${escapeHtml(yearText)}</strong>
+                            <span>${escapeHtml(book.publisher || '未记录出版社')}</span>
+                        </div>
+                    </div>
+                    <div class="book-description">
+                        <span>${escapeHtml(description)}</span>
+                        ${publicShelf && book.intro?.trim().length > 92
+                            ? `<details class="full-intro"><summary>展开简介</summary><p>${escapeHtml(book.intro)}</p></details>`
+                            : ''}
+                    </div>
+                    ${extraNote}
+                    <div class="book-footer">
+                        <div class="book-category">${escapeHtml(book.sourceType === 'article' ? '公众号订阅' : book.category)}</div>
+                        ${footerAction}
+                    </div>
+                </div>
+            </article>
+        `;
+    }).join('');
+}
+
+function applyFilters(resetPage = true) {
+    if (resetPage) {
+        currentPage = 1;
+    }
+    renderBooks(getFilteredBooks());
+}
+
+populateOptions(categoryFilter, CATEGORY_OPTIONS);
+populateOptions(yearFilter, YEAR_OPTIONS);
+
+let searchDebounceTimer = null;
+searchInput.addEventListener('input', () => {
+    window.clearTimeout(searchDebounceTimer);
+    searchDebounceTimer = window.setTimeout(() => applyFilters(true), 120);
+});
+[statusFilter, categoryFilter, yearFilter, sortFilter].forEach((element) => {
+    element.addEventListener('change', () => applyFilters(true));
+});
+
+quickFilters.forEach((button) => {
+    button.addEventListener('click', () => {
+        quickMode = button.dataset.mode;
+        quickFilters.forEach((item) => {
+            item.classList.toggle('is-active', item === button);
+            item.setAttribute('aria-pressed', String(item === button));
+        });
+        applyFilters(true);
+    });
+});
+
+applyFilters(true);
+
         const syncConsole = document.getElementById('syncConsole');
         const snapshotNote = document.getElementById('snapshotNote');
-        const resultSummary = document.getElementById('resultSummary');
-        const emptyState = document.getElementById('emptyState');
-        const quickFilters = Array.from(document.querySelectorAll('.filter-pill'));
-        const pagination = document.getElementById('pagination');
-        const paginationInfo = document.getElementById('paginationInfo');
-        const paginationControls = document.getElementById('paginationControls');
         const syncButton = document.getElementById('syncButton');
         const serviceModeChip = document.getElementById('serviceModeChip');
         const serviceStatusValue = document.getElementById('serviceStatusValue');
@@ -1299,36 +1561,9 @@
         const syncSummaryGrid = document.getElementById('syncSummaryGrid');
         const syncSummaryExtra = document.getElementById('syncSummaryExtra');
 
-        let quickMode = 'all';
-        let currentPage = 1;
-        const pageSize = 24;
         let syncPollingTimer = null;
         let lastKnownSuccessAt = '';
         let lastSyncFailed = false;
-
-        function truncate(text, limit) {
-            const value = String(text || '').trim();
-            if (!value) return '暂无简介';
-            return value.length > limit ? value.slice(0, limit) + '…' : value;
-        }
-
-        function escapeHtml(value) {
-            return String(value || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        function populateOptions(select, values) {
-            values.forEach((value) => {
-                const option = document.createElement('option');
-                option.value = value;
-                option.textContent = value;
-                select.appendChild(option);
-            });
-        }
 
         function isLocalServiceMode() {
             const host = window.location.hostname;
@@ -1567,225 +1802,6 @@
             }
         }
 
-        function matchesQuickMode(book) {
-            switch (quickMode) {
-                case 'high_rating':
-                    return book.rating >= 80 && book.ratingCount >= 20;
-                case 'unread_gems':
-                    return book.status === 'unread' && book.rating >= 75 && book.ratingCount >= 10;
-                case 'recent':
-                    return book.publishYear >= 2023;
-                case 'articles':
-                    return book.sourceType === 'article';
-                default:
-                    return true;
-            }
-        }
-
-        function getFilteredBooks() {
-            const keyword = searchInput.value.trim().toLowerCase();
-            const status = statusFilter.value;
-            const category = categoryFilter.value;
-            const year = yearFilter.value;
-            const sortBy = sortFilter.value;
-
-            let books = LIBRARY_BOOKS.filter((book) => {
-                if (!matchesQuickMode(book)) return false;
-                if (status === 'article' && book.sourceType !== 'article') return false;
-                if (status !== 'all' && status !== 'article' && book.status !== status) return false;
-                if (category !== 'all' && book.category !== category) return false;
-                if (year !== 'all' && String(book.publishYear) !== year) return false;
-
-                if (!keyword) return true;
-
-                return book._search.includes(keyword);
-            });
-
-            books.sort((a, b) => {
-                if (sortBy === 'recent') {
-                    return (b.publishYear || 0) - (a.publishYear || 0) || b.sortScore - a.sortScore;
-                }
-                if (sortBy === 'rating') {
-                    return (b.rating || 0) - (a.rating || 0) || (b.ratingCount || 0) - (a.ratingCount || 0);
-                }
-                if (sortBy === 'title') {
-                    return String(a.title || '').localeCompare(String(b.title || ''), 'zh-Hans-CN');
-                }
-                return (b.sortScore || 0) - (a.sortScore || 0);
-            });
-
-            return books;
-        }
-
-        function renderPagination(totalItems) {
-            const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
-
-            if (totalItems === 0 || totalPages === 1) {
-                pagination.hidden = true;
-                paginationControls.innerHTML = '';
-                return;
-            }
-
-            pagination.hidden = false;
-            paginationInfo.textContent = `第 ${currentPage} / ${totalPages} 页，每页 ${pageSize} 本`;
-
-            const pages = [];
-            const start = Math.max(1, currentPage - 2);
-            const end = Math.min(totalPages, currentPage + 2);
-            for (let page = start; page <= end; page += 1) {
-                pages.push(page);
-            }
-
-            const buttons = [];
-            buttons.push(`<button class="page-btn" type="button" data-page="${currentPage - 1}" ${currentPage === 1 ? 'disabled' : ''}>上一页</button>`);
-
-            if (start > 1) {
-                buttons.push('<button class="page-btn" type="button" data-page="1">1</button>');
-                if (start > 2) {
-                    buttons.push('<button class="page-btn" type="button" disabled>…</button>');
-                }
-            }
-
-            pages.forEach((page) => {
-                buttons.push(`<button class="page-btn ${page === currentPage ? 'is-active' : ''}" type="button" data-page="${page}">${page}</button>`);
-            });
-
-            if (end < totalPages) {
-                if (end < totalPages - 1) {
-                    buttons.push('<button class="page-btn" type="button" disabled>…</button>');
-                }
-                buttons.push(`<button class="page-btn" type="button" data-page="${totalPages}">${totalPages}</button>`);
-            }
-
-            buttons.push(`<button class="page-btn" type="button" data-page="${currentPage + 1}" ${currentPage === totalPages ? 'disabled' : ''}>下一页</button>`);
-
-            paginationControls.innerHTML = buttons.join('');
-            paginationControls.querySelectorAll('[data-page]').forEach((button) => {
-                button.addEventListener('click', () => {
-                    const page = Number(button.dataset.page);
-                    if (!page || page === currentPage || page < 1 || page > totalPages) {
-                        return;
-                    }
-                    currentPage = page;
-                    applyFilters(false);
-                    const browserTop = document.getElementById('library-browser').offsetTop - 24;
-                    window.scrollTo({ top: browserTop, behavior: 'smooth' });
-                });
-            });
-        }
-
-        function renderBooks(books) {
-            const totalItems = books.length;
-            const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
-            if (currentPage > totalPages) {
-                currentPage = totalPages;
-            }
-            const startIndex = (currentPage - 1) * pageSize;
-            const pageBooks = books.slice(startIndex, startIndex + pageSize);
-
-            resultSummary.textContent = `当前显示第 ${currentPage} 页 ${pageBooks.length} 本，共 ${totalItems} / ${LIBRARY_BOOKS.length} 条记录`;
-
-            if (!totalItems) {
-                booksGrid.innerHTML = '';
-                emptyState.hidden = false;
-                pagination.hidden = true;
-                return;
-            }
-
-            emptyState.hidden = true;
-            renderPagination(totalItems);
-
-            booksGrid.innerHTML = pageBooks.map((book) => {
-                const statusLabelMap = {
-                    unread: '未开始',
-                    in_progress: '读过一些',
-                    finished: '已读完',
-                };
-                const statusLabel = statusLabelMap[book.status] || '未开始';
-                const rightBadge = book.sourceType === 'article' ? '<span class="badge status-subscription">公众号订阅</span>' : `<span class="badge">评分 ${book.rating || '暂无'}</span>`;
-                const description = truncate(book.intro, 92);
-                const yearText = book.publishYear ? `${book.publishYear} 年` : '年份未知';
-                const ratingText = book.rating ? `${book.rating} 分` : '暂无评分';
-                const countText = book.ratingCount ? `${book.ratingCount} 条点评` : '评价较少';
-                const cardClass = book.sourceType === 'article' ? 'book-card is-subscription' : 'book-card';
-                const hasLink = Boolean(book.url);
-                const isSearchLink = hasLink && book.url.indexOf('/search/books') !== -1;
-                const actionLabel = !hasLink
-                    ? (book.sourceType === 'article' ? '公众号订阅' : '本地导入 · 无在线页')
-                    : (isSearchLink ? '在书城按书名搜索' : '前往微信读书');
-                const titleHtml = hasLink
-                    ? `<a href="${escapeHtml(book.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(book.title)}</a>`
-                    : `<span>${escapeHtml(book.title)}</span>`;
-                const footerAction = hasLink
-                    ? `<a class="book-link" href="${escapeHtml(book.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(actionLabel)}</a>`
-                    : `<span class="book-link is-disabled">${escapeHtml(actionLabel)}</span>`;
-                const extraNote = book.sourceType === 'article'
-                    ? '<div class="subscription-note">这是微信读书中的公众号订阅条目，不是可直达的单本图书；当前仅作为订阅记录展示。</div>'
-                    : (!hasLink ? '<div class="subscription-note">这是导入书架的本地文件，微信读书网页端没有对应的在线详情页。</div>' : '');
-
-                return `
-                    <article class="${cardClass}">
-                        <div class="book-cover">
-                            <img src="${escapeHtml(book.cover)}" alt="${escapeHtml(book.title)}" loading="lazy" decoding="async">
-                            <div class="book-badges">
-                                <span class="badge status-${escapeHtml(book.status)}">${escapeHtml(statusLabel)}</span>
-                                ${rightBadge}
-                            </div>
-                        </div>
-                        <div class="book-body">
-                            <div>
-                                <h3 class="book-title">${titleHtml}</h3>
-                                <div class="book-author">${escapeHtml(book.author || '未知作者')}</div>
-                            </div>
-                            <div class="book-meta">
-                                <div class="meta-block">
-                                    <strong>${escapeHtml(ratingText)}</strong>
-                                    <span>${escapeHtml(countText)}</span>
-                                </div>
-                                <div class="meta-block">
-                                    <strong>${escapeHtml(yearText)}</strong>
-                                    <span>${escapeHtml(book.publisher || '未记录出版社')}</span>
-                                </div>
-                            </div>
-                            <div class="book-description">${escapeHtml(description)}</div>
-                            ${extraNote}
-                            <div class="book-footer">
-                                <div class="book-category">${escapeHtml(book.sourceType === 'article' ? '公众号订阅' : book.category)}</div>
-                                ${footerAction}
-                            </div>
-                        </div>
-                    </article>
-                `;
-            }).join('');
-        }
-
-        function applyFilters(resetPage = true) {
-            if (resetPage) {
-                currentPage = 1;
-            }
-            renderBooks(getFilteredBooks());
-        }
-
-        populateOptions(categoryFilter, CATEGORY_OPTIONS);
-        populateOptions(yearFilter, YEAR_OPTIONS);
-
-        let searchDebounceTimer = null;
-        searchInput.addEventListener('input', () => {
-            window.clearTimeout(searchDebounceTimer);
-            searchDebounceTimer = window.setTimeout(() => applyFilters(true), 120);
-        });
-        [statusFilter, categoryFilter, yearFilter, sortFilter].forEach((element) => {
-            element.addEventListener('change', () => applyFilters(true));
-        });
-
-        quickFilters.forEach((button) => {
-            button.addEventListener('click', () => {
-                quickMode = button.dataset.mode;
-                quickFilters.forEach((item) => item.classList.toggle('is-active', item === button));
-                applyFilters(true);
-            });
-        });
-
         syncButton.addEventListener('click', triggerSync);
         retrySyncButton.addEventListener('click', triggerSync);
         apiKeySaveButton.addEventListener('click', saveApiKey);
@@ -1797,7 +1813,6 @@
             }
         });
 
-        applyFilters(true);
         // 默认展示静态快照；仅在 http + localhost 环境下探测 /api/status，
         // 探测成功才显示同步控制台，避免线上站点和普通静态预览误发请求或露出死按钮。
         if (isLocalServiceMode()) {

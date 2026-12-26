@@ -1,5 +1,14 @@
 const userPref = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"
-const currentTheme = localStorage.getItem("theme") ?? userPref
+function savedTheme() {
+  try {
+    const value = localStorage.getItem("theme")
+    return value === "light" || value === "dark" ? value : null
+  } catch {
+    return null
+  }
+}
+let manualTheme = savedTheme()
+const currentTheme = manualTheme ?? userPref
 document.documentElement.setAttribute("saved-theme", currentTheme)
 
 const emitThemeChangeEvent = (theme: "light" | "dark") => {
@@ -13,15 +22,20 @@ document.addEventListener("nav", () => {
   const switchTheme = () => {
     const newTheme =
       document.documentElement.getAttribute("saved-theme") === "dark" ? "light" : "dark"
+    manualTheme = newTheme
     document.documentElement.setAttribute("saved-theme", newTheme)
-    localStorage.setItem("theme", newTheme)
+    try {
+      localStorage.setItem("theme", newTheme)
+    } catch {
+      // 禁用存储时保留当前页面上的选择。
+    }
     emitThemeChangeEvent(newTheme)
   }
 
   const themeChange = (e: MediaQueryListEvent) => {
+    if (manualTheme) return
     const newTheme = e.matches ? "dark" : "light"
     document.documentElement.setAttribute("saved-theme", newTheme)
-    localStorage.setItem("theme", newTheme)
     emitThemeChangeEvent(newTheme)
   }
 

@@ -1,0 +1,120 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: var(--light);
+  color: var(--darkgray);
+  font:
+    17px/1.9 "Segoe UI",
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+header,
+main,
+footer {
+  margin: auto;
+  width: min(90%, 780px);
+}
+header,
+footer,
+.info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: var(--gray);
+  font-size: 15px;
+}
+header,
+footer {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--lightgray);
+}
+header strong {
+  font-size: 19px;
+  color: var(--dark);
+}
+button {
+  cursor: pointer;
+}
+header button {
+  background: none;
+  color: var(--secondary);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  font: inherit;
+  padding: 5px 12px;
+}
+h1,
+h2,
+h3 {
+  color: var(--dark);
+  text-wrap: balance;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+h1 {
+  font-size: clamp(27px, 4vw, 36px);
+  margin: 1em 0 0.55em;
+}
+h2 {
+  margin: 1.65em 0 0.6em;
+  font-size: 1.32em;
+}
+p {
+  margin: 0.8em 0;
+}
+a {
+  color: var(--secondary);
+  text-underline-offset: 0.24em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 3px;
+}
+ul {
+  padding-left: 1.4em;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.7;
+}
+table:not(.daily-ranking) {
+  display: block;
+  overflow-x: auto;
+}
+table:not(.daily-ranking) td,
+th {
+  min-width: 6em;
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--lightgray);
+}
+table:not(.daily-ranking) td:last-child {
+  min-width: 16em;
+}
+@media (max-width: 630px) {
+  body {
+    font-size: 16px;
+  }
+}
+@media print {
+  header,
+  .info a,
+  .daily-filters,
+  footer {
+    display: none !important;
+  }
+  tr {
+    break-inside: avoid;
+  }
+}

@@ -1,3 +1,8 @@
 public
 node_modules
 .quartz-cache
+_temp
+g
+private
+content/private
+github-daily/output
