@@ -151,14 +151,14 @@ source_count: 29
 - [unity lua mvvm-掘金](https://juejin.cn/s/unity%20lua%20mvvm)
 - [tolua/README.md at master · topameng/tolua](https://github.com/topameng/tolua/blob/master/README.md)
 - [unity lua使用 mvvm 简述 - 知乎](https://zhuanlan.zhihu.com/p/523481872)
-- [tenvick/hugula: unity3d lua databinding mvvm](https://github.com/tenvick/hugula/tree/master)
-- [【Happy 指南】在 Unity3D 中使用 Lua 版的 PureMVC 实现一个完整的功能 - 匡 振 荣](http://zerokuang.com/%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91/%E3%80%90happy-%E6%8C%87%E5%8D%97%E3%80%91%E5%9C%A8-unity3d-%E4%B8%AD%E4%BD%BF%E7%94%A8-lua-%E7%89%88%E7%9A%84-puremvc-%E5%AE%9E%E7%8E%B0%E4%B8%80%E4%B8%AA%E5%AE%8C%E6%95%B4%E7%9A%84%E5%8A%9F%E8%83%BD/)
+- [Hugula 的 Lua 数据绑定与 MVVM 实现（保留该版本的分支）](https://github.com/flyfei00/hugula)
+- [Unity 与 Lua 的 PureMVC 界面示例（HengyuanLee）](https://github.com/HengyuanLee/UnityLuaPuremvc)
 - [云风的 BLOG: Lua int64 的支持](https://blog.codingnow.com/2012/04/lua_int64.html)
 - [yukuyoulei/ConfigAuto: 【ConfigAuto】Unity编辑器下通过配置匿名类，自动生成C#类并填充数据，省去序列化和反序列化的消耗。以前是不能热更，不往这方面想，能热更了为啥lua能当配置表C#就不行](https://github.com/yukuyoulei/ConfigAuto)
 
 ### HybridCLR / huatuo
 
-- [(99+ 封私信 / 80 条消息) 如何评价C#热更框架HybridCLR? - 知乎](https://www.zhihu.com/question/519548488/answer/2551892061)
+- [如何评价C#热更框架HybridCLR? - 知乎](https://www.zhihu.com/question/519548488/answer/2551892061) · [HybridCLR 官方原理与限制](https://www.hybridclr.cn/docs/intro)
 - [sunsvip/GF_X: Unity GameFramework + HybridCLR，简洁、高效、规范的开发工作流。从业十年的工作流积累，直击开发痛点，大量自动化编辑器扩展工具, 高效的自动化开发工作流](https://github.com/sunsvip/GF_X)
 - [1｜HybridCLR——划时代的Unity原生C#热更新技术_HybridCLR(wolong) C# 热更新_UWA学堂](https://edu.uwa4d.com/lesson-detail/432/2122/0?isPreview=false)
 - [XuToWei/GameDevelopmentKit: Unity双端开发工具，UnityGameFramework+ET+Luban+HybridCLR+UniTask，努力提供方便开发的工具](https://github.com/XuToWei/GameDevelopmentKit)
@@ -167,11 +167,11 @@ source_count: 29
 
 ### 热更原理与对比
 
-- [Unity C#热更新系列(2)-通用MonoBehaviourAdapter实现 - 知乎](https://zhuanlan.zhihu.com/p/455622312)
+- [Unity C#热更新系列(2)-通用MonoBehaviourAdapter实现 - 知乎](https://zhuanlan.zhihu.com/p/455622312) · [ILRuntime 跨域继承指南](https://ourpalm.github.io/ILRuntime/public/v1/guide/cross-domain.html)
 
 ### ILRuntime
 
-- [(99+ 封私信 / 80 条消息) 如何评价Unity的C#热更方案huatuo与ILRuntime的区别和优缺点？ - 知乎](https://www.zhihu.com/question/534297314/answer/2817560398)
+- [如何评价Unity的C#热更方案huatuo与ILRuntime的区别和优缺点？ - 知乎](https://www.zhihu.com/question/534297314/answer/2817560398) · [ILRuntime 项目与运行方式](https://github.com/Ourpalm/ILRuntime)
 
 ### Addressable / AssetBundle
 

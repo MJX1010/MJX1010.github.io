@@ -146,10 +146,10 @@ def parse_frontmatter(text: str) -> tuple[dict[str, object], str, str | None]:
     for line in raw.splitlines():
         if not line.strip():
             continue
-        if line.startswith("  - ") and current_key:
+        if line.lstrip().startswith("- ") and current_key:
             current = meta.setdefault(current_key, [])
             if isinstance(current, list):
-                current.append(line[4:].strip())
+                current.append(line.lstrip()[2:].strip())
             continue
         if ":" in line and not line.startswith(" "):
             key, value = line.split(":", 1)
@@ -173,12 +173,32 @@ def note_title(path: Path, meta: dict[str, object], body: str) -> str:
 
 
 def note_tags(meta: dict[str, object]) -> list[str]:
-    tags = meta.get("tags", [])
-    if isinstance(tags, list):
-        return [str(tag).strip() for tag in tags if str(tag).strip()]
+    tags = meta.get("tags", meta.get("tag", []))
     if isinstance(tags, str):
-        return [part.strip() for part in tags.split(",") if part.strip()]
+        tags = tags.strip().removeprefix("[").removesuffix("]").split(",")
+    if isinstance(tags, list):
+        return [str(tag).strip().strip('"\'') for tag in tags if str(tag).strip()]
     return []
+
+
+def lint_tag_case(notes: Iterable[Note]) -> list[Finding]:
+    return tag_case_conflicts((note.path, note.tags) for note in notes)
+
+
+def tag_case_conflicts(entries: Iterable[tuple[Path, list[str]]]) -> list[Finding]:
+    """Quartz 也为分级标签的每个父级写页面，大小写冲突会在 Windows 上覆盖。"""
+    first: dict[str, str] = {}
+    findings = []
+    for path, tags in entries:
+        for tag in tags:
+            parts = tag.split("/")
+            for depth in range(1, len(parts) + 1):
+                name = "/".join(parts[:depth])
+                canonical = first.setdefault(name.casefold(), name)
+                if canonical != name:
+                    findings.append(Finding("error", path, f"标签大小写冲突：{name} / {canonical}"))
+                    break
+    return findings
 
 
 def load_notes(content_dir: Path) -> list[Note]:
@@ -520,6 +540,7 @@ def run_lint(content_dir: Path, manifest_path: Path) -> tuple[list[Finding], lis
     registry = build_registry(notes)
     findings: list[Finding] = []
     findings.extend(lint_frontmatter(notes))
+    findings.extend(lint_tag_case(notes))
     findings.extend(lint_wikilinks(notes, registry))
     findings.extend(lint_sensitive_content(notes))
     findings.extend(lint_reference_sections(notes))

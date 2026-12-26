@@ -31,4 +31,4 @@ source_count: 1
 
 ## 参考链接
 
-- ［1］维果茨基（1978），《Mind in Society》第 6 章，第 86 页。最近发展区的定义见该页。[Harvard University Press 版目录](https://www.jstor.org/stable/j.ctvjf9vz4) · [第 86 页扫描件](https://home.fau.edu/musgrove/web/vygotsky1978.pdf#page=24)
+- ［1］维果茨基（1978），《Mind in Society》第 6 章，第 86 页。最近发展区的定义见该页。[Harvard University Press 版目录](https://www.jstor.org/stable/j.ctvjf9vz4) · [第 6 章原文入口（第 79–91 页，全文可能需要机构权限）](https://doi.org/10.2307/j.ctvjf9vz4.11)

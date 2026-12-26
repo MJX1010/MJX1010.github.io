@@ -2,7 +2,7 @@
 title: AI 与大模型书单
 tags:
   - reading
-  - ai
+  - AI
   - llm
   - 书单
 description: 微信读书中 AI、大模型、Agent 主题精选书单

@@ -134,7 +134,7 @@ source_count: 42
 ### 渲染优化
 
 - [Justin-sky/Nice-Lua: 基于xlua的MVVM框架，支持Addressables, 统一渲染管线等Unity新特性](https://github.com/Justin-sky/Nice-Lua)
-- [Unity3d | 关于RenderTexture/Texture/2d/3d的创建、赋值、保存 - 知乎](https://zhuanlan.zhihu.com/p/110050200)
+- [Unity3d | 关于RenderTexture/Texture/2d/3d的创建、赋值、保存 - 知乎](https://zhuanlan.zhihu.com/p/110050200) · [RenderTexture API](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/RenderTexture.html)
 - [解决Unity3D中RenderTexture转存png文件，颜色变暗的问题_unity3d rendertexture-CSDN博客](https://blog.csdn.net/hakukou/article/details/123247360)
 - [线渲染器 (Line Renderer) - Unity 手册](https://docs.unity3d.com/cn/2019.1/Manual/class-LineRenderer.html)
 - [Unity SortingLayer和Layer区别、相机、渲染顺序和射线检测 - 掘金](https://juejin.cn/post/6844904121753927693)
@@ -145,7 +145,7 @@ source_count: 42
 
 - [优化性能和质量 | Unity 的性能分析工具](https://unity.com/cn/features/profiling)
 - [Memory Breakdowns | Memory Profiler | 0.7.1-preview.1](https://docs.unity3d.com/Packages/com.unity.memoryprofiler@0.7/manual/memory-breakdowns.html)
-- [Official - Introducing the Editor Iteration Profiler - Unity Forum](https://forum.unity.com/threads/introducing-the-editor-iteration-profiler.908390/)
+- [Unity 官方 Editor Iteration Profiler 项目与采集说明](https://github.com/Unity-Technologies/com.unity.editoriterationprofiler)
 - [Unity-Technologies/com.unity.editoriterationprofiler: Assists in capturing frames from the Profiler of Domain Reloads...](https://github.com/Unity-Technologies/com.unity.editoriterationprofiler)
 - [Cysharp/MemoryPack: Zero encoding extreme performance binary serializer for C# and Unity.](https://github.com/Cysharp/MemoryPack)
 - [一文读懂Unity性能分析工具：MemoryProfiler，教你轻松分析项目性能瓶颈_unity memory profiler-CSDN博客](https://blog.csdn.net/qq_42437783/article/details/137157059)
@@ -156,8 +156,8 @@ source_count: 42
 - [Using custom Editor tools - Unity Manual](https://docs.unity3d.com/es/2019.4/Manual/UsingCustomEditorTools.html)
 - [关于Unity内存优化，你可能遇到这些问题 - UWA问答 | 博客 | 游戏及VR应用性能优化记录分享 | 侑虎科技](https://blog.uwa4d.com/archives/QA_Memory-1.html)
 - [Unity3D研究院编辑器之脚本获取资源内存和硬盘大小（二十五） | 雨松MOMO程序研究院](https://www.xuanyusong.com/archives/4263)
-- [(99+ 封私信 / 80 条消息) 【笔记】Unity内存分配和回收的底层原理 - 知乎](https://zhuanlan.zhihu.com/p/381859536)
-- [Unity教程｜从零开始构建《杀戮尖塔》｜系列视频-P1_游戏热门视频](https://www.bilibili.com/video/BV1k9JtzUEfF/?buvid=XUD3EA0D4638DB0CF3A5EFF30DBE362F5CF18&from_spmid=tm.recommend.0.0&is_story_h5=false&mid=tYAtzRqVuOL8Gd1dLNXLvg%3D%3D&plat_id=116&share_from=ugc&share_medium=android&share_plat=android&share_session_id=4e138af6-e545-4fad-88d7-cba502f7b870&share_source=COPY&share_tag=s_i&spmid=united.player-video-detail.0.0&timestamp=1747865860&unique_k=sE1Y0gM&up_id=173991951&vd_source=5aeec11224a2dcfe0ebe94495dda445e)
+- [【笔记】Unity内存分配和回收的底层原理 - 知乎](https://zhuanlan.zhihu.com/p/381859536) · [Unity 垃圾回收实践](https://docs.unity3d.com/2022.3/Documentation/Manual/performance-garbage-collection-best-practices.html)
+- [Unity 教程《从零开始构建杀戮尖塔》第 1 期](https://www.bilibili.com/video/BV1k9JtzUEfF/)
 - [Cysharp/NativeMemoryArray: Utilized native-memory backed array for .NET and Unity - over the 2GB limitation and suppo...](https://github.com/Cysharp/NativeMemoryArray)
 - [focus-creative-games/hybridclr: HybridCLR是一个特性完整、零成本、高性能、低内存的Unity全平台原生c#热更新解决方案。 HybridCLR is a fully featured, zero...](https://github.com/focus-creative-games/hybridclr)
 
@@ -169,9 +169,9 @@ source_count: 42
 
 - [Unity手游实战：逻辑与表现分离以及实战ECS架构和优化 - UWA问答 | 博客 | 游戏及VR应用性能优化记录分享 | 侑虎科技](https://blog.uwa4d.com/archives/USparkle_ECS2.html)
 - [Unity ECS 架构与交通模拟的实现 - UWA问答 | 博客 | 游戏及VR应用性能优化记录分享 | 侑虎科技](https://blog.uwa4d.com/archives/Usparkle_ECS.html)
-- [Unity3d中的细节优化 第一篇 - 知乎](https://zhuanlan.zhihu.com/p/101430350)
-- [【Unity】引擎编译时间优化 - 知乎](https://zhuanlan.zhihu.com/p/601065788)
-- [使用静态织入技术（Fody）简化和优化你的Unity代码 - 知乎](https://zhuanlan.zhihu.com/p/667866773)
+- [Unity3d中的细节优化 第一篇 - 知乎](https://zhuanlan.zhihu.com/p/101430350) · [Unity 编程与架构优化](https://unity.com/how-to/advanced-programming-and-code-architecture)
+- [【Unity】引擎编译时间优化 - 知乎](https://zhuanlan.zhihu.com/p/601065788) · [Unity 程序集定义与编译范围](https://docs.unity3d.com/2022.3/Documentation/Manual/ScriptCompilationAssemblyDefinitionFiles.html)
+- [使用静态织入技术（Fody）简化和优化你的Unity代码 - 知乎](https://zhuanlan.zhihu.com/p/667866773) · [Fody 织入工具](https://github.com/Fody/Fody)
 - [Unity性能优化分析思路 - UWA问答 | 博客 | 游戏及VR应用性能优化记录分享 | 侑虎科技](https://blog.uwa4d.com/archives/TechSharing_294.html)
 - [《Unity性能优化》-- 5. 性能优化实战 | 不特别周のBlog](https://1024114.xyz/posts/4a5d44c0/)
 - [Unity JSON性能对比(LitJson、NewtonsoftJson、SimpleJSON) - 锤子猫 - 博客园](https://www.cnblogs.com/moegarn/p/15655979.html)
@@ -282,7 +282,7 @@ AssetBundle 应核对依赖是否实际载入。加载者记录资源和依赖 B
 
 - [Unity性能优化大合集，All In One - UWA](https://blog.uwa4d.com/archives/allinone.html)
 - [Unity移动端游戏性能优化简谱 - UWA学堂](https://edu.uwa4d.com/course-intro/0/430?purchased=false&entrance=3)
-- [mysheng8/SnapDragonProfilerCLI](https://github.com/mysheng8/SnapDragonProfilerCLI)
+- [Qualcomm 的 Snapdragon Profiler 工具与文档](https://www.qualcomm.com/developer/software/snapdragon-profiler)
 - [Unity 手册：Profiler](https://docs.unity3d.com/Manual/Profiler.html)
 - [Unity 协程文档](https://docs.unity3d.com/2022.3/Documentation/Manual/Coroutines.html)
 - [Unity AssetBundle 依赖](https://docs.unity3d.com/2022.3/Documentation/Manual/AssetBundles-Dependencies.html)
