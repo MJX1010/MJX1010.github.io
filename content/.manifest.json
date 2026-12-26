@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T10:54:56+00:00",
+  "generated_at": "2026-12-26T09:50:20+00:00",
   "content_root": "content",
   "policy": {
     "private_content": "content/private/ is ignored by git and Quartz publication",
@@ -94,7 +94,7 @@
       "status": "reviewed",
       "visibility": "public",
       "confidence": 0.9,
-      "sha256": "5843020995e94fd028a94a51ff740fc75756c58dbd68cd2f48520f49b2f9be97",
+      "sha256": "e1bafb8fb7dd23ed981dc02a235ae334597d62fbb262aa77ea446b5066c9b753",
       "external_link_count": 1
     },
     "工具/_index.md": {
@@ -833,8 +833,8 @@
       "status": "reviewed",
       "visibility": "public",
       "confidence": 0.9,
-      "sha256": "19c3f5f03925545c82a23b73698702d6c61c0930b489ec4b9bc19881a73ae873",
-      "external_link_count": 1
+      "sha256": "1c9664e19ac8b3ee426469dc1c6fed1a588407922f384c4cb6ec41da5d1863c8",
+      "external_link_count": 3
     },
     "读书/AI与大模型书单.md": {
       "title": "AI 与大模型书单",
@@ -982,7 +982,7 @@
       "status": "reviewed",
       "visibility": "public",
       "confidence": 0.9,
-      "sha256": "fbc1b2da86bea756fb513cb5ccd4fdd9b7698a2b250ef6f292a10ac0de46c585",
+      "sha256": "ec4c5960f87f3590c1aec3b3ac593ae0211d42c04744917d138fc80f7e433aa9",
       "external_link_count": 0
     },
     "资源/电子书与素材.md": {
@@ -1033,7 +1033,7 @@
       "status": "reviewed",
       "visibility": "public",
       "confidence": 0.9,
-      "sha256": "3e130996b746f18dd662c273a3c518832b641bd26288412fb7ab151363bc943b",
+      "sha256": "e8c36ce3d79d3dfbf7f25d7fa360717a43c42058cc0efc90725610c1ff5e85dc",
       "external_link_count": 0
     },
     "资讯/GitHub日报/2026-12-25.md": {

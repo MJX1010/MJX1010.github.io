@@ -25,6 +25,9 @@ def main() -> int:
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
 
+    wiki_parser = subparsers.add_parser("agent-wiki", help="检索、写入或检查本地 Obsidian Wiki。")
+    wiki_parser.add_argument("wiki_args", nargs=argparse.REMAINDER, help="search / source / record / index / check")
+
     audit_parser = subparsers.add_parser(
         "audit-links", help="Run external link audit against a target Markdown root."
     )
@@ -115,6 +118,9 @@ def main() -> int:
     )
 
     args = parser.parse_args()
+
+    if args.command == "agent-wiki":
+        return run_script("agent_wiki.py", args.wiki_args)
 
     if args.command == "audit-links":
         return run_script(

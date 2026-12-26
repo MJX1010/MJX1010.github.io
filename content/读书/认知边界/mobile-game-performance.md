@@ -7,11 +7,11 @@ tags:
   - iOS
 description: 用 Android 与 iOS 真机的证据定位掉帧、内存高峰、加载、热降频与线上回归。
 date: 2026-12-24
-modified: 2026-12-25
+modified: 2026-12-26
 status: verified
 confidence: 0.9
 visibility: public
-last_curated: 2026-12-25
+last_curated: 2026-12-26
 source_count: 7
 ---
 
@@ -23,6 +23,7 @@ source_count: 7
 
 1. [[读书/认知边界/2026-12-24-mobile-frame-pacing|平均帧率接近 60，为什么真机还是卡？]] 用呈现顺序找出连续长间隔，再追到提交与 GPU 执行。
 2. [[读书/认知边界/2026-12-25-main-thread-scheduling|主线程的 12 ms，究竟花在了哪里？]] 把一次迟交拆成运行、阻塞与就绪，判断哪一步能让结果更早交付。
+3. [[读书/认知边界/2026-12-26-depth-store|角色预览画完了，深度图还要存吗？]] 找出最后一个深度读者，用真机计数器核对写回成本。
 
 ## 学习顺序
 

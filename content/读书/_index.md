@@ -31,7 +31,7 @@ aliases:
 
 ### 完整书架
 
-- 📖 [在线浏览完整书架](/weread/)（精选分类见上表）
+- 📖 [在线浏览完整书架](https://mjx1010.github.io/weread/)（精选分类见上表）
 
 分类表即书房主入口。完整书架与清理报告见文末参考链接。
 
@@ -50,7 +50,7 @@ aliases:
 
 ## 相关栏目
 
-- [[AI]]
+- [[AI/_index|AI]]
 - [[资源/_index|资源与素材]]
 - [[资讯/_index|资讯与社区]]
 
@@ -58,5 +58,5 @@ aliases:
 
 ### 补充阅读
 
-- [在线浏览完整书架](/weread/)
+- [在线浏览完整书架](https://mjx1010.github.io/weread/)
 - [weread-analysis 清理报告](https://github.com/MJX1010/MJX1010.github.io/tree/main/weread-analysis)

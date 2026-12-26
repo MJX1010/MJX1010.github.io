@@ -237,9 +237,25 @@ def scan_text(path: str, text: str, *, publication: bool = False) -> list[dict[s
     return findings
 
 
+def is_simple_webp(data: bytes) -> bool:
+    """只识别单个 VP8 图像块，不放过扩展元数据、拼接内容或截断文件。"""
+    if len(data) < 30 or data[:4] != b"RIFF" or data[8:16] != b"WEBPVP8 ":
+        return False
+    riff_size = int.from_bytes(data[4:8], "little")
+    payload_size = int.from_bytes(data[16:20], "little")
+    return (
+        data[23:26] == b"\x9d\x01\x2a"
+        and riff_size + 8 == len(data)
+        and 20 + payload_size + payload_size % 2 == len(data)
+        and (payload_size % 2 == 0 or data[-1] == 0)
+    )
+
+
 def scan_file(path: Path) -> list[dict[str, object]]:
     rel = path.resolve().relative_to(ROOT).as_posix()
     try:
+        if path.suffix.lower() == ".webp" and is_simple_webp(path.read_bytes()):
+            return []
         text = path.read_text(encoding="utf-8-sig")
     except (UnicodeError, OSError):
         return [{"path": rel, "line": 0, "rule": "unreadable_text", "severity": "high"}]

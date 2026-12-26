@@ -1,0 +1,30 @@
+name: zhiya-home
+services:
+  learning:
+    image: mjx-zhiya:home-${ZHIYA_ARCH:-amd64}
+    pull_policy: never
+    environment:
+      ZHIYA_HOME_IP: "${ZHIYA_HOME_IP:?请在家庭主机上运行启动脚本或填写家庭内网 IP}"
+    ports:
+      - "127.0.0.1:8787:8787"
+      - "${ZHIYA_HOME_IP}:8788:8788"
+    volumes:
+      - ./content/series:/library/series:ro
+      - ./content/unity:/library/unity:ro
+      - ./pictures:/library/images:ro
+      - records:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    init: true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+volumes:
+  records:
+    name: zhiya-home-records
