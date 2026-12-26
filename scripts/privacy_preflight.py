@@ -5,10 +5,12 @@ from __future__ import annotations
 
 import argparse
 from datetime import date
+from html import unescape
 import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -58,6 +60,53 @@ CREDENTIAL_ASSIGNMENT = re.compile(
     r"""["'\x60]?[ \t]*[:：=][ \t]*([^\r\n]+)"""
 )
 LOCAL_PATH = re.compile(r"(?i)\b[A-Z]:[/\\]+(?:Users|Projects|Notes)[/\\]")
+
+# ] 和单引号可出现在查询值里。只在 Markdown 的相邻链接边界 )[
+# 前停止，以免把后一个链接当作前一个链接的查询值。
+WEB_LINK = re.compile(r"""(?i)(?:https?:)?//[\w.-]+(?::\d+)?[/?](?:(?!\)\[)[^\s<>"])*""")
+CREDENTIAL_QUERY = {"access_token", "refresh_token", "client_secret", "api_key"}
+BILI_TRACKING = {
+    "buvid", "buvid3", "buvid4", "mid", "up_id", "vd_source", "unique_k",
+    "from_spmid", "spm", "spmid", "spm_id_from", "is_story_h5", "plat_id", "timestamp",
+}
+
+
+def decode_url_entities(url: str) -> str:
+    # 仅解码完整实体，避免把 &timestamp 的开头误读成 &times。
+    return re.sub(r"&(?:amp|#\d+|#x[0-9a-f]+);", lambda m: unescape(m.group()), url, flags=re.I)
+
+
+def clean_share_url(url: str) -> str:
+    """清理完整地址。仅在 B 站识别 mid 等分享字段，保留分集和播放位置。"""
+    if "?" not in url:
+        return url
+    parts = urlsplit(decode_url_entities(url))
+    host = (parts.hostname or "").rstrip(".")
+    bili = host in {"bilibili.com", "b23.tv"} or host.endswith((".bilibili.com", ".b23.tv"))
+    pairs = parse_qsl(parts.query, keep_blank_values=True)
+    keep = []
+    for key, value in pairs:
+        field = key.lower()
+        if field in CREDENTIAL_QUERY:
+            continue
+        if bili and (field in BILI_TRACKING or field.startswith(("share_", "utm_"))):
+            continue
+        keep.append((key, value))
+    if len(keep) == len(pairs):
+        return url
+    return urlunsplit(parts._replace(query=urlencode(keep)))
+
+
+def clean_share_links(text: str) -> str:
+    """正文中的成对括号属于 URL；多出的右括号可能是 Markdown 结束符。"""
+    def clean(match: re.Match[str]) -> str:
+        url = match.group()
+        extra = max(0, url.count(")") - url.count("("))
+        suffix = ")" * min(extra, len(url) - len(url.rstrip(")")))
+        return clean_share_url(url.removesuffix(suffix)) + suffix
+
+    return WEB_LINK.sub(clean, text)
+
 
 RULES = [
     Rule("email", re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.IGNORECASE), "high"),
@@ -169,6 +218,11 @@ def scan_text(path: str, text: str, *, publication: bool = False) -> list[dict[s
                 })
 
     for line_number, line in enumerate(text.splitlines(), start=1):
+        if publication and ("?" in line or r"\u003" in line):
+            # JSON 中的转义与 HTML 实体都应覆盖，报告中只记录位置。
+            decoded = re.sub(r"\\u00([0-9A-Fa-f]{2})", lambda m: chr(int(m[1], 16)), line.replace(r"\/", "/"))
+            if clean_share_links(decoded) != decoded:
+                findings.append({"path": path, "line": line_number, "rule": "share_tracking", "severity": "high"})
         for rule in RULES:
             for match in rule.pattern.finditer(line):
                 value = match.group(0)
@@ -189,7 +243,7 @@ def scan_file(path: Path) -> list[dict[str, object]]:
         text = path.read_text(encoding="utf-8-sig")
     except (UnicodeError, OSError):
         return [{"path": rel, "line": 0, "rule": "unreadable_text", "severity": "high"}]
-    return scan_text(rel, text, publication=rel.startswith("content/"))
+    return scan_text(rel, text, publication=rel.startswith(("content/", "collections/", "public/")))
 
 
 def main() -> int:

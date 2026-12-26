@@ -34,7 +34,7 @@
         <div class="collection-catalog-options">
           <label><input type="checkbox" id="activeOnly"> 隐藏已归档仓库</label>
           <label><input type="checkbox" id="pendingOnly"> 只看待看</label>
-          <button type="button" id="exportReading" class="collection-button" disabled>导出待看</button>
+        <button type="button" id="exportReading" class="collection-button" title="导出时跳过已标记失效的链接" disabled>导出待看</button>
         </div>
       </div>
       <p id="resultSummary">正在载入仓库…</p>
@@ -47,7 +47,7 @@
       </div>
       <template id="repoCard">
         <article class="collection-panel collection-card">
-          <h3><a target="_blank" rel="noopener noreferrer"></a></h3>
+          <h3></h3>
           <p class="repo-description"></p>
           <p class="repo-details"></p>
           <button class="collection-button" type="button" aria-pressed="false">待看</button>

@@ -16,7 +16,6 @@ import concurrent.futures
 import datetime as dt
 import json
 import re
-import socket
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -25,8 +24,10 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Iterable
 
+from privacy_preflight import clean_share_links, clean_share_url, decode_url_entities
 
-MARKDOWN_LINK_RE = re.compile(r"\[([^\]]*)\]\((https?://[^)\s]+)\)")
+
+MARKDOWN_LINK_RE = re.compile(r"\[([^\]]*)\]\((https?://(?:[^()\s]|\([^()\s]*\))+)\)")
 DEFAULT_TIMEOUT = 12
 DEFAULT_WORKERS = 10
 DEFAULT_OUTPUT_DIR = Path("private/link_audit")
@@ -92,7 +93,7 @@ class AuditResult:
 
 
 def normalize_url(url: str) -> str:
-    parsed = urllib.parse.urlsplit(url.strip().rstrip(".,;，。；"))
+    parsed = urllib.parse.urlsplit(clean_share_url(decode_url_entities(url.strip().rstrip(".,;，。；"))))
     query = urllib.parse.urlencode(
         [
             (k, v)
@@ -106,7 +107,10 @@ def normalize_url(url: str) -> str:
 
 
 def iter_markdown_files(root: Path) -> Iterable[Path]:
-    yield from sorted(root.rglob("*.md"))
+    for path in sorted(root.rglob("*.md")):
+        if root.name == "content" and path.relative_to(root).parts[0] in {"private", "_meta", ".obsidian", "templates"}:
+            continue
+        yield path
 
 
 def parse_links(path: Path) -> list[tuple[str, LinkRef]]:
@@ -137,9 +141,17 @@ def classify_special(url: str) -> tuple[str, str]:
     return "", ""
 
 
+class AuditRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        target = clean_share_url(newurl)
+        if classify_special(target)[0]:
+            return None
+        return super().redirect_request(req, fp, code, msg, headers, target)
+
+
 def build_request(url: str, method: str) -> urllib.request.Request:
     return urllib.request.Request(
-        url,
+        clean_share_url(url),
         headers={
             "User-Agent": USER_AGENT,
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -150,7 +162,7 @@ def build_request(url: str, method: str) -> urllib.request.Request:
 
 def perform_request(url: str, timeout: int, method: str) -> tuple[int, str]:
     req = build_request(url, method)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+    with urllib.request.build_opener(AuditRedirectHandler()).open(req, timeout=timeout) as resp:
         status = getattr(resp, "status", None) or resp.getcode()
         final_url = resp.geturl()
         if method == "GET":
@@ -159,33 +171,33 @@ def perform_request(url: str, timeout: int, method: str) -> tuple[int, str]:
 
 
 def probe_url(url: str, timeout: int) -> tuple[str, int | None, str, str]:
-    try:
-        status_code, final_url = perform_request(url, timeout, "HEAD")
-        return "ok" if status_code < 400 else "broken", status_code, "HEAD", final_url
-    except urllib.error.HTTPError as exc:
-        # Some sites reject HEAD with 4xx/5xx but succeed on GET, so always retry once.
+    denied = None
+    for method in ("HEAD", "GET"):
         try:
-            status_code, final_url = perform_request(url, timeout, "GET")
-            return "ok" if status_code < 400 else "broken", status_code, "GET", final_url
-        except urllib.error.HTTPError as get_exc:
-            if get_exc.code in {401, 403}:
-                return "auth", get_exc.code, "GET", get_exc.geturl() or url
-            return "broken", get_exc.code, "GET", get_exc.geturl() or url
-        except (urllib.error.URLError, TimeoutError, socket.timeout) as get_exc:
-            if exc.code in {401, 403}:
-                return "auth", exc.code, "HEAD", exc.geturl() or url
-            return "error", None, "GET", str(get_exc)
-        except Exception as get_exc:  # pragma: no cover - defensive fallback
-            if exc.code in {401, 403}:
-                return "auth", exc.code, "HEAD", exc.geturl() or url
-            return "error", None, "GET", str(get_exc)
-    except (urllib.error.URLError, TimeoutError, socket.timeout) as exc:
-        return "error", None, "HEAD", str(exc)
-    except Exception as exc:  # pragma: no cover - defensive fallback
-        return "error", None, "HEAD", str(exc)
+            code, final_url = perform_request(url, timeout, method)
+        except urllib.error.HTTPError as exc:
+            code, final_url = exc.code, exc.geturl() or url
+            exc.close()
+        except Exception as exc:
+            # 网络异常可能包含完整请求地址，不将异常正文写入报告。
+            return denied or ("error", None, method, type(exc).__name__)
+
+        if 200 <= code < 300:
+            return "ok", code, method, final_url
+        if code == 429:
+            return "review", code, method, final_url
+        if code in {401, 403}:
+            denied = ("auth", code, method, final_url)
+        # 有些页面不支持 HEAD。只有 GET 确认资源不存在时才标为失效。
+        if method == "GET":
+            if code in {404, 410}:
+                return "broken", code, method, final_url
+            return denied or ("review", code, method, final_url)
 
 
 def audit_one(url: str, refs: list[LinkRef], timeout: int) -> AuditResult:
+    url = clean_share_url(url)
+    refs = [LinkRef(ref.path, ref.line, clean_share_links(ref.label)) for ref in refs]
     normalized = normalize_url(url)
     parsed = urllib.parse.urlsplit(normalized)
     special_status, category = classify_special(normalized)
@@ -200,6 +212,7 @@ def audit_one(url: str, refs: list[LinkRef], timeout: int) -> AuditResult:
         )
 
     state, code, method, detail = probe_url(normalized, timeout)
+    detail = clean_share_url(detail) if state != "error" else clean_share_links(detail)
     return AuditResult(
         url=url,
         normalized_url=normalized,
@@ -244,7 +257,7 @@ def render_markdown(results: list[AuditResult], scanned_file_count: int) -> str:
         "broken": "## 失效链接",
         "error": "## 访问异常",
         "auth": "## 需要鉴权或被拒绝",
-        "review": "## 需人工复核的敏感入口",
+        "review": "## 需复核的入口或服务响应",
         "skip": "## 已跳过的私有/内网链接",
     }
     for status in ("broken", "error", "auth", "review", "skip"):

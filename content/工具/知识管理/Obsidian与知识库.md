@@ -24,7 +24,7 @@ source_count: 8
 
 ## 二、为知笔记迁移链路
 
-- `wiz_export` 是最直接的导出器：通过账号、密码和文件夹参数，把为知笔记导出为 Markdown，适合快速做批量冷迁移。
+- 旧工具 `wiz_export` 的公开仓库已无法访问。需要批量迁移时可先用 `wiz2obsidian` 导出少量样本，核对目录层级、附件和标签后再决定是否全量迁移。
 - `wiz-markdown` 更像底层能力库，核心用途是从为知 HTML 中提取嵌入的 Markdown，适合做二次开发或补齐自定义转换流程。
 - `wiz-to-obsidian` 是更完整的迁移方案：它读取本地 `index.db`，解压 `ziw` 包里的 `index.html`，再按笔记类型转换为 Markdown，并处理附件和部分图片下载。
 - 从迁移原理看，真正关键的不是“转成 md”本身，而是先摸清为知的本地存储结构：数据库索引、`ziw` 压缩包、HTML 正文、任务清单 XML 都是不同来源，不能只靠表面导出。
@@ -113,7 +113,7 @@ source_count: 8
 ### 官方 / 项目入口
 
 - [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills)
-- [galaio/wiz_export](https://github.com/galaio/wiz_export)
+- [为知笔记导出为 Markdown（wiz2obsidian）](https://github.com/awaken233/wiz2obsidian)
 - [altairwei/wiz-markdown](https://github.com/altairwei/wiz-markdown)
 - [chenfeicqq/wiz-to-obsidian](https://github.com/chenfeicqq/wiz-to-obsidian)
 - [chenfeicqq/obsidian-attachment-manager](https://github.com/chenfeicqq/obsidian-attachment-manager)

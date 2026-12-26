@@ -12,7 +12,7 @@ from pathlib import Path, PurePosixPath
 import subprocess
 
 from privacy_preflight import TEXT_SUFFIX_BLOCKLIST, example_assignment, scan_text
-from wiki_lint import parse_frontmatter
+from wiki_lint import lint_tag_case, load_notes, note_tags, parse_frontmatter, tag_case_conflicts
 
 ROOT = Path(__file__).resolve().parent.parent
 MEDIA_MANIFEST = "scripts/approved_public_media.json"
@@ -129,8 +129,14 @@ def check_bytes(path: str, data: bytes, approved: dict[str, str], *, artifact: b
                 for item in scan_text(path, "".join(page.body), publication=True)
             ):
                 findings.append(issue(path, "presented_credential"))
-        if any(json_has_private_value(json.loads(payload)) for payload in payloads):
+        records = [json.loads(payload) for payload in payloads]
+        if any(json_has_private_value(record) for record in records):
             findings.append(issue(path, "structured_private_value"))
+        # Quartz 在生成索引前还会解析正文标签并规范化路径。
+        if artifact and path == "static/contentIndex.json":
+            entries = ((Path(slug), note_tags(row)) for slug, row in records[0].items())
+            if tag_case_conflicts(entries):
+                findings.append(issue(path, "tag_case_collision"))
     return findings
 
 
@@ -203,6 +209,9 @@ def filesystem_findings(base: Path, *, artifact: bool) -> list[dict[str, object]
                 findings.append(issue(relative, "private_path"))
             continue
         findings.extend(check_bytes(relative, target.read_bytes(), approved, artifact=artifact))
+    if not artifact and not findings:
+        for conflict in lint_tag_case(load_notes(base / "content")):
+            findings.append(issue(conflict.path.relative_to(base).as_posix(), "tag_case_collision"))
     return findings
 
 

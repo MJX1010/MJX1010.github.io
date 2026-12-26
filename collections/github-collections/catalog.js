@@ -29,10 +29,18 @@
     persistent = false;
   }
 
-  function linkFor(repo) {
-    const link = document.createElement("a");
-    link.href = home + repo.name;
+  function linkFor(repo, newTab = false) {
+    const link = document.createElement(repo.unavailable ? "span" : "a");
     link.textContent = repo.name;
+    if (repo.unavailable) {
+      link.append("（原链接不可用）");
+      return link;
+    }
+    link.href = home + repo.name;
+    if (newTab) {
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    }
     return link;
   }
 
@@ -59,11 +67,11 @@
     populateOptions(category, records.map((repo) => repo.category));
     populateOptions(language, records.map((repo) => repo.language));
 
+    const exportable = (repo) => !repo.unavailable && reading.has(repo.key);
+
     function card(repo, focusedKey) {
       const node = get("repoCard").content.cloneNode(true);
-      const link = node.querySelector("h3 a");
-      link.href = home + repo.name;
-      link.textContent = repo.name;
+      node.querySelector("h3").append(linkFor(repo, true));
       node.querySelector(".repo-description").textContent = repo.description;
       node.querySelector(".repo-description").hidden = !repo.description;
       node.querySelector(".repo-details").textContent = [
@@ -118,7 +126,7 @@
       get("pageSummary").textContent = `第 ${page} / ${last} 页`;
       previous.disabled = page <= 1;
       next.disabled = page >= last;
-      exportButton.disabled = !records.some((repo) => reading.has(repo.key));
+      exportButton.disabled = !records.some(exportable);
     }
 
     function resetPage() {
@@ -139,7 +147,7 @@
     }
 
     exportButton.addEventListener("click", () => {
-      const urls = records.filter((repo) => reading.has(repo.key)).map((repo) => home + repo.name);
+      const urls = records.filter(exportable).map((repo) => home + repo.name);
       const href = URL.createObjectURL(new Blob([urls.join("\n") + "\n"], { type: "text/plain;charset=utf-8" }));
       const link = document.createElement("a");
       link.href = href;

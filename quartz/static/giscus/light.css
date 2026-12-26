@@ -91,7 +91,7 @@ main {
 }
 
 main .pagination-loader-container {
-  background-image: url("https://github.com/images/modules/pulls/progressive-disclosure-line.svg");
+  background: linear-gradient(var(--color-border-default), var(--color-border-default)) center / 100% 1px no-repeat;
 }
 
 main .gsc-loading-image {

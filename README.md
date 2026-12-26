@@ -22,6 +22,28 @@
 - 主题正文：尽量把内容沉淀在主题笔记中，外链统一收敛到文末 `参考链接`
 - 首页负责导览，不再额外维护公开的“精选目录”分组
 
+## 公开内容检查
+
+标签统一使用 `AI`、`Android`、`iOS` 和 `Unity`。分级标签的父级也要保持相同拼写，避免不同系统生成同名页面。检查会同时核对笔记标签和 Quartz 输出索引中的标签。
+
+B 站分享链接保留视频路径、分集 `p` 与播放位置 `t`，去掉设备、用户、分享会话和来源参数。外链体检会在请求前去除跟踪字段，但不会改写正文。公开源或构建产物里仍有这类字段时，发布检查会报告文件和行号。
+
+GitHub 收藏数据里的 `unavailable: true` 表示原链接不可用。条目仍可搜索，卡片、最近收藏及待看导出都不再提供该地址。GitHub 标记为归档但仍可访问的仓库继续保留链接。
+
+在只含候选文件的干净副本中运行以下检查。外链报告保存在本机的 `private/link_audit/`。仅凭 403 或网络超时无法判定原文已消失。
+
+```bash
+python -m unittest discover -s tests
+python scripts/wiki_lint.py --strict
+python scripts/harness.py privacy-scan --path content --path collections
+python scripts/publication_guard.py --sources
+python scripts/harness.py audit-links --root content
+npm ci
+npx quartz build
+node scripts/publish_collections.mjs
+python scripts/publication_guard.py --artifact public
+```
+
 ## 常用命令
 
 安装依赖：
